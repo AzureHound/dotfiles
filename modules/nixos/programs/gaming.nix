@@ -40,7 +40,7 @@ in
         extest.enable = true; # X11 → uinput
         # protontricks.enable = true;
 
-        package = pkgs.millennium-steam.override {
+        package = pkgs.steamWithMillennium.override {
           extraArgs = "-gamepadui";
 
           extraEnv = {

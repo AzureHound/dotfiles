@@ -20,8 +20,10 @@ in
           theme = pkgs.millenniumThemes.adwaita;
           millenniumConfig = {
             themes.conditions."adwaita-for-steam" = {
-              "Color theme" = "catppuccin-macchiato";
-              "Hide What's New shelf" = "yes";
+              "Color theme" = "Catppuccin Macchiato";
+              "Accent color" = "Blue";
+              "What's New shelf" = "no";
+              "Login QR code" = "Show on Hover";
             };
           };
 
