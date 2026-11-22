@@ -3,6 +3,7 @@
   pkgs,
   config,
   inputs,
+  mkCfgLink,
   ...
 }:
 
@@ -32,5 +33,7 @@ in
             }
           ];
         };
+
+        xdg.configFile = mkCfgLink [ "vicinae/settings.json" ];
       };
 }
