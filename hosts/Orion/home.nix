@@ -65,9 +65,11 @@
     wl-freeze
 
     ## games
+    amethyst-mod-manager
+    mkpkg.greenlight
+
     # _2048-in-terminal
     # chess-tui
-    mkpkg.greenlight
     # nethack
     # stockfish # Chess Engine
     # vitetris
