@@ -66,7 +66,11 @@
 
     ## games
     amethyst-mod-manager
+    # cemu
+    # dolphin-emu
+    # eden
     mkpkg.greenlight
+    # rpcs3
 
     # _2048-in-terminal
     # chess-tui
