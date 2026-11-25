@@ -70,7 +70,10 @@
     # dolphin-emu
     # eden
     mkpkg.greenlight
+    # pcsx2
     # rpcs3
+    # shadps4
+    # xenia-canary
 
     # _2048-in-terminal
     # chess-tui
