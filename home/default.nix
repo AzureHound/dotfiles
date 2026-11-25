@@ -12,6 +12,9 @@
 
 let
   inherit (lib.attrsets) genAttrs;
+  inherit (lib.lists) optional;
+
+  hostHome = self + "/hosts/${config.networking.hostName}/home.nix";
 in
 
 {
@@ -22,7 +25,7 @@ in
     backupFileExtension = "bak";
 
     users = genAttrs config.pixel.system.users (name: {
-      imports = [ ./${name} ];
+      imports = [ ./${name} ] ++ optional (name == self.lib.name && builtins.pathExists hostHome) hostHome;
 
       home = {
         username = name;

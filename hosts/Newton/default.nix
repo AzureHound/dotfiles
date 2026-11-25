@@ -1,8 +1,4 @@
-{ name, ... }:
-
 {
-  home-manager.users.${name} = import ./home.nix;
-
   pixel = {
     profiles = {
       graphical.enable = true;

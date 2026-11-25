@@ -1,6 +1,5 @@
 {
   pkgs,
-  name,
   inputs,
   ...
 }:
@@ -18,8 +17,6 @@
   ];
 
   boot.loader.raspberry-pi.bootloader = "kernel";
-
-  home-manager.users.${name} = import ./home.nix;
 
   pixel = {
     profiles = {

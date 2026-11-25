@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  name,
   inputs,
   ...
 }:
@@ -17,8 +16,6 @@ in
     ./disko.nix
     ./hardware.nix
   ];
-
-  home-manager.users.${name} = import ./home.nix;
 
   pixel = {
     profiles = {
