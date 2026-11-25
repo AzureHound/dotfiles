@@ -14,38 +14,7 @@ in
     inputs.disko.nixosModules.disko
 
     ./disko.nix
-    ./hardware.nix
   ];
-
-  pixel = {
-    profiles = {
-      graphical.enable = true;
-      workstation.enable = true;
-      laptop.enable = true;
-    };
-
-    device = {
-      cpu = "intel";
-      gpu = "intel";
-      capabilities = {
-        bluetooth = true;
-        tpm = true;
-        # yubikey = true;
-      };
-      webcam = true;
-    };
-
-    system = {
-      boot = {
-        loader = "systemd-boot";
-        silent = true;
-      };
-      bluetooth.enable = true;
-      networking.tailscale.enable = true;
-      printing.enable = true;
-      security.binaries.enable = true;
-    };
-  };
 
   boot = {
     loader.systemd-boot.consoleMode = "keep";

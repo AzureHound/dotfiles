@@ -12,8 +12,10 @@ in
 
 hostname:
 {
-  arch ? "x86_64",
-  class ? "nixos",
+  arch,
+  class,
+  modules,
+  ...
 }:
 let
   inherit (inputs) darwin nixpkgs;
@@ -37,53 +39,54 @@ evalHost {
     inherit (self.lib) name;
   };
 
-  modules = [
-    "${self}/hosts/${hostname}"
-    "${self}/modules/${class}"
+  modules =
+    modules
+    ++ [
+      "${self}/modules/${class}"
 
-    {
-      key = "dotfiles#specialArgs";
-      _file = "${__curPos.file}";
+      {
+        key = "dotfiles#specialArgs";
+        _file = "${__curPos.file}";
 
-      _module.args = {
-        inherit inputs';
-        self' = inputs'.self;
-      };
-    }
+        _module.args = {
+          inherit inputs';
+          self' = inputs'.self;
+        };
+      }
 
-    {
-      key = "dotfiles#hostname";
-      _file = "${__curPos.file}";
+      {
+        key = "dotfiles#hostname";
+        _file = "${__curPos.file}";
 
-      networking.hostName = hostname;
-    }
+        networking.hostName = hostname;
+      }
 
-    {
-      key = "dotfiles#nixpkgs";
-      _file = "${__curPos.file}";
+      {
+        key = "dotfiles#nixpkgs";
+        _file = "${__curPos.file}";
 
-      nixpkgs.pkgs = pkgsFor.${system};
-    }
-  ]
+        nixpkgs.pkgs = pkgsFor.${system};
+      }
+    ]
 
-  ++ lib.lists.optional (class != "darwin") nixpkgs.nixosModules.readOnlyPkgs
+    ++ lib.lists.optional (class != "darwin") nixpkgs.nixosModules.readOnlyPkgs
 
-  ++ lib.lists.optionals (class == "darwin") [
-    {
-      key = "dotfiles#nixpkgs-darwin";
-      _file = "${__curPos.file}";
+    ++ lib.lists.optionals (class == "darwin") [
+      {
+        key = "dotfiles#nixpkgs-darwin";
+        _file = "${__curPos.file}";
 
-      nixpkgs.source = nixpkgs;
-    }
-    {
-      key = "dotfiles#darwin-hostnames";
-      _file = "${__curPos.file}";
+        nixpkgs.source = nixpkgs;
+      }
+      {
+        key = "dotfiles#darwin-hostnames";
+        _file = "${__curPos.file}";
 
-      networking = {
-        computerName = hostname;
-        localHostName = hostname;
-      };
-      system.defaults.smb.NetBIOSName = hostname;
-    }
-  ];
+        networking = {
+          computerName = hostname;
+          localHostName = hostname;
+        };
+        system.defaults.smb.NetBIOSName = hostname;
+      }
+    ];
 }

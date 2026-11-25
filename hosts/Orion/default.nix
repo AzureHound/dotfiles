@@ -10,60 +10,9 @@
     inputs.disko.nixosModules.disko
 
     ./disko.nix
-    ./hardware.nix
   ];
 
-  pixel = {
-    profiles = {
-      graphical.enable = true;
-      workstation.enable = true;
-      gaming.enable = true;
-    };
-
-    device = {
-      cpu = "amd";
-      gpu = "nvidia";
-      monitors = {
-        "DP-1" = {
-          res = "2560x1440";
-          hz = 120;
-          position = "0x0";
-          scale = "1.33";
-        };
-      };
-      capabilities = {
-        bluetooth = true;
-        tpm = true;
-        # yubikey = true;
-      };
-      # webcam = true;
-    };
-
-    system = {
-      boot = {
-        loader = "systemd-boot";
-        silent = true;
-      };
-      bluetooth.enable = true;
-      containers.enable = true;
-      emulation.enable = true;
-      networking.useRouterDns = true;
-      security = {
-        auditd.enable = true;
-        binaries.enable = true;
-      };
-      virtualization = {
-        enable = true;
-        windows.enable = true;
-      };
-    };
-  };
-
   boot.loader.systemd-boot.consoleMode = "max";
-
-  programs = {
-    hyprland.enable = true;
-  };
 
   services = {
     displayManager.defaultSession = "hyprland";

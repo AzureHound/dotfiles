@@ -1,8 +1,4 @@
-{
-  pkgs,
-  inputs,
-  ...
-}:
+{ pkgs, inputs, ... }:
 
 {
   imports = [
@@ -13,34 +9,14 @@
     inputs.nixos-raspberrypi.nixosModules.usb-gadget-ethernet
 
     ./disko.nix
-    ./hardware.nix
   ];
 
   boot.loader.raspberry-pi.bootloader = "kernel";
 
-  pixel = {
-    profiles = {
-      headless.enable = true;
-      server.enable = true;
-    };
-
-    system = {
-      boot = {
-        loader = "none";
-        silent = true;
-      };
-      networking.tailscale = {
-        enable = true;
-        mode = "server";
-      };
-      bluetooth.enable = true;
-    };
-  };
+  services.openthread-border-router.backboneInterfaces = [ "eth0" ];
 
   environment.systemPackages = with pkgs; [
     libraspberrypi
     raspberrypi-eeprom
   ];
-
-  services.openthread-border-router.backboneInterfaces = [ "eth0" ];
 }

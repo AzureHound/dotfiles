@@ -1,35 +1,97 @@
-[Legion]
-ipv4 = "10.10.0.4"
+# [Legion]
+# arch = "aarch64"
+# ipv4 = "10.10.0.4"
 
-[Legion.services]
-docker.enable = true
-filebrowser.enable = true
-forgejo.enable = true
-homepage.enable = true
-immich = { enable = true, host = "0.0.0.0" }
-karakeep.enable = true
-microbin.enable = true
-navidrome.enable = true
-nginx.enable = true
-opencloud.enable = true
-radicale.enable = true
-samba.enable = true
-search.enable = true
-syncthing.enable = true
-technitium.enable = true
-vaultwarden.enable = true
+# [Legion.profiles]
+# headless.enable = true
+# server.enable = true
+
+# [Legion.system]
+# boot = { loader = "none", silent = true }
+# networking.tailscale = { enable = true, mode = "server" }
+# bluetooth.enable = true
+
+# [Legion.services]
+# docker.enable = true
+# filebrowser.enable = true
+# forgejo.enable = true
+# homepage.enable = true
+# immich = { enable = true, host = "0.0.0.0" }
+# karakeep.enable = true
+# microbin.enable = true
+# navidrome.enable = true
+# nginx.enable = true
+# opencloud.enable = true
+# radicale.enable = true
+# samba.enable = true
+# search.enable = true
+# syncthing.enable = true
+# technitium.enable = true
+# vaultwarden.enable = true
 
 # db
-postgresql.enable = true
-redis.enable = true
+# postgresql.enable = true
+# redis.enable = true
 
-[Legion.services.home-assistant]
-enable = true
+# [Legion.services.home-assistant]
+# enable = true
 # radio = "/dev/serial/by-id/usb-SONOFF_SONOFF_Dongle_Plus_MG24_a8ad9d6a37a1ef11b4e1976661ce3355-if00-port0"
+
+[Newton]
+arch = "aarch64"
+class = "darwin"
+
+[Newton.profiles]
+graphical.enable = true
+workstation.enable = true
+
+[Notebook.profiles]
+graphical.enable = true
+workstation.enable = true
+laptop.enable = true
+
+[Notebook.device]
+cpu = "intel"
+gpu = "intel"
+capabilities = { bluetooth = true, tpm = true }
+# capabilities.yubikey = true
+webcam = true
+
+[Notebook.system]
+boot = { loader = "systemd-boot", silent = true }
+bluetooth.enable = true
+networking.tailscale.enable = true
+printing.enable = true
+security.binaries.enable = true
 
 # [Notebook.services]
 # filebrowser.enable = true
 
+[Nyx]
+class = "iso"
+
 # [Orion]
 # wakeOnLan = "enp7s0"
 # relay = { via = "Legion", services = ["immich", "jellyfin"] }
+
+[Orion.profiles]
+graphical.enable = true
+workstation.enable = true
+gaming.enable = true
+
+[Orion.device]
+cpu = "amd"
+gpu = "nvidia"
+capabilities = { bluetooth = true, tpm = true }
+# capabilities.yubikey = true
+# webcam = true
+monitors.DP-1 = { res = "2560x1440", hz = 120, position = "0x0", scale = "1.33" }
+
+[Orion.system]
+boot = { loader = "systemd-boot", silent = true }
+bluetooth.enable = true
+containers.enable = true
+emulation.enable = true
+networking.useRouterDns = true
+security = { auditd.enable = true, binaries.enable = true }
+virtualization = { enable = true, windows.enable = true }

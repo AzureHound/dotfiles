@@ -32,6 +32,19 @@ let
   forAllSystems = fn: lib.attrsets.mapAttrs (_: fn) pkgsFor;
 
   mkHosts = lib.attrsets.mapAttrs self.lib.mkHost;
+
+  fleet =
+    (lib.modules.evalModules {
+      modules = [
+        {
+          options.hosts = lib.options.mkOption {
+            type = lib.types.attrsOf (lib.types.submodule "${self}/hosts/fleet.nix");
+          };
+          config.hosts = lib.trivial.importTOML "${self}/hosts/fleet.toml";
+        }
+      ];
+    }).config.hosts;
+  hosts = lib.lists.partition (host: host.value.class == "darwin") (lib.attrsets.attrsToList fleet);
 in
 
 {
@@ -49,22 +62,6 @@ in
 
   formatter = forAllSystems (pkgs: pkgs.callPackage ./programs/formatter.nix { });
 
-  # Hosts
-  nixosConfigurations = mkHosts {
-    # Legion = {
-    #   arch = "aarch64-linux";
-    # };
-    Notebook = { };
-    Orion = { };
-    Nyx = {
-      class = "iso";
-    };
-  };
-
-  darwinConfigurations = mkHosts {
-    Newton = {
-      arch = "aarch64";
-      class = "darwin";
-    };
-  };
+  nixosConfigurations = mkHosts (lib.attrsets.listToAttrs hosts.wrong);
+  darwinConfigurations = mkHosts (lib.attrsets.listToAttrs hosts.right);
 }
