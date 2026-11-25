@@ -7,6 +7,8 @@
 }:
 
 lib.fixedPoints.makeExtensible (final: {
+  name = "eden";
+
   helpers = import ./helpers.nix { inherit lib; };
   mkHost = import ./mkhost.nix { inherit inputs lib pkgsFor; };
   modules = import ./modules.nix { inherit lib inputs; };

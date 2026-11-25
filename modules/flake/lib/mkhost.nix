@@ -8,8 +8,6 @@
 let
   inherit (inputs) self;
   inherit (lib.attrsets) mapAttrs;
-
-  name = "eden";
 in
 
 hostname:
@@ -35,7 +33,8 @@ in
 
 evalHost {
   specialArgs = {
-    inherit inputs name self;
+    inherit inputs self;
+    inherit (self.lib) name;
   };
 
   modules = [
