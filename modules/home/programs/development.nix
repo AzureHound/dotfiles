@@ -37,6 +37,7 @@ in
       # postgresql
       # scc
       # sqlite
+      tack
       # tldx
       # usage
       # uv
