@@ -11,6 +11,8 @@
     ./disko.nix
   ];
 
+  pixel.system.networking.tailscale.advertiseRoutes = [ "10.10.0.0/24" ];
+
   boot.loader.raspberry-pi.bootloader = "kernel";
 
   services.openthread-border-router.backboneInterfaces = [ "eth0" ];

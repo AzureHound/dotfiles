@@ -41,6 +41,11 @@ in
       default = config.services.resolved.enable;
     };
 
+    advertiseRoutes = mkOption {
+      type = listOf str;
+      default = [ ];
+    };
+
     exitNode = mkOption {
       type = nullOr str;
       default = null;
@@ -83,14 +88,18 @@ in
         ++ optional (cfg.mode == "server") "--advertise-exit-node"
         ++ optional (cfg.mode == "server" && cfg.lan != [ ]) "--advertise-routes=${concatStringsSep "," cfg.lan}"
       );
-      extraSetFlags =
-        optional (cfg.mode == "server" && cfg.lan != [ ]) "--advertise-routes=${concatStringsSep "," cfg.lan}"
-        ++ optional (!cfg.acceptDns) "--accept-dns=false";
+      extraSetFlags = optional (!cfg.acceptDns) "--accept-dns=false";
     };
 
-    # https://wiki.nixos.org/wiki/Tailscale#Native_nftables_Support_(Modern_Setup)
-    systemd.services.tailscaled.environment = mkIf config.networking.nftables.enable {
-      TS_DEBUG_FIREWALL_MODE = "nftables";
+    systemd.services = {
+      # https://wiki.nixos.org/wiki/Tailscale#Native_nftables_Support_(Modern_Setup)
+      tailscaled.environment = mkIf config.networking.nftables.enable {
+        TS_DEBUG_FIREWALL_MODE = "nftables";
+      };
+
+      tailscaled-set = mkIf (tailscale.extraSetFlags != [ ]) {
+        serviceConfig.RemainAfterExit = true;
+      };
     };
   };
 }
