@@ -26,12 +26,12 @@ in
   ];
 
   config = mkIf cfg.enable {
-    users.users.nginx.extraGroups = [ config.users.users.${name}.group ];
-
     services.nginx.virtualHosts.${cfg.domain} = {
       root = "/srv/homepage";
       locations."/".index = "index.html";
     };
+
+    users.users.nginx.extraGroups = [ config.users.users.${name}.group ];
 
     systemd.services.nginx.serviceConfig = {
       BindReadOnlyPaths = [

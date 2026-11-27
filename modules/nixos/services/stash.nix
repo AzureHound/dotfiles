@@ -36,16 +36,6 @@ in
       };
     };
 
-    users.users.stash.extraGroups = [ config.users.users.${name}.group ];
-
-    systemd.tmpfiles.settings."stash" = {
-      "${cfg.mediaDir}".d = {
-        mode = "2775";
-        user = name;
-        group = config.users.users.${name}.group;
-      };
-    };
-
     services = {
       stash = {
         enable = true;
@@ -79,9 +69,21 @@ in
       };
     };
 
-    systemd.services.stash.serviceConfig = {
-      BindReadOnlyPaths = mkForce [ ];
-      BindPaths = [ cfg.mediaDir ];
+    users.users.stash.extraGroups = [ config.users.users.${name}.group ];
+
+    systemd = {
+      services.stash.serviceConfig = {
+        BindReadOnlyPaths = mkForce [ ];
+        BindPaths = [ cfg.mediaDir ];
+      };
+
+      tmpfiles.settings."stash" = {
+        "${cfg.mediaDir}".d = {
+          mode = "2775";
+          user = name;
+          group = config.users.users.${name}.group;
+        };
+      };
     };
   };
 }

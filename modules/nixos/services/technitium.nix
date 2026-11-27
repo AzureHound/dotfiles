@@ -23,11 +23,6 @@ in
   ];
 
   config = mkIf cfg.enable {
-    networking.firewall = {
-      allowedTCPPorts = [ 53 ];
-      allowedUDPPorts = [ 53 ];
-    };
-
     services = {
       technitium-dns-server = {
         enable = true;
@@ -38,6 +33,11 @@ in
 
     systemd.services.technitium-dns-server.serviceConfig = {
       LogsDirectory = "technitium";
+    };
+
+    networking.firewall = {
+      allowedTCPPorts = [ 53 ];
+      allowedUDPPorts = [ 53 ];
     };
   };
 }

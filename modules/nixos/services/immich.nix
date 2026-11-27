@@ -34,11 +34,6 @@ in
       };
     };
 
-    users.users.immich.extraGroups = [
-      "render"
-      "video"
-    ];
-
     services = {
       immich = {
         enable = true;
@@ -275,5 +270,10 @@ in
     };
 
     networking.firewall.allowedTCPPorts = [ cfg.port ];
+
+    users.users.immich.extraGroups = [
+      "render"
+      "video"
+    ];
   };
 }

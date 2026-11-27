@@ -15,14 +15,6 @@ in
   imports = [ (mkService "samba" { }) ];
 
   config = mkIf config.pixel.services.samba.enable {
-    systemd.tmpfiles.settings."samba" = {
-      "/media/smb".d = {
-        mode = "0755";
-        user = name;
-        group = "users";
-      };
-    };
-
     services.samba = {
       enable = true;
       openFirewall = true;
@@ -43,6 +35,14 @@ in
           "directory mask" = "0755";
           "valid users" = name;
         };
+      };
+    };
+
+    systemd.tmpfiles.settings."samba" = {
+      "/media/smb".d = {
+        mode = "0755";
+        user = name;
+        group = "users";
       };
     };
   };

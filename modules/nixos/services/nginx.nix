@@ -63,19 +63,6 @@ in
     { networking = { inherit (cfg) domain; }; }
 
     (mkIf cfg.enable {
-      users.users.nginx.extraGroups = [ "acme" ];
-
-      networking.firewall = {
-        allowedTCPPorts = [
-          80
-          443
-        ];
-        allowedUDPPorts = [
-          80
-          443
-        ];
-      };
-
       services = {
         fail2ban.jails = {
           nginx-limit-req.settings = f2bweb;
@@ -124,6 +111,19 @@ in
           };
         };
       };
+
+      networking.firewall = {
+        allowedTCPPorts = [
+          80
+          443
+        ];
+        allowedUDPPorts = [
+          80
+          443
+        ];
+      };
+
+      users.users.nginx.extraGroups = [ "acme" ];
     })
   ];
 }

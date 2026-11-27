@@ -25,16 +25,6 @@ in
   ];
 
   config = mkIf cfg.enable {
-    users.users.stump.extraGroups = [ config.users.users.${name}.group ];
-
-    systemd.tmpfiles.settings."stump" = {
-      "${cfg.mediaDir}".d = {
-        mode = "2775";
-        user = name;
-        group = config.users.users.${name}.group;
-      };
-    };
-
     services = {
       stump = {
         enable = true;
@@ -53,8 +43,20 @@ in
       };
     };
 
-    systemd.services.stump.serviceConfig = {
-      ReadWritePaths = [ cfg.mediaDir ];
+    users.users.stump.extraGroups = [ config.users.users.${name}.group ];
+
+    systemd = {
+      services.stump.serviceConfig = {
+        ReadWritePaths = [ cfg.mediaDir ];
+      };
+
+      tmpfiles.settings."stump" = {
+        "${cfg.mediaDir}".d = {
+          mode = "2775";
+          user = name;
+          group = config.users.users.${name}.group;
+        };
+      };
     };
   };
 }

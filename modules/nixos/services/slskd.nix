@@ -29,21 +29,6 @@ in
       owner = "slskd";
     };
 
-    users.users.slskd.extraGroups = [ config.users.users.${name}.group ];
-
-    systemd.tmpfiles.settings."slskd" = {
-      "${cfg.mediaDir}".d = {
-        mode = "2775";
-        user = name;
-        group = config.users.users.${name}.group;
-      };
-      "${cfg.mediaDir}/incomplete".d = {
-        mode = "2775";
-        user = name;
-        group = config.users.users.${name}.group;
-      };
-    };
-
     services = {
       slskd = {
         enable = true;
@@ -71,6 +56,21 @@ in
       nginx.virtualHosts.${cfg.domain}.locations."/" = {
         proxyPass = "http://127.0.0.1:${toString cfg.port}";
         proxyWebsockets = true;
+      };
+    };
+
+    users.users.slskd.extraGroups = [ config.users.users.${name}.group ];
+
+    systemd.tmpfiles.settings."slskd" = {
+      "${cfg.mediaDir}".d = {
+        mode = "2775";
+        user = name;
+        group = config.users.users.${name}.group;
+      };
+      "${cfg.mediaDir}/incomplete".d = {
+        mode = "2775";
+        user = name;
+        group = config.users.users.${name}.group;
       };
     };
   };

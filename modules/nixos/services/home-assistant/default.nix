@@ -27,20 +27,6 @@ in
   ];
 
   config = mkIf cfg.enable {
-    networking.firewall = {
-      allowedTCPPorts = [ cfg.port ];
-      allowedUDPPorts = [
-        5353
-        5540
-      ];
-      interfaces.wpan0.allowedUDPPortRanges = mkIf thread [
-        {
-          from = 32768;
-          to = 60999;
-        }
-      ];
-    };
-
     services = {
       home-assistant = {
         enable = true;
@@ -203,14 +189,6 @@ in
         };
       };
 
-      postgresql = {
-        ensureDatabases = [ "hash" ];
-        ensureUsers = lib.lists.singleton {
-          name = "hash";
-          ensureDBOwnership = true;
-        };
-      };
-
       matterjs-server = {
         enable = true;
         extraArgs = [
@@ -232,6 +210,28 @@ in
           flowControl = false;
         };
       };
+
+      postgresql = {
+        ensureDatabases = [ "hash" ];
+        ensureUsers = lib.lists.singleton {
+          name = "hash";
+          ensureDBOwnership = true;
+        };
+      };
+    };
+
+    networking.firewall = {
+      allowedTCPPorts = [ cfg.port ];
+      allowedUDPPorts = [
+        5353
+        5540
+      ];
+      interfaces.wpan0.allowedUDPPortRanges = mkIf thread [
+        {
+          from = 32768;
+          to = 60999;
+        }
+      ];
     };
 
     systemd = {

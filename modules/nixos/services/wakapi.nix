@@ -76,16 +76,16 @@ in
         };
       };
 
-      nginx.virtualHosts.${cfg.domain} = {
-        locations."/".proxyPass = "http://${cfg.host}:${toString cfg.port}";
-      };
-
       postgresql = {
         ensureDatabases = [ "wakapi" ];
         ensureUsers = lib.lists.singleton {
           name = "wakapi";
           ensureDBOwnership = true;
         };
+      };
+
+      nginx.virtualHosts.${cfg.domain} = {
+        locations."/".proxyPass = "http://${cfg.host}:${toString cfg.port}";
       };
     };
   };
