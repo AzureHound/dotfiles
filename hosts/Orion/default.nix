@@ -8,8 +8,6 @@
 {
   imports = [
     inputs.disko.nixosModules.disko
-
-    ./disko.nix
   ];
 
   boot.loader.systemd-boot.consoleMode = "max";

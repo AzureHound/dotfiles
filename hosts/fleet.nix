@@ -28,6 +28,7 @@ let
   files = builtins.filter builtins.pathExists (
     map (file: ./${name}/${file}) [
       "default.nix"
+      "disko.nix"
       "hardware.nix"
     ]
   );

@@ -7,8 +7,6 @@
     inputs.nixos-raspberrypi.nixosModules.raspberry-pi-5.bluetooth
     inputs.nixos-raspberrypi.nixosModules.raspberry-pi-5.page-size-16k
     inputs.nixos-raspberrypi.nixosModules.usb-gadget-ethernet
-
-    ./disko.nix
   ];
 
   pixel.system.networking.tailscale.advertiseRoutes = [ "10.10.0.0/24" ];
