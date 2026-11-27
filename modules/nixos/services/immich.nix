@@ -234,7 +234,27 @@ in
             welcomeTemplate = "";
           };
 
-          theme.customCss = "";
+          theme.customCss =
+            let
+              t = self.lib.theme;
+            in
+
+            # css
+            ''
+              :root {
+                --immich-dark-primary: ${t.rgb.accent};
+                --immich-dark-bg: ${t.rgb.base};
+                --immich-dark-fg: ${t.rgb.text};
+                --immich-dark-gray: ${t.rgb.surface};
+              }
+
+              .dark {
+                --immich-ui-light: ${t.base};
+                --immich-ui-dark: ${t.text};
+                --immich-ui-muted: ${t.textMuted};
+                --immich-ui-gray: ${t.surface};
+              }
+            '';
 
           trash = {
             days = 30;

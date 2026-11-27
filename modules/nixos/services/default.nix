@@ -58,7 +58,7 @@ in
     ./home-assistant
     ./homepage.nix
     ./immich.nix
-    ./jellyfin.nix
+    ./jellyfin
     ./karakeep.nix
     ./microbin.nix
     ./navidrome.nix

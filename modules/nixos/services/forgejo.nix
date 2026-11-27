@@ -3,6 +3,7 @@
   self,
   pkgs,
   config,
+  options,
   ...
 }:
 
@@ -17,6 +18,8 @@ let
   rdomain = config.networking.domain;
 
   cfg = config.pixel.services.forgejo;
+
+  t = self.lib.theme;
 in
 
 {
@@ -42,15 +45,6 @@ in
         group = "forgejo";
       };
     };
-
-    systemd.services.forgejo = {
-      after = [ "postgresql.service" ];
-      requires = [ "postgresql.service" ];
-    };
-
-    networking.firewall.allowedTCPPorts = [
-      config.services.forgejo.settings.server.SSH_PORT
-    ];
 
     services = {
       fail2ban.jails.forgejo = journalJail "forgejo" [
@@ -95,6 +89,11 @@ in
           DEFAULT.APP_NAME = "Forgejo";
           attachment.ALLOWED_TYPES = "*/*";
 
+          # ui = {
+          #   DEFAULT_THEME = mkForce "oledpuccin";
+          #   THEMES = mkForce "oledpuccin,catppuccin-macchiato-lavender,forgejo-auto,forgejo-light,forgejo-dark";
+          # };
+          #
           "ui.meta" = {
             AUTHOR = "Eden";
             DESCRIPTION = "Self-hosted Forgejo";
@@ -202,11 +201,58 @@ in
       };
     };
 
+    networking.firewall.allowedTCPPorts = [
+      config.services.forgejo.settings.server.SSH_PORT
+    ];
+
+    systemd.services.forgejo = {
+      after = [ "postgresql.service" ];
+      requires = [ "postgresql.service" ];
+    };
+
     # Theme
-    catppuccin.forgejo = {
-      enable = true;
-      flavor = "macchiato";
-      accent = "lavender";
+    catppuccin = {
+      # sources.gitea = mkForce (
+      #   pkgs.runCommandLocal "catppuccin-gitea-oledpuccin" { } ''
+      #     cp -r ${options.catppuccin.sources.default.gitea} $out
+      #     chmod u+w $out
+      #     cat > $out/theme-oledpuccin.css <<'EOF'
+      #     @import "./theme-catppuccin-mocha-pink.css";
+      #
+      #     :root {
+      #     --color-body: ${t.base};
+      #     --color-navbar: ${t.base};
+      #     --color-nav-bg: ${t.base};
+      #     --color-header-wrapper: ${t.base};
+      #     --color-footer: ${t.base};
+      #
+      #     --color-box-body: ${t.surface};
+      #     --color-box-header: ${t.surface};
+      #     --color-code-bg: ${t.surface};
+      #
+      #     --color-box-body-highlight: ${t.surfaceRaised};
+      #     --color-button: ${t.surfaceRaised};
+      #     --color-card: ${t.surfaceRaised};
+      #     --color-input-background: ${t.surfaceRaised};
+      #     --color-input-toggle-background: ${t.surfaceRaised};
+      #     --color-menu: ${t.surfaceRaised};
+      #     --color-secondary-bg: ${t.surfaceRaised};
+      #     --color-markup-code-inline: ${t.surfaceRaised};
+      #     --color-code-sidebar-bg: ${t.surfaceRaised};
+      #     --color-tooltip-bg: ${t.surfaceRaised};
+      #
+      #     --color-secondary: ${t.border};
+      #     --color-timeline: ${t.border};
+      #     }
+      #     EOF
+      #   ''
+      # );
+
+      forgejo = {
+        enable = true;
+        flavor = "macchiato";
+        accent = "lavender";
+      };
     };
   };
 }

@@ -12,6 +12,7 @@ lib.fixedPoints.makeExtensible (final: {
   helpers = import ./helpers.nix { inherit lib; };
   mkHost = import ./mkhost.nix { inherit inputs lib pkgsFor; };
   modules = import ./modules.nix { inherit lib inputs; };
+  theme = import ./theme.nix;
   validators = import ./validators.nix { inherit lib; };
 
   inherit (final.hardware) isx86Linux;

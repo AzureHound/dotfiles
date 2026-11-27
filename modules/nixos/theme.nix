@@ -1,5 +1,6 @@
 {
   lib,
+  self,
   config,
   inputs,
   ...
@@ -7,29 +8,34 @@
 
 let
   inherit (lib.modules) mkIf;
+  inherit (lib.strings) removePrefix;
+
+  t = self.lib.theme;
 in
 
 {
   imports = [ inputs.catppuccin.nixosModules.catppuccin ];
 
   config = {
-    console.colors = mkIf config.pixel.profiles.graphical.enable [
-      (if config.pixel.catppuccin.oled.enable then "000000" else "24273a")
-      "ed8796"
-      "a6da95"
-      "eed49f"
-      "8aadf4"
-      "f5bde6"
-      "8bd5ca"
-      "b8c0e0"
-      "5b6078"
-      "ed8796"
-      "a6da95"
-      "eed49f"
-      "8aadf4"
-      "f5bde6"
-      "8bd5ca"
-      "a5adcb"
-    ];
+    console.colors = mkIf config.pixel.profiles.graphical.enable (
+      map (removePrefix "#") [
+        (if config.pixel.catppuccin.oled.enable then "000000" else t.base)
+        t.red
+        t.green
+        t.yellow
+        t.blue
+        t.pink
+        t.teal
+        t.text
+        t.textSubtle
+        t.red
+        t.green
+        t.yellow
+        t.blue
+        t.pink
+        t.teal
+        t.textMuted
+      ]
+    );
   };
 }

@@ -93,45 +93,49 @@ in
 
           frontend.themes.mushroom_custom =
             let
+              t = self.lib.theme;
               c = {
-                rosewater = "#f4dbd6";
-                pink = "#f5bde6";
-                mauve = "#c6a0f6";
-                red = "#ed8796";
-                peach = "#f5a97f";
-                yellow = "#eed49f";
-                green = "#a6da95";
-                teal = "#8bd5ca";
-                sky = "#91d7e3";
-                blue = "#8aadf4";
-                lavender = "#b7bdf8";
-                text = "#cad3f5";
-                subtext0 = "#a5adcb";
-                overlay0 = "#6e738d";
-                surface0 = "#363a4f";
-                surface1 = "#494d64";
-                base = "#24273a";
-                mantle = "#1e2030";
-                crust = "#181926";
+                inherit (t)
+                  rosewater
+                  pink
+                  mauve
+                  red
+                  peach
+                  yellow
+                  green
+                  teal
+                  sky
+                  blue
+                  lavender
+                  text
+                  base
+                  ;
+                subtext0 = t.textMuted;
+                overlay0 = t.textSubtle;
+                surface0 = t.border;
+                surface1 = t.borderStrong;
+                mantle = t.base;
+                crust = t.surface;
               };
+              rgb = name: lib.strings.replaceStrings [ " " ] [ ", " ] t.rgb.${name};
             in
 
             {
               modes.dark = { };
 
-              primary-color = c.pink;
-              accent-color = c.pink;
-              rgb-primary-color = "245, 189, 230";
-              rgb-accent-color = "245, 189, 230";
+              primary-color = c.lavender;
+              accent-color = c.lavender;
+              rgb-primary-color = rgb "lavender";
+              rgb-accent-color = rgb "lavender";
               light-primary-color = c.rosewater;
               dark-primary-color = c.mauve;
-              text-primary-color = c.crust;
-              text-accent-color = c.crust;
+              text-primary-color = t.textOnAccent;
+              text-accent-color = t.textOnAccent;
 
               primary-text-color = c.text;
               secondary-text-color = c.subtext0;
               disabled-text-color = c.overlay0;
-              rgb-primary-text-color = "202, 211, 245";
+              rgb-primary-text-color = rgb "lavender";
 
               primary-background-color = c.base;
               secondary-background-color = c.mantle;
@@ -147,16 +151,16 @@ in
               sidebar-background-color = c.base;
               sidebar-text-color = c.subtext0;
               sidebar-icon-color = c.subtext0;
-              sidebar-selected-text-color = c.pink;
-              sidebar-selected-icon-color = c.pink;
+              sidebar-selected-text-color = c.lavender;
+              sidebar-selected-icon-color = c.lavender;
 
               border-color = c.surface0;
               divider-color = c.surface0;
               outline-color = c.surface1;
 
               state-icon-color = c.lavender;
-              state-active-color = c.pink;
-              state-on-color = c.pink;
+              state-active-color = c.lavender;
+              state-on-color = c.lavender;
               state-off-color = c.overlay0;
               state-unavailable-color = c.surface1;
 
@@ -165,28 +169,28 @@ in
               success-color = c.green;
               info-color = c.blue;
 
-              switch-checked-color = c.pink;
-              switch-checked-button-color = c.pink;
+              switch-checked-color = c.lavender;
+              switch-checked-button-color = c.lavender;
               switch-checked-track-color = c.mauve;
               switch-unchecked-button-color = c.overlay0;
               switch-unchecked-track-color = c.surface0;
-              paper-slider-knob-color = c.pink;
-              paper-slider-active-color = c.pink;
+              paper-slider-knob-color = c.lavender;
+              paper-slider-active-color = c.lavender;
               paper-slider-container-color = c.surface0;
 
-              mush-rgb-state-light = "238, 212, 159"; # yellow
-              mush-rgb-red = "237, 135, 150";
-              mush-rgb-pink = "245, 189, 230";
-              mush-rgb-purple = "198, 160, 246";
-              mush-rgb-blue = "138, 173, 244";
-              mush-rgb-light-blue = "145, 215, 227";
-              mush-rgb-cyan = "145, 215, 227";
-              mush-rgb-teal = "139, 213, 202";
-              mush-rgb-green = "166, 218, 149";
-              mush-rgb-yellow = "238, 212, 159";
-              mush-rgb-orange = "245, 169, 127";
-              mush-rgb-grey = "110, 115, 141";
-              mush-rgb-disabled = "73, 77, 100";
+              mush-rgb-state-light = rgb "yellow";
+              mush-rgb-red = rgb "red";
+              mush-rgb-lavender = rgb "lavender";
+              mush-rgb-purple = rgb "mauve";
+              mush-rgb-blue = rgb "blue";
+              mush-rgb-light-blue = rgb "sky";
+              mush-rgb-cyan = rgb "sky";
+              mush-rgb-teal = rgb "teal";
+              mush-rgb-green = rgb "green";
+              mush-rgb-yellow = rgb "yellow";
+              mush-rgb-orange = rgb "peach";
+              mush-rgb-grey = rgb "textSubtle";
+              mush-rgb-disabled = rgb "borderStrong";
 
               mush-title-padding = "12px 12px 6px";
               ha-card-box-shadow = "inset 0px 0px 0px 1px var(--border-color)";
