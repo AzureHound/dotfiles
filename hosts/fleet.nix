@@ -49,6 +49,7 @@ in
         "nixos"
         "darwin"
         "iso"
+        "unmanaged"
       ];
       default = "nixos";
     };
