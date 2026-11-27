@@ -77,5 +77,7 @@ in
       config.services.qbittorrent.torrentingPort
       cfg.port
     ];
+
+    systemd.services.qbittorrent.serviceConfig.UMask = "0002";
   };
 }

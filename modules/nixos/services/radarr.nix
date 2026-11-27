@@ -36,5 +36,7 @@ in
     };
 
     networking.firewall.allowedTCPPorts = [ cfg.port ];
+
+    systemd.services.radarr.serviceConfig.UMask = lib.mkForce "0002";
   };
 }
