@@ -12,10 +12,11 @@ let
   inherit (lib.options) mkOption mkEnableOption;
   inherit (lib.strings) concatStringsSep;
   inherit (lib.types)
+    bool
     enum
     listOf
-    str
     nullOr
+    str
     ;
 
   inherit (config.services) tailscale;
@@ -28,6 +29,16 @@ in
   options.pixel.system.networking.tailscale = {
     enable = mkEnableOption "Tailscale VPN" // {
       # default = true;
+    };
+
+    tailnet = mkOption {
+      type = nullOr str;
+      default = null;
+    };
+
+    acceptDns = mkOption {
+      type = bool;
+      default = config.services.resolved.enable;
     };
 
     exitNode = mkOption {
@@ -52,8 +63,9 @@ in
   config = mkIf cfg.enable {
     sops.secrets.tailscale = mkSecret { file = "tailscale"; };
 
-    networking.firewall = {
-      trustedInterfaces = [ "${tailscale.interfaceName}" ];
+    networking = {
+      firewall.trustedInterfaces = [ "${tailscale.interfaceName}" ];
+      search = mkIf (!cfg.acceptDns && cfg.tailnet != null) [ cfg.tailnet ];
     };
 
     services.tailscale = {
@@ -71,6 +83,7 @@ in
         ++ optional (cfg.mode == "server") "--advertise-exit-node"
         ++ optional (cfg.mode == "server" && cfg.lan != [ ]) "--advertise-routes=${concatStringsSep "," cfg.lan}"
       );
+      extraSetFlags = optional (!cfg.acceptDns) "--accept-dns=false";
     };
 
     # https://wiki.nixos.org/wiki/Tailscale#Native_nftables_Support_(Modern_Setup)
