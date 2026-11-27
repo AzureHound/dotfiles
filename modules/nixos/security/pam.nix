@@ -16,12 +16,12 @@ let
   ];
 
   mkService = {
-    enableGnomeKeyring = true;
     gnupg = {
       enable = true;
       noAutostart = true;
       storeOnly = true;
     };
+    oo7.enable = true;
   };
 in
 
