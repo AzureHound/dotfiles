@@ -83,7 +83,9 @@ in
         ++ optional (cfg.mode == "server") "--advertise-exit-node"
         ++ optional (cfg.mode == "server" && cfg.lan != [ ]) "--advertise-routes=${concatStringsSep "," cfg.lan}"
       );
-      extraSetFlags = optional (!cfg.acceptDns) "--accept-dns=false";
+      extraSetFlags =
+        optional (cfg.mode == "server" && cfg.lan != [ ]) "--advertise-routes=${concatStringsSep "," cfg.lan}"
+        ++ optional (!cfg.acceptDns) "--accept-dns=false";
     };
 
     # https://wiki.nixos.org/wiki/Tailscale#Native_nftables_Support_(Modern_Setup)
