@@ -1,3 +1,1 @@
-{
-  networking.wakeOnLan.enable = false;
-}
+{ networking.wakeOnLan.enable = false; }
