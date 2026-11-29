@@ -6,26 +6,23 @@ local colors = require("theme.colors")
 hl.config({
   plugin = {
     hyprexpo = {
-      columns = 3,
-      gaps_in = 6,
-      gaps_out = 0,
-      bg_col = colors.surface0,
-      workspace_method = "first 1",
-
-      keynav_enable = 1,
-      number_key_mode = "passthrough",
+      overview_mode = "grid",
+      gaps_in = 5,
+      gaps_out = 2,
       label_enable = 0,
+      bg_col = colors.surface0,
+
       border_width = 2,
       border_color_current = colors.rosewater,
       border_color_focus = colors.mauve,
       border_color_hover = colors.overlay0,
 
+      drag_drop_proxy_border_width = 3,
+      drag_drop_proxy_rounding = 0,
       drag_drop_proxy_color = "rgba(8aadf422)",
       drag_drop_proxy_active_color = "rgba(6e738d44)",
       drag_drop_proxy_border_color = "rgba(b7bdf8ee) rgba(8bd5caee) 45deg",
       drag_drop_source_border_color = colors.yellow,
-      drag_drop_proxy_border_width = 3,
-      drag_drop_proxy_rounding = 0,
     },
   },
 })

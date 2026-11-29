@@ -11,8 +11,8 @@ let
   hyprexpo = pkgs.callPackage (pkgs.fetchFromGitHub {
     owner = "sandwichfarm";
     repo = "hyprexpo";
-    rev = "v0.57.1";
-    hash = "sha256-scuBNOlg6AxrjMHdywZJGmsWGoCs330JgqqE2L0sQek=";
+    rev = "v0.57.2+1";
+    hash = "sha256-6RHapQW788rBE2DlNFmfClYZLX65ugr4bT/HV9SJbIc=";
   }) { };
 in
 
