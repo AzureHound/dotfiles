@@ -70,6 +70,7 @@
     # dolphin-emu
     # eden
     mkpkg.greenlight
+    mkpkg.longshot
     # pcsx2
     # rpcs3
     # shadps4
