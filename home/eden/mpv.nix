@@ -87,6 +87,7 @@ in
         alang = "en,jpn,jp";
         slang = "eng,en";
         vlang = "en,eng,jpn";
+        sid = "no";
         blend-subtitles = "yes";
         sub-scale = 1;
         sub-font = "JetBrainsMono Nerd Font";
