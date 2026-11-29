@@ -17,7 +17,14 @@ let
 
   monitorList = mapAttrsToList (output: mon: {
     inherit output;
-    inherit (mon) position scale;
+    inherit (mon)
+      position
+      scale
+      bitdepth
+      cm
+      sdrbrightness
+      sdrsaturation
+      ;
     mode = "${mon.res}@${toString mon.hz}";
   }) monitors;
 in

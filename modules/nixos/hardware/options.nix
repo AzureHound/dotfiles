@@ -40,6 +40,16 @@ in
               type = types.str;
               default = "srgb";
             };
+
+            sdrbrightness = mkOption {
+              type = types.str;
+              default = "1.0";
+            };
+
+            sdrsaturation = mkOption {
+              type = types.str;
+              default = "1.0";
+            };
           };
         }
       );

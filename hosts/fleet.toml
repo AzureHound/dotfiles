@@ -85,7 +85,8 @@ gpu = "nvidia"
 capabilities = { bluetooth = true, tpm = true }
 # capabilities.yubikey = true
 # webcam = true
-monitors.DP-1 = { res = "2560x1440", hz = 120, position = "0x0", scale = "1.33" }
+# monitors.DP-1 = { res = "2560x1440", hz = 120, position = "0x0", scale = "1.33", bitdepth = 10, cm = "auto" }
+monitors.DP-1 = { res = "2560x1440", hz = 120, position = "0x0", scale = "1.33", bitdepth = 10, cm = "hdr", sdrbrightness = "1.2", sdrsaturation = "1.0" }
 
 [Orion.system]
 boot = { loader = "systemd-boot", silent = true }
