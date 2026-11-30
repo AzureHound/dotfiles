@@ -11,6 +11,7 @@
     ./pam.nix
     ./polkit.nix
     # ./run0.nix
+    ./u2f.nix
     ./sudo.nix
   ];
 }

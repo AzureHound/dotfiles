@@ -94,5 +94,10 @@ bluetooth.enable = true
 containers.enable = true
 emulation.enable = true
 networking.useRouterDns = true
-security = { auditd.enable = true, binaries.enable = true }
 virtualization = { enable = true, windows.enable = true }
+
+[Orion.system.security]
+auditd.enable = true
+binaries.enable = true
+# register the key with pamu2fcfg into ~/.config/Yubico/u2f_keys before rebuilding
+# u2f.enable = true
