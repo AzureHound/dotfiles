@@ -31,29 +31,27 @@ hl.config({
 hl.bind("ALT + ESCAPE", function() hl.plugin.hyprexpo.expo("toggle") end)
 
 hl.define_submap("hyprexpo", function()
-  hl.bind("h", function() hl.plugin.hyprexpo.kb_focus("left") end)
-  hl.bind("j", function() hl.plugin.hyprexpo.kb_focus("down") end)
-  hl.bind("k", function() hl.plugin.hyprexpo.kb_focus("up") end)
-  hl.bind("l", function() hl.plugin.hyprexpo.kb_focus("right") end)
-
-  hl.bind("left",  function() hl.plugin.hyprexpo.kb_focus("left") end)
-  hl.bind("right", function() hl.plugin.hyprexpo.kb_focus("right") end)
-  hl.bind("up",    function() hl.plugin.hyprexpo.kb_focus("up") end)
-  hl.bind("down",  function() hl.plugin.hyprexpo.kb_focus("down") end)
+  local dirs = {
+    { "h", "left" },
+    { "j", "down" },
+    { "k", "up" },
+    { "l", "right" },
+    { "left", "left" },
+    { "right", "right" },
+    { "up", "up" },
+    { "down", "down" },
+  }
+  for _, d in ipairs(dirs) do
+    hl.bind(d[1], function() hl.plugin.hyprexpo.kb_focus(d[2]) end)
+  end
 
   hl.bind("return", function() hl.plugin.hyprexpo.kb_confirm() end)
   hl.bind("escape", function() hl.plugin.hyprexpo.expo("cancel") end)
 
-  hl.bind("1", function() hl.plugin.hyprexpo.kb_selecti(1) end)
-  hl.bind("2", function() hl.plugin.hyprexpo.kb_selecti(2) end)
-  hl.bind("3", function() hl.plugin.hyprexpo.kb_selecti(3) end)
-  hl.bind("4", function() hl.plugin.hyprexpo.kb_selecti(4) end)
-  hl.bind("5", function() hl.plugin.hyprexpo.kb_selecti(5) end)
-  hl.bind("6", function() hl.plugin.hyprexpo.kb_selecti(6) end)
-  hl.bind("7", function() hl.plugin.hyprexpo.kb_selecti(7) end)
-  hl.bind("8", function() hl.plugin.hyprexpo.kb_selecti(8) end)
-  hl.bind("9", function() hl.plugin.hyprexpo.kb_selecti(9) end)
-  hl.bind("0", function() hl.plugin.hyprexpo.kb_selecti(10) end)
+  for i = 1, 10 do
+    local idx = i % 10
+    hl.bind(tostring(idx), function() hl.plugin.hyprexpo.kb_selecti(i) end)
+  end
 
   hl.bind("catchall", function() hl.dsp.submap("reset") end)
 end)

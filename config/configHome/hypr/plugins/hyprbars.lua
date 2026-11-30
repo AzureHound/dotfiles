@@ -1,4 +1,6 @@
 local home = os.getenv("HOME")
+local colors = require("theme.colors")
+
 dofile(home .. "/Developer/dotfiles/config/hypr/theme/colors.lua")
 
 -- Conf
@@ -31,23 +33,27 @@ hl.config({
   },
 })
 
-hl.plugin.hyprbars.add_button({
-  bg_color = "rgb(ed8796)",
-  size = 15,
-  icon = "󰖭",
-  action = "hyprctl dispatch killactive",
-})
+local buttons = {
+  {
+    bg_color = "rgb(ed8796)",
+    size = 15,
+    icon = "󰖭",
+    action = "hyprctl dispatch killactive",
+  },
+  {
+    bg_color = "rgb(eed49f)",
+    size = 15,
+    icon = "",
+    action = 'hyprctl dispatch exec "pypr toggle_special minimized"',
+  },
+  {
+    bg_color = "rgb(a6da95)",
+    size = 15,
+    icon = "󱓼",
+    action = "hyprctl dispatch fullscreen 1",
+  },
+}
 
-hl.plugin.hyprbars.add_button({
-  bg_color = "rgb(eed49f)",
-  size = 15,
-  icon = "",
-  action = 'hyprctl dispatch exec "pypr toggle_special minimized"',
-})
-
-hl.plugin.hyprbars.add_button({
-  bg_color = "rgb(a6da95)",
-  size = 15,
-  icon = "󱓼",
-  action = "hyprctl dispatch fullscreen 1",
-})
+for _, btn in ipairs(buttons) do
+  hl.plugin.hyprbars.add_button(btn)
+end

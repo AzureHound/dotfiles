@@ -25,252 +25,424 @@ hl.config({
 -- █▄▀ █▀▀ █▄█ █▄▄ █ █▄ █ █▀▄ █ █▄ █ █▀▀ █▀
 -- █ █ ██▄  █  █▄█ █ █ ▀█ █▄▀ █ █ ▀█ █▄█ ▄█
 
--- hl.bind(meta .. " + P", hl.dsp.window.pin())
-hl.bind(meta .. " + P", hl.dsp.exec_cmd(scripts .. "/pin"))
--- hl.bind(meta .. " + O", hl.dsp.window.pseudo())
-hl.bind(meta .. " + S", hl.dsp.layout("togglesplit"))
-hl.bind(meta .. " + F", hl.dsp.window.fullscreen(0))
-hl.bind(meta .. " + SHIFT + F", hl.dsp.window.fullscreen(1))
-hl.bind(meta .. " + U", hl.dsp.focus({ urgent_or_last = true }))
-hl.bind(meta .. " + SPACE", hl.dsp.exec_cmd(scripts .. "/toggle_floating"))
-hl.bind(meta .. " + " .. hyper .. " + SPACE", hl.dsp.exec_cmd(scripts .. "/allfloat"))
-hl.bind(meta .. " + C", hl.dsp.window.center())
-hl.bind(meta .. " + " .. hyper .. " + P", performance)
-hl.bind(meta .. " + " .. hyper .. " + ESCAPE", hl.dsp.exec_cmd("wl-freeze -a -s"))
-hl.bind(meta .. " + ALT + BACKSPACE", hl.dsp.window.set_prop({ prop = "opaque", value = "toggle" }))
-hl.bind(meta .. " + ALT + SHIFT + BACKSPACE", hl.dsp.exec_cmd(scripts .. "/gaps"))
-hl.bind(meta .. " + ALT + 0", hl.dsp.exec_cmd(bin .. "/caffeine"))
-hl.bind(meta .. " + Q", kill)
-hl.bind(meta .. " + " .. hyper .. " + R", hl.dsp.exec_cmd("hyprctl reload"))
-hl.bind(hyper .. " + CTRL + DELETE", hl.dsp.exit()) -- Kill Hyprland
+local binds = {
+  -- { meta .. " + P", hl.dsp.window.pin() },
+  { meta .. " + P", hl.dsp.exec_cmd(scripts .. "/pin") },
+  -- { meta .. " + O", hl.dsp.window.pseudo() },
+  { meta .. " + S", hl.dsp.layout("togglesplit") },
+  { meta .. " + F", hl.dsp.window.fullscreen(0) },
+  { meta .. " + SHIFT + F", hl.dsp.window.fullscreen(1) },
+  { meta .. " + U", hl.dsp.focus({ urgent_or_last = true }) },
+  { meta .. " + SPACE", hl.dsp.exec_cmd(scripts .. "/toggle_floating") },
+  { meta .. " + " .. hyper .. " + SPACE", hl.dsp.exec_cmd(scripts .. "/allfloat") },
+  { meta .. " + C", hl.dsp.window.center() },
+  { meta .. " + " .. hyper .. " + P", performance },
+  { meta .. " + " .. hyper .. " + ESCAPE", hl.dsp.exec_cmd("wl-freeze -a -s") },
+  { meta .. " + ALT + BACKSPACE", hl.dsp.window.set_prop({ prop = "opaque", value = "toggle" }) },
+  { meta .. " + ALT + SHIFT + BACKSPACE", hl.dsp.exec_cmd(scripts .. "/gaps") },
+  { meta .. " + ALT + 0", hl.dsp.exec_cmd(bin .. "/caffeine") },
+  { meta .. " + Q", kill },
+  { meta .. " + " .. hyper .. " + R", hl.dsp.exec_cmd("hyprctl reload") },
+  { hyper .. " + CTRL + DELETE", hl.dsp.exit() }, -- Kill Hyprland
 
--- Pickers/Launchers
-hl.bind("ALT + SPACE", hl.dsp.exec_cmd(vars.launcher))
-hl.bind(hyper .. " + CTRL + E", hl.dsp.exec_cmd(scripts .. "/emoji"))
-hl.bind(hyper .. " + CTRL + G", hl.dsp.exec_cmd(scripts .. "/glyph"))
-hl.bind(hyper .. " + CTRL + S", hl.dsp.exec_cmd(scripts .. "/ocr"))
-hl.bind(hyper .. " + CTRL + C", hl.dsp.exec_cmd(scripts .. "/pigment"))
-hl.bind(hyper .. " + CTRL + R", hl.dsp.exec_cmd(bin .. "/screenrecord"))
--- hl.bind(hyper .. " + CTRL + R + SPACE", hl.dsp.exec_cmd(bin .. "/screenrecord -a"))
-hl.bind(hyper .. " + ESCAPE + 9", hl.dsp.exec_cmd(scripts .. "/gamemode"))
-hl.bind(meta .. " + CTRL + W", hl.dsp.exec_cmd(scripts .. "/webcam"))
--- hl.bind(hyper .. " + CTRL + E", hl.dsp.exec_cmd(launcher_scripts .. "/emoji/emoji"))
-hl.bind(meta .. " + ALT + SPACE", hl.dsp.exec_cmd(launcher_scripts .. "/windows/windows"))
--- hl.bind(hyper .. " + CTRL + Y", hl.dsp.exec_cmd(launcher_scripts .. "/clipboard/clipboard"))
-hl.bind(meta .. " + ESCAPE", hl.dsp.exec_cmd(launcher_scripts .. "/powermenu/powermenu"))
-hl.bind(hyper .. " + RETURN", hl.dsp.exec_cmd(launcher_scripts .. "/game-launcher/game_launcher"))
-hl.bind("PRINT", hl.dsp.exec_cmd(launcher_scripts .. "/screenshot/screenshot --freeze"))
-hl.bind("CTRL + ESCAPE", hl.dsp.exec_cmd(launcher_scripts .. "/screenshot/screenshot --freeze"))
--- hl.bind("CTRL + ALT + M", hl.dsp.exec_cmd(vars.term .. " " .. bin .. "/hidpi"))
-hl.bind(meta .. " + I", hl.dsp.exec_cmd(vars.tmux .. " multiplexer"))
-hl.bind(hyper .. " + BACKSLASH", hl.dsp.exec_cmd("kitten quick-access-terminal"))
+  -- Pickers/Launchers
+  { "ALT + SPACE", hl.dsp.exec_cmd(vars.launcher) },
+  { hyper .. " + CTRL + E", hl.dsp.exec_cmd(scripts .. "/emoji") },
+  { hyper .. " + CTRL + G", hl.dsp.exec_cmd(scripts .. "/glyph") },
+  { hyper .. " + CTRL + S", hl.dsp.exec_cmd(scripts .. "/ocr") },
+  { hyper .. " + CTRL + C", hl.dsp.exec_cmd(scripts .. "/pigment") },
+  { hyper .. " + CTRL + R", hl.dsp.exec_cmd(bin .. "/screenrecord") },
+  -- { hyper .. " + CTRL + R + SPACE", hl.dsp.exec_cmd(bin .. "/screenrecord -a") },
+  { hyper .. " + ESCAPE + 9", hl.dsp.exec_cmd(scripts .. "/gamemode") },
+  { meta .. " + CTRL + W", hl.dsp.exec_cmd(scripts .. "/webcam") },
+  -- { hyper .. " + CTRL + E", hl.dsp.exec_cmd(launcher_scripts .. "/emoji/emoji") },
+  { meta .. " + ALT + SPACE", hl.dsp.exec_cmd(launcher_scripts .. "/windows/windows") },
+  -- { hyper .. " + CTRL + Y", hl.dsp.exec_cmd(launcher_scripts .. "/clipboard/clipboard") },
+  { meta .. " + ESCAPE", hl.dsp.exec_cmd(launcher_scripts .. "/powermenu/powermenu") },
+  { hyper .. " + RETURN", hl.dsp.exec_cmd(launcher_scripts .. "/game-launcher/game_launcher") },
+  { "PRINT", hl.dsp.exec_cmd(launcher_scripts .. "/screenshot/screenshot --freeze") },
+  { "CTRL + ESCAPE", hl.dsp.exec_cmd(launcher_scripts .. "/screenshot/screenshot --freeze") },
+  -- { "CTRL + ALT + M", hl.dsp.exec_cmd(vars.term .. " " .. bin .. "/hidpi") },
+  { meta .. " + I", hl.dsp.exec_cmd(vars.tmux .. " multiplexer") },
+  { hyper .. " + BACKSLASH", hl.dsp.exec_cmd("kitten quick-access-terminal") },
 
--- Notification Panel
-hl.bind(meta .. " + N", hl.dsp.exec_cmd(vars.notifications.toggle))
-hl.bind(meta .. " + CTRL + N", hl.dsp.exec_cmd(vars.notifications.read))
-hl.bind(meta .. " + ALT + N", hl.dsp.exec_cmd(vars.notifications.disturb))
-hl.bind(meta .. " + SHIFT + N", hl.dsp.exec_cmd(vars.notifications.reload))
+  -- Notification Panel
+  { meta .. " + N", hl.dsp.exec_cmd(vars.notifications.toggle) },
+  { meta .. " + CTRL + N", hl.dsp.exec_cmd(vars.notifications.read) },
+  { meta .. " + ALT + N", hl.dsp.exec_cmd(vars.notifications.disturb) },
+  { meta .. " + SHIFT + N", hl.dsp.exec_cmd(vars.notifications.reload) },
 
--- Wallpaper
--- hl.bind(meta .. " + SHIFT + W", hl.dsp.exec_cmd(vars.pypr .. " wall next"))
-hl.bind(meta .. " + SHIFT + W", hl.dsp.exec_cmd(scripts .. "/wallpaper"))
-hl.bind(meta .. " + W", hl.dsp.exec_cmd(launcher_scripts .. "/wallpaper/wallpaper"))
--- hl.bind(meta .. " + SHIFT + W", hl.dsp.exec_cmd(scripts .. "/mpvpaper"))
--- hl.bind(meta .. " + W", hl.dsp.exec_cmd(launcher_scripts .. "/wallpaper/mpvpaper"))
+  -- Wallpaper
+  -- { meta .. " + SHIFT + W", hl.dsp.exec_cmd(vars.pypr .. " wall next") },
+  { meta .. " + SHIFT + W", hl.dsp.exec_cmd(scripts .. "/wallpaper") },
+  { meta .. " + W", hl.dsp.exec_cmd(launcher_scripts .. "/wallpaper/wallpaper") },
+  -- { meta .. " + SHIFT + W", hl.dsp.exec_cmd(scripts .. "/mpvpaper") },
+  -- { meta .. " + W", hl.dsp.exec_cmd(launcher_scripts .. "/wallpaper/mpvpaper") },
 
--- vars
-hl.bind(meta .. " + RETURN", hl.dsp.exec_cmd(vars.term))
-hl.bind(meta .. " + SHIFT + RETURN", hl.dsp.exec_cmd(vars.term_ALT))
-hl.bind(meta .. " + B", hl.dsp.exec_cmd(vars.browser))
-hl.bind(hyper .. " + CTRL + P", hl.dsp.exec_cmd(vars.browser_ALT .. " --private-window"))
-hl.bind(meta .. " + E", hl.dsp.exec_cmd(vars.file_mgr))
-hl.bind(meta .. " + SHIFT + E", hl.dsp.exec_cmd(vars.file_mgr_gui))
+  -- Vars
+  { meta .. " + RETURN", hl.dsp.exec_cmd(vars.term) },
+  { meta .. " + SHIFT + RETURN", hl.dsp.exec_cmd(vars.term_ALT) },
+  { meta .. " + B", hl.dsp.exec_cmd(vars.browser) },
+  { hyper .. " + CTRL + P", hl.dsp.exec_cmd(vars.browser_ALT .. " --private-window") },
+  { meta .. " + E", hl.dsp.exec_cmd(vars.file_mgr) },
+  { meta .. " + SHIFT + E", hl.dsp.exec_cmd(vars.file_mgr_gui) },
 
-hl.bind(meta .. " + A", hl.dsp.submap("vars"))
-hl.define_submap("vars", function()
-  hl.bind("A", hl.dsp.exec_cmd(launch("android-file-transfer")))
-  hl.bind("C", hl.dsp.exec_cmd(launch("gnome-calculator")))
-  -- hl.bind("E", hl.dsp.exec_cmd(launch("easyeffects")))
-  -- hl.bind("F", hl.dsp.exec_cmd(launch("fragments")))
-  hl.bind("O", hl.dsp.exec_cmd(launch(vars.notes)))
-  hl.bind("Q", hl.dsp.exec_cmd(launch("qutebrowser")))
-  hl.bind("S", hl.dsp.exec_cmd(launch("spotify")))
-  hl.bind("T", hl.dsp.exec_cmd(launch(vars.mail)))
-  -- hl.bind("V", hl.dsp.exec_cmd(launch("vscodium")))
-  hl.bind("Y", hl.dsp.exec_cmd(launch("org.nickvision.tubeconverter")))
-  hl.bind("X", hl.dsp.exec_cmd(launch(vars.editor_gui)))
+  {
+    meta .. " + A",
+    hl.dsp.submap("vars"),
+    submap = {
+      name = "vars",
+      binds = {
+        { "A", hl.dsp.exec_cmd(launch("android-file-transfer")) },
+        { "C", hl.dsp.exec_cmd(launch("gnome-calculator")) },
+        -- { "E", hl.dsp.exec_cmd(launch("easyeffects")) },
+        -- { "F", hl.dsp.exec_cmd(launch("fragments")) },
+        { "O", hl.dsp.exec_cmd(launch(vars.notes)) },
+        { "Q", hl.dsp.exec_cmd(launch("qutebrowser")) },
+        { "S", hl.dsp.exec_cmd(launch("spotify")) },
+        { "T", hl.dsp.exec_cmd(launch(vars.mail)) },
+        -- { "V", hl.dsp.exec_cmd(launch("vscodium")) },
+        { "Y", hl.dsp.exec_cmd(launch("org.nickvision.tubeconverter")) },
+        { "X", hl.dsp.exec_cmd(launch(vars.editor_gui)) },
+        { "SHIFT + F", hl.dsp.exec_cmd(launch("firefox")) },
+        { "SHIFT + P", hl.dsp.exec_cmd(launch("packet")) },
+        { "SHIFT + S", hl.dsp.exec_cmd(launch("steam")) },
+      },
+    },
+  },
 
-  hl.bind("SHIFT + F", hl.dsp.exec_cmd(launch("firefox")))
-  hl.bind("SHIFT + P", hl.dsp.exec_cmd(launch("packet")))
-  hl.bind("SHIFT + S", hl.dsp.exec_cmd(launch("steam")))
+  -- Web vars
+  {
+    meta .. " + X",
+    hl.dsp.submap("links"),
+    submap = {
+      name = "links",
+      binds = {
+        { "C", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://chatgpt.com/?temporary-chat=true'")) },
+        { "G", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://gemini.google.com/app'")) },
+        { "P", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://perplexity.ai'")) },
+        { "Q", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://chat.qwen.ai'")) },
+        { "S", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://web.localsend.org'")) },
+        { "X", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://grok.com/'")) },
+        { "Y", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://youtube.com'")) },
+        { "SHIFT + G", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://github.com/azurehound'")) },
+      },
+    },
+  },
 
-  hl.bind("catchall", hl.dsp.submap("reset"))
-end)
+  -- Scratchpads
+  { hyper .. " + CTRL + W", hl.dsp.exec_cmd(vars.pypr .. " toggle impala") },
+  { hyper .. " + CTRL + B", hl.dsp.exec_cmd(vars.pypr .. " toggle bluetui") },
+  { meta .. " + V", hl.dsp.exec_cmd(vars.pypr .. " toggle wiremix") },
+  { hyper .. " + CTRL + Y", hl.dsp.exec_cmd(vars.pypr .. " toggle clipboard") },
+  { meta .. " + BACKSLASH", hl.dsp.exec_cmd(vars.pypr .. " toggle term") },
+  { meta .. " + T", hl.dsp.exec_cmd(vars.pypr .. " toggle tty-clock") },
+  { hyper .. " + CTRL + N", hl.dsp.exec_cmd(vars.pypr .. " toggle quick-note") },
+  { hyper .. " + B", hl.dsp.exec_cmd(vars.pypr .. " toggle btop") },
+  { hyper .. " + D", hl.dsp.exec_cmd(vars.pypr .. " toggle lazydocker") },
+  { hyper .. " + G", hl.dsp.exec_cmd(vars.pypr .. " toggle nvitop") },
+  { hyper .. " + H", hl.dsp.exec_cmd(vars.pypr .. " toggle ha") },
+  -- { hyper .. " + I", hl.dsp.exec_cmd(vars.pypr .. " toggle tgpt") },
+  { hyper .. " + J", hl.dsp.exec_cmd(vars.pypr .. " toggle jelly") },
+  { hyper .. " + L", hl.dsp.exec_cmd(vars.pypr .. " toggle lofi") },
+  { hyper .. " + M", hl.dsp.exec_cmd(vars.pypr .. " toggle neomutt") },
+  { hyper .. " + N", hl.dsp.exec_cmd(vars.pypr .. " toggle neovim") },
+  { hyper .. " + O", hl.dsp.exec_cmd(vars.pypr .. " toggle obsidian") },
+  { hyper .. " + P", hl.dsp.exec_cmd(vars.pypr .. " toggle pomodoro") },
+  { hyper .. " + S", hl.dsp.exec_cmd(vars.pypr .. " toggle sounds") },
+  { hyper .. " + T", hl.dsp.exec_cmd(vars.pypr .. " toggle todo") },
+  { hyper .. " + W", hl.dsp.exec_cmd(vars.pypr .. " toggle weather") },
+  { hyper .. " + V", hl.dsp.exec_cmd(vars.pypr .. " toggle vim") },
+  { hyper .. " + X", hl.dsp.exec_cmd(vars.pypr .. " toggle tt") },
+  { hyper .. " + Y", hl.dsp.exec_cmd(vars.pypr .. " toggle yazi") },
 
--- Web vars
-hl.bind(meta .. " + X", hl.dsp.submap("links"))
-hl.define_submap("links", function()
-  hl.bind("C", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://chatgpt.com/?temporary-chat=true'")))
-  hl.bind("G", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://gemini.google.com/app'")))
-  hl.bind("P", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://perplexity.ai'")))
-  hl.bind("Q", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://chat.qwen.ai'")))
-  hl.bind("S", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://web.localsend.org'")))
-  hl.bind("X", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://grok.com/'")))
-  hl.bind("Y", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://youtube.com'")))
+  -- Focusing
+  -- { meta .. " + TAB", hl.dsp.focus({ last = true }) },
+  { meta .. " + TAB", hl.dsp.focus({ workspace = "previous" }) },
+  { meta .. " + BACKSPACE", hl.dsp.exec_cmd(scripts .. "/toggle_focus") },
+  -- { meta .. " + H", hl.dsp.focus({ direction = "l" }) },
+  -- { meta .. " + J", hl.dsp.focus({ direction = "d" }) },
+  -- { meta .. " + K", hl.dsp.focus({ direction = "u" }) },
+  -- { meta .. " + L", hl.dsp.focus({ direction = "r" }) },
+  -- { meta .. " + LEFT", hl.dsp.focus({ direction = "l" }) },
+  -- { meta .. " + UP", hl.dsp.focus({ direction = "u" }) },
+  -- { meta .. " + DOWN", hl.dsp.focus({ direction = "d" }) },
+  -- { meta .. " + RIGHT", hl.dsp.focus({ direction = "r" }) },
 
-  hl.bind("SHIFT + G", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://github.com/azurehound'")))
+  --- Window on Top
+  {
+    "ALT + Tab",
+    function()
+      hl.dispatch(hl.dsp.window.cycle_next())
+      hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+    end,
+  },
 
-  hl.bind("catchall", hl.dsp.submap("reset"))
-end)
+  -- FIXME:
+  { meta .. " + H", hl.dsp.window.alter_zorder({ mode = "top" }) },
+  { meta .. " + J", hl.dsp.window.alter_zorder({ mode = "top" }) },
+  { meta .. " + K", hl.dsp.window.alter_zorder({ mode = "top" }) },
+  { meta .. " + L", hl.dsp.window.alter_zorder({ mode = "top" }) },
+  { meta .. " + LEFT", hl.dsp.window.alter_zorder({ mode = "top" }) },
+  { meta .. " + UP", hl.dsp.window.alter_zorder({ mode = "top" }) },
+  { meta .. " + DOWN", hl.dsp.window.alter_zorder({ mode = "top" }) },
+  { meta .. " + RIGHT", hl.dsp.window.alter_zorder({ mode = "top" }) },
 
--- Scratchpads
-hl.bind(hyper .. " + CTRL + W", hl.dsp.exec_cmd(vars.pypr .. " toggle impala"))
-hl.bind(hyper .. " + CTRL + B", hl.dsp.exec_cmd(vars.pypr .. " toggle bluetui"))
-hl.bind(meta .. " + V", hl.dsp.exec_cmd(vars.pypr .. " toggle wiremix"))
-hl.bind(hyper .. " + CTRL + Y", hl.dsp.exec_cmd(vars.pypr .. " toggle clipboard"))
+  --- Pypr
+  { meta .. " + " .. hyper .. " + M", hl.dsp.exec_cmd(vars.pypr .. " layout_center toggle") },
+  { meta .. " + H", hl.dsp.exec_cmd(vars.pypr .. " layout_center prev") },
+  { meta .. " + J", hl.dsp.exec_cmd(vars.pypr .. " layout_center next2") },
+  { meta .. " + K", hl.dsp.exec_cmd(vars.pypr .. " layout_center prev2") },
+  { meta .. " + L", hl.dsp.exec_cmd(vars.pypr .. " layout_center next") },
+  { meta .. " + LEFT", hl.dsp.exec_cmd(vars.pypr .. " layout_center prev") },
+  { meta .. " + UP", hl.dsp.exec_cmd(vars.pypr .. " layout_center prev2") },
+  { meta .. " + DOWN", hl.dsp.exec_cmd(vars.pypr .. " layout_center next2") },
+  { meta .. " + RIGHT", hl.dsp.exec_cmd(vars.pypr .. " layout_center next") },
 
-hl.bind(meta .. " + BACKSLASH", hl.dsp.exec_cmd(vars.pypr .. " toggle term"))
-hl.bind(meta .. " + T", hl.dsp.exec_cmd(vars.pypr .. " toggle tty-clock"))
-hl.bind(hyper .. " + CTRL + N", hl.dsp.exec_cmd(vars.pypr .. " toggle quick-note"))
+  -- █▀▄▀█ █▀█ █ █ █▀▀
+  -- █ ▀ █ █▄█ ▀▄▀ ██▄
+  { meta .. " + " .. hyper .. " + BACKSPACE", hl.dsp.exec_cmd(scripts .. "/move_by_rules") },
+  { meta .. " + SHIFT + H", hl.dsp.window.move({ direction = "l" }) },
+  { meta .. " + SHIFT + J", hl.dsp.window.move({ direction = "d" }) },
+  { meta .. " + SHIFT + K", hl.dsp.window.move({ direction = "u" }) },
+  { meta .. " + SHIFT + L", hl.dsp.window.move({ direction = "r" }) },
+  {
+    meta .. " + SHIFT + LEFT",
+    hl.dsp.exec_cmd(moveactivewindow .. " -10 0 || hyprctl dispatch movewindow l"),
+    { repeating = true, locked = true },
+  },
+  {
+    meta .. " + SHIFT + UP",
+    hl.dsp.exec_cmd(moveactivewindow .. " 0 -10 || hyprctl dispatch movewindow u"),
+    { repeating = true, locked = true },
+  },
+  {
+    meta .. " + SHIFT + DOWN",
+    hl.dsp.exec_cmd(moveactivewindow .. " 0 10  || hyprctl dispatch movewindow d"),
+    { repeating = true, locked = true },
+  },
+  {
+    meta .. " + SHIFT + RIGHT",
+    hl.dsp.exec_cmd(moveactivewindow .. " 10 0  || hyprctl dispatch movewindow r"),
+    { repeating = true, locked = true },
+  },
 
-hl.bind(hyper .. " + B", hl.dsp.exec_cmd(vars.pypr .. " toggle btop"))
-hl.bind(hyper .. " + D", hl.dsp.exec_cmd(vars.pypr .. " toggle lazydocker"))
-hl.bind(hyper .. " + G", hl.dsp.exec_cmd(vars.pypr .. " toggle nvitop"))
-hl.bind(hyper .. " + H", hl.dsp.exec_cmd(vars.pypr .. " toggle ha"))
--- hl.bind(hyper .. " + I", hl.dsp.exec_cmd(vars.pypr .. " toggle tgpt"))
-hl.bind(hyper .. " + J", hl.dsp.exec_cmd(vars.pypr .. " toggle jelly"))
-hl.bind(hyper .. " + L", hl.dsp.exec_cmd(vars.pypr .. " toggle lofi"))
-hl.bind(hyper .. " + M", hl.dsp.exec_cmd(vars.pypr .. " toggle neomutt"))
-hl.bind(hyper .. " + N", hl.dsp.exec_cmd(vars.pypr .. " toggle neovim"))
-hl.bind(hyper .. " + O", hl.dsp.exec_cmd(vars.pypr .. " toggle obsidian"))
-hl.bind(hyper .. " + P", hl.dsp.exec_cmd(vars.pypr .. " toggle pomodoro"))
-hl.bind(hyper .. " + S", hl.dsp.exec_cmd(vars.pypr .. " toggle sounds"))
-hl.bind(hyper .. " + T", hl.dsp.exec_cmd(vars.pypr .. " toggle todo"))
-hl.bind(hyper .. " + W", hl.dsp.exec_cmd(vars.pypr .. " toggle weather"))
-hl.bind(hyper .. " + V", hl.dsp.exec_cmd(vars.pypr .. " toggle vim"))
-hl.bind(hyper .. " + X", hl.dsp.exec_cmd(vars.pypr .. " toggle tt"))
-hl.bind(hyper .. " + Y", hl.dsp.exec_cmd(vars.pypr .. " toggle yazi"))
+  -- Groups
+  { meta .. " + G", hl.dsp.group.toggle() },
+  { meta .. " + SHIFT + G", hl.dsp.window.move({ out_of_group = true }) },
+  { meta .. " + " .. hyper .. " + G", hl.dsp.group.lock({ action = "toggle" }) },
 
--- Focusing
--- hl.bind(meta .. " + TAB", hl.dsp.focus({ last = true }))
-hl.bind(meta .. " + TAB", hl.dsp.focus({ workspace = "previous" }))
-hl.bind(meta .. " + BACKSPACE", hl.dsp.exec_cmd(scripts .. "/toggle_focus"))
+  -- Moving in group
+  { hyper .. " + CTRL + TAB", hl.dsp.group.next() },
+  { meta .. " + ALT + SHIFT + TAB", hl.dsp.group.prev() },
 
--- hl.bind(meta .. " + H", hl.dsp.focus({ direction = "l" }))
--- hl.bind(meta .. " + J", hl.dsp.focus({ direction = "d" }))
--- hl.bind(meta .. " + K", hl.dsp.focus({ direction = "u" }))
--- hl.bind(meta .. " + L", hl.dsp.focus({ direction = "r" }))
+  -- Moving in group [Mouse]
+  { meta .. " + CTRL + mouse_up", hl.dsp.group.next() },
+  { meta .. " + CTRL + mouse_down", hl.dsp.group.prev() },
 
--- hl.bind(meta .. " + LEFT", hl.dsp.focus({ direction = "l" }))
--- hl.bind(meta .. " + UP", hl.dsp.focus({ direction = "u" }))
--- hl.bind(meta .. " + DOWN", hl.dsp.focus({ direction = "d" }))
--- hl.bind(meta .. " + RIGHT", hl.dsp.focus({ direction = "r" }))
+  -- Moving to TAB
+  { meta .. " + ALT + 1", hl.dsp.group.active({ index = 1 }) },
+  { meta .. " + ALT + 2", hl.dsp.group.active({ index = 2 }) },
+  { meta .. " + ALT + 3", hl.dsp.group.active({ index = 3 }) },
+  { meta .. " + ALT + 4", hl.dsp.group.active({ index = 4 }) },
+  { meta .. " + ALT + 5", hl.dsp.group.active({ index = 5 }) },
 
---- Window on Top
-hl.bind("ALT + Tab", function()
-  hl.dispatch(hl.dsp.window.cycle_next())
-  hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
-end)
+  -- █▀█ █▀▀ █▀ █ ▀█ █▀▀
+  -- █▀▄ ██▄ ▄█ █ █▄ ██▄
+  {
+    meta .. " + R",
+    hl.dsp.submap("resize"),
+    submap = {
+      name = "resize",
+      exit = "ESCAPE",
+      binds = {
+        { "H", hl.dsp.window.resize({ x = -40, y = 0, relative = true }), { repeating = true } },
+        { "J", hl.dsp.window.resize({ x = 0, y = 40, relative = true }), { repeating = true } },
+        { "K", hl.dsp.window.resize({ x = 0, y = -40, relative = true }), { repeating = true } },
+        { "L", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), { repeating = true } },
+        { "LEFT", hl.dsp.window.resize({ x = -40, y = 0, relative = true }), { repeating = true } },
+        { "UP", hl.dsp.window.resize({ x = 0, y = -40, relative = true }), { repeating = true } },
+        { "DOWN", hl.dsp.window.resize({ x = 0, y = 40, relative = true }), { repeating = true } },
+        { "RIGHT", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), { repeating = true } },
+      },
+    },
+  },
 
--- FIXME:
-hl.bind(meta .. " + H", hl.dsp.window.alter_zorder({ mode = "top" }))
-hl.bind(meta .. " + J", hl.dsp.window.alter_zorder({ mode = "top" }))
-hl.bind(meta .. " + K", hl.dsp.window.alter_zorder({ mode = "top" }))
-hl.bind(meta .. " + L", hl.dsp.window.alter_zorder({ mode = "top" }))
+  -- Window Split
+  { meta .. " + MINUS", hl.dsp.exec_cmd("hyprctl dispatch splitratio -0.1") },
+  { meta .. " + EQUAL", hl.dsp.exec_cmd("hyprctl dispatch splitratio +0.1") },
 
-hl.bind(meta .. " + LEFT", hl.dsp.window.alter_zorder({ mode = "top" }))
-hl.bind(meta .. " + UP", hl.dsp.window.alter_zorder({ mode = "top" }))
-hl.bind(meta .. " + DOWN", hl.dsp.window.alter_zorder({ mode = "top" }))
-hl.bind(meta .. " + RIGHT", hl.dsp.window.alter_zorder({ mode = "top" }))
+  -- █   █ █▀█ █▀█ █▄▀ █▀ █▀█ ▄▀█ █▀▀ █▀▀ █▀
+  -- █▄▀▄█ █▄█ █▀▄ █ █ ▄█ █▀▀ █▀█ █▄▄ ██▄ ▄█
 
---- Pypr
-hl.bind(meta .. " + " .. hyper .. " + M", hl.dsp.exec_cmd(vars.pypr .. " layout_center toggle"))
+  -- Moving to Workspace
+  { meta .. " + CTRL + H", hl.dsp.focus({ workspace = "m-1" }) },
+  { meta .. " + CTRL + J", hl.dsp.focus({ workspace = "e-1" }) },
+  { meta .. " + CTRL + K", hl.dsp.focus({ workspace = "e+1" }) },
+  { meta .. " + CTRL + L", hl.dsp.focus({ workspace = "m+1" }) },
+  { meta .. " + CTRL + LEFT", hl.dsp.focus({ workspace = "m-1" }) },
+  { meta .. " + CTRL + DOWN", hl.dsp.focus({ workspace = "e-1" }) },
+  { meta .. " + CTRL + UP", hl.dsp.focus({ workspace = "e+1" }) },
+  { meta .. " + CTRL + RIGHT", hl.dsp.focus({ workspace = "m+1" }) },
+  { hyper .. " + SHIFT + H", hl.dsp.window.move({ workspace = "r-1" }) },
+  { hyper .. " + SHIFT + L", hl.dsp.window.move({ workspace = "r+1" }) },
+  { hyper .. " + SHIFT + BRACKETLEFT", hl.dsp.window.move({ workspace = "r-1" }) },
+  { hyper .. " + SHIFT + BRACKETRIGHT", hl.dsp.window.move({ workspace = "r+1" }) },
+  { hyper .. " + CTRL + H", hl.dsp.window.move({ workspace = "r-1", follow = false }) },
+  { hyper .. " + CTRL + L", hl.dsp.window.move({ workspace = "r+1", follow = false }) },
+  { hyper .. " + CTRL + BRACKETLEFT", hl.dsp.window.move({ workspace = "r-1", follow = false }) },
+  { hyper .. " + CTRL + BRACKETRIGHT", hl.dsp.window.move({ workspace = "r+1", follow = false }) },
 
-hl.bind(meta .. " + H", hl.dsp.exec_cmd(vars.pypr .. " layout_center prev"))
-hl.bind(meta .. " + J", hl.dsp.exec_cmd(vars.pypr .. " layout_center next2"))
-hl.bind(meta .. " + K", hl.dsp.exec_cmd(vars.pypr .. " layout_center prev2"))
-hl.bind(meta .. " + L", hl.dsp.exec_cmd(vars.pypr .. " layout_center next"))
+  -- Workspaces Overview
+  { hyper .. " + CTRL + ESCAPE", hl.dsp.exec_cmd(vars.pypr .. " expose") }, -- BACKSLASH
 
-hl.bind(meta .. " + LEFT", hl.dsp.exec_cmd(vars.pypr .. " layout_center prev"))
-hl.bind(meta .. " + UP", hl.dsp.exec_cmd(vars.pypr .. " layout_center prev2"))
-hl.bind(meta .. " + DOWN", hl.dsp.exec_cmd(vars.pypr .. " layout_center next2"))
-hl.bind(meta .. " + RIGHT", hl.dsp.exec_cmd(vars.pypr .. " layout_center next"))
+  -- Minimize Workspaces
+  { meta .. " + D", hl.dsp.exec_cmd(scripts .. "/desktop") },
+  { meta .. " + M", hl.dsp.exec_cmd(vars.pypr .. " toggle_special minimized") },
+  { meta .. " + SHIFT + M", hl.dsp.workspace.toggle_special("minimized") },
 
--- █▀▄▀█ █▀█ █ █ █▀▀
--- █ ▀ █ █▄█ ▀▄▀ ██▄
+  -- Special Workspace
+  -- { meta .. " + Z", hl.dsp.workspace.toggle_special("stash") },
+  -- { meta .. " + SHIFT + Z", hl.dsp.window.move({ workspace = "special:stash", follow = false }) },
 
-hl.bind(meta .. " + " .. hyper .. " + BACKSPACE", hl.dsp.exec_cmd(scripts .. "/move_by_rules"))
+  -- Audio
+  { "XF86AudioNext", "playerctl next" },
+  { "XF86AudioPrev", "playerctl previous" },
+  { "XF86AudioPause", "playerctl play-pause" },
+  { "XF86AudioPlay", "playerctl play-pause" },
 
-hl.bind(meta .. " + SHIFT + H", hl.dsp.window.move({ direction = "l" }))
-hl.bind(meta .. " + SHIFT + J", hl.dsp.window.move({ direction = "d" }))
-hl.bind(meta .. " + SHIFT + K", hl.dsp.window.move({ direction = "u" }))
-hl.bind(meta .. " + SHIFT + L", hl.dsp.window.move({ direction = "r" }))
+  -- Volume
+  {
+    "XF86AudioMute",
+    "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '/MUTED/ {print 0; next} {print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock",
+  },
+  {
+    "XF86AudioRaiseVolume",
+    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+; rmpc volume +5; wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock",
+    true,
+  },
+  {
+    "XF86AudioLowerVolume",
+    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-; rmpc volume -5; wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock",
+    true,
+  },
 
-hl.bind(
-  meta .. " + SHIFT + LEFT",
-  hl.dsp.exec_cmd(moveactivewindow .. " -10 0 || hyprctl dispatch movewindow l"),
-  { repeating = true, locked = true }
-)
-hl.bind(
-  meta .. " + SHIFT + UP",
-  hl.dsp.exec_cmd(moveactivewindow .. " 0 -10 || hyprctl dispatch movewindow u"),
-  { repeating = true, locked = true }
-)
-hl.bind(
-  meta .. " + SHIFT + DOWN",
-  hl.dsp.exec_cmd(moveactivewindow .. " 0 10  || hyprctl dispatch movewindow d"),
-  { repeating = true, locked = true }
-)
-hl.bind(
-  meta .. " + SHIFT + RIGHT",
-  hl.dsp.exec_cmd(moveactivewindow .. " 10 0  || hyprctl dispatch movewindow r"),
-  { repeating = true, locked = true }
-)
+  -- Microphone
+  {
+    "SHIFT + XF86AudioMute",
+    "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle; wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | awk '/MUTED/ {print 0; next} {print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock",
+  },
+  {
+    "SHIFT + XF86AudioRaiseVolume",
+    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%+; wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | awk '{print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock",
+    true,
+  },
+  {
+    "SHIFT + XF86AudioLowerVolume",
+    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%-; wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | awk '{print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock",
+    true,
+  },
 
--- Groups
-hl.bind(meta .. " + G", hl.dsp.group.toggle())
-hl.bind(meta .. " + SHIFT + G", hl.dsp.window.move({ out_of_group = true }))
-hl.bind(meta .. " + " .. hyper .. " + G", hl.dsp.group.lock({ action = "toggle" }))
+  -- Brightness
+  {
+    "F11",
+    "CUR=$(ddcutil --bus=6 getvcp 10 | awk -F 'current value = ' '{print $2}' | awk -F, '{print $1}' | tr -d ' '); VAL=$((CUR - 5)); [ $VAL -lt 0 ]   && VAL=0;   ddcutil --bus=6 setvcp 10 $VAL & echo $VAL > $XDG_RUNTIME_DIR/wob.sock",
+    true,
+  },
+  {
+    "F12",
+    "CUR=$(ddcutil --bus=6 getvcp 10 | awk -F 'current value = ' '{print $2}' | awk -F, '{print $1}' | tr -d ' '); VAL=$((CUR + 5)); [ $VAL -gt 100 ] && VAL=100; ddcutil --bus=6 setvcp 10 $VAL & echo $VAL > $XDG_RUNTIME_DIR/wob.sock",
+    true,
+  },
 
--- Moving in group
-hl.bind(hyper .. " + CTRL + TAB", hl.dsp.group.next())
-hl.bind(meta .. " + ALT + SHIFT + TAB", hl.dsp.group.prev())
+  -- Zoom
+  { hyper .. " + CTRL + Z", hl.dsp.exec_cmd(vars.pypr .. " zoom") },
+  { hyper .. " + CTRL + BACKSPACE", zoom_0 },
+  { hyper .. " + CTRL + MINUS", function() zoom(0.9) end, { repeating = true } },
+  { hyper .. " + CTRL + EQUAL", function() zoom(1.1) end, { repeating = true } },
+  { hyper .. " + CTRL + KP_SUBTRACT", function() zoom(0.9) end, { repeating = true } },
+  { hyper .. " + CTRL + KP_ADD", function() zoom(1.1) end, { repeating = true } },
 
--- Moving in group [Mouse]
-hl.bind(meta .. " + CTRL + mouse_up", hl.dsp.group.next())
-hl.bind(meta .. " + CTRL + mouse_down", hl.dsp.group.prev())
+  -- █▀▄▀█ ▄▀█ █▀ ▀█▀ █▀▀ █▀█   █   ▄▀█ █▄█ █▀█ █ █ ▀█▀
+  -- █ ▀ █ █▀█ ▄█  █  ██▄ █▀▄   █▄▄ █▀█  █  █▄█ █▄█  █
+  { meta .. " + CTRL + EQUAL", hl.dsp.layout("addmaster") },
+  { meta .. " + CTRL + MINUS", hl.dsp.layout("removemaster") },
+  { meta .. " + SHIFT + MINUS", hl.dsp.layout("mfact -0.05") },
+  { meta .. " + SHIFT + EQUAL", hl.dsp.layout("mfact +0.05") },
 
--- Moving to TAB
-hl.bind(meta .. " + ALT + 1", hl.dsp.group.active({ index = 1 }))
-hl.bind(meta .. " + ALT + 2", hl.dsp.group.active({ index = 2 }))
-hl.bind(meta .. " + ALT + 3", hl.dsp.group.active({ index = 3 }))
-hl.bind(meta .. " + ALT + 4", hl.dsp.group.active({ index = 4 }))
-hl.bind(meta .. " + ALT + 5", hl.dsp.group.active({ index = 5 }))
+  -- █▀ █▀▀ █▀█ █▀█ █   █   █ █▄ █ █▀▀   █   ▄▀█ █▄█ █▀█ █ █ ▀█▀
+  -- ▄█ █▄▄ █▀▄ █▄█ █▄▄ █▄▄ █ █ ▀█ █▄█   █▄▄ █▀█  █  █▄█ █▄█  █
 
--- █▀█ █▀▀ █▀ █ ▀█ █▀▀
--- █▀▄ ██▄ ▄█ █ █▄ ██▄
+  -- Keybinds
+  { meta .. " + ALT + P", hl.dsp.layout("promote") }, -- focused window in new col
+  { meta .. " + ALT + F", hl.dsp.layout("fit active") }, -- center/fit
+  { meta .. " + ALT + H", hl.dsp.layout("swapcol l") },
+  { meta .. " + ALT + L", hl.dsp.layout("swapcol r") },
 
-hl.bind(meta .. " + R", hl.dsp.submap("resize"))
-hl.define_submap("resize", function()
-  hl.bind("H", hl.dsp.window.resize({ x = -40, y = 0, relative = true }), { repeating = true })
-  hl.bind("J", hl.dsp.window.resize({ x = 0, y = 40, relative = true }), { repeating = true })
-  hl.bind("K", hl.dsp.window.resize({ x = 0, y = -40, relative = true }), { repeating = true })
-  hl.bind("L", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), { repeating = true })
+  -- Columns
+  { meta .. " + ALT + COMMA", hl.dsp.layout("move -col") },
+  { meta .. " + ALT + PERIOD", hl.dsp.layout("move +col") },
 
-  hl.bind("LEFT", hl.dsp.window.resize({ x = -40, y = 0, relative = true }), { repeating = true })
-  hl.bind("UP", hl.dsp.window.resize({ x = 0, y = -40, relative = true }), { repeating = true })
-  hl.bind("DOWN", hl.dsp.window.resize({ x = 0, y = 40, relative = true }), { repeating = true })
-  hl.bind("RIGHT", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), { repeating = true })
+  -- Windows
+  --- Moving
+  { meta .. " + SHIFT + H", hl.dsp.window.move({ direction = "l" }) },
+  { meta .. " + SHIFT + K", hl.dsp.window.move({ direction = "u" }) },
+  { meta .. " + SHIFT + J", hl.dsp.window.move({ direction = "d" }) },
+  { meta .. " + SHIFT + L", hl.dsp.window.move({ direction = "r" }) },
+  { meta .. " + SHIFT + LEFT", hl.dsp.window.move({ direction = "l" }) },
+  { meta .. " + SHIFT + UP", hl.dsp.window.move({ direction = "u" }) },
+  { meta .. " + SHIFT + DOWN", hl.dsp.window.move({ direction = "d" }) },
+  { meta .. " + SHIFT + RIGHT", hl.dsp.window.move({ direction = "r" }) },
 
-  hl.bind("ESCAPE", hl.dsp.submap("reset"))
-end)
+  --- Resizing
+  { meta .. " + ALT + MINUS", hl.dsp.layout("colresize -0.1") },
+  { meta .. " + ALT + EQUAL", hl.dsp.layout("colresize +0.1") },
 
--- Window Split
-hl.bind(meta .. " + MINUS", hl.dsp.exec_cmd("hyprctl dispatch splitratio -0.1"))
-hl.bind(meta .. " + EQUAL", hl.dsp.exec_cmd("hyprctl dispatch splitratio +0.1"))
+  -- █▀▄▀█ █▀█ █ █ █▀ █▀▀   █▄▄ █ █▄ █ █▀▄ █ █▄ █ █▀▀ █▀
+  -- █ ▀ █ █▄█ █▄█ ▄█ ██▄   █▄█ █ █ ▀█ █▄▀ █ █ ▀█ █▄█ ▄█
+  { meta .. " + mouse:272", hl.dsp.window.drag(), { mouse = true } },
+  { meta .. " + mouse:273", hl.dsp.window.resize(), { mouse = true } },
+  -- { meta .. " + mouse:274", hl.dsp.window.drag(), { mouse = true } },
 
--- █   █ █▀█ █▀█ █▄▀ █▀ █▀█ ▄▀█ █▀▀ █▀▀ █▀
--- █▄▀▄█ █▄█ █▀▄ █ █ ▄█ █▀▀ █▀█ █▄▄ ██▄ ▄█
+  -- Focusing
+  { meta .. " + mouse_up", hl.dsp.focus({ direction = "l" }) },
+  { meta .. " + mouse_down", hl.dsp.focus({ direction = "r" }) },
+
+  -- Resize
+  { meta .. " + CTRL + mouse_up", hl.dsp.window.resize({ x = -40, y = 0, relative = true }) },
+  { meta .. " + CTRL + mouse_down", hl.dsp.window.resize({ x = 40, y = 0, relative = true }) },
+  { meta .. " + SHIFT + mouse_up", hl.dsp.window.resize({ x = 0, y = -40, relative = true }) },
+  { meta .. " + SHIFT + mouse_down", hl.dsp.window.resize({ x = 0, y = 40, relative = true }) },
+
+  -- Moving to Workspace
+  { meta .. " + " .. hyper .. " + mouse_up", hl.dsp.focus({ workspace = "m-1" }) },
+  { meta .. " + " .. hyper .. " + mouse_down", hl.dsp.focus({ workspace = "m+1" }) },
+
+  -- Zoom
+  { hyper .. " + CTRL + mouse_up", function() zoom(0.9) end },
+  { hyper .. " + CTRL + mouse_down", function() zoom(1.1) end },
+
+  -- █ █ █▀▄▀█
+  -- ▀▄▀ █ ▀ █
+  {
+    meta .. " + CTRL + ALT + P",
+    hl.dsp.submap("passthru"),
+    submap = {
+      name = "passthru",
+      exit = meta .. " + CTRL + ALT + P",
+      binds = {},
+    },
+  },
+
+  -- Windows VM
+  {
+    hyper .. " + CTRL + BACKSLASH",
+    hl.dsp.exec_cmd("[float; size 60% 70%; center] " .. vars.term .. " " .. bin .. "/windows"),
+  },
+
+  -- Windows VM Desktop
+  { meta .. " + CTRL + ALT + W", hl.dsp.exec_cmd(bin .. "/windows --desktop") },
+}
 
 -- Workspaces 1..10
 for i = 1, 10 do
@@ -280,191 +452,19 @@ for i = 1, 10 do
   hl.bind(meta .. " + CTRL + " .. key, hl.dsp.window.move({ workspace = i, follow = false }))
 end
 
--- Moving to Workspace
-hl.bind(meta .. " + CTRL + H", hl.dsp.focus({ workspace = "m-1" }))
-hl.bind(meta .. " + CTRL + J", hl.dsp.focus({ workspace = "e-1" }))
-hl.bind(meta .. " + CTRL + K", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(meta .. " + CTRL + L", hl.dsp.focus({ workspace = "m+1" }))
-
-hl.bind(meta .. " + CTRL + LEFT", hl.dsp.focus({ workspace = "m-1" }))
-hl.bind(meta .. " + CTRL + DOWN", hl.dsp.focus({ workspace = "e-1" }))
-hl.bind(meta .. " + CTRL + UP", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(meta .. " + CTRL + RIGHT", hl.dsp.focus({ workspace = "m+1" }))
-
-hl.bind(hyper .. " + SHIFT + H", hl.dsp.window.move({ workspace = "r-1" }))
-hl.bind(hyper .. " + SHIFT + L", hl.dsp.window.move({ workspace = "r+1" }))
-
-hl.bind(hyper .. " + SHIFT + BRACKETLEFT", hl.dsp.window.move({ workspace = "r-1" }))
-hl.bind(hyper .. " + SHIFT + BRACKETRIGHT", hl.dsp.window.move({ workspace = "r+1" }))
-
-hl.bind(hyper .. " + CTRL + H", hl.dsp.window.move({ workspace = "r-1", follow = false }))
-hl.bind(hyper .. " + CTRL + L", hl.dsp.window.move({ workspace = "r+1", follow = false }))
-
-hl.bind(hyper .. " + CTRL + BRACKETLEFT", hl.dsp.window.move({ workspace = "r-1", follow = false }))
-hl.bind(hyper .. " + CTRL + BRACKETRIGHT", hl.dsp.window.move({ workspace = "r+1", follow = false }))
-
--- Workspaces Overview
-hl.bind(hyper .. " + CTRL + ESCAPE", hl.dsp.exec_cmd(vars.pypr .. " expose")) -- BACKSLASH
-
--- Minimize Workspaces
-hl.bind(meta .. " + D", hl.dsp.exec_cmd(scripts .. "/desktop"))
-hl.bind(meta .. " + M", hl.dsp.exec_cmd(vars.pypr .. " toggle_special minimized"))
-hl.bind(meta .. " + SHIFT + M", hl.dsp.workspace.toggle_special("minimized"))
-
--- Special Workspace
--- hl.bind(meta .. " + Z", hl.dsp.workspace.toggle_special("stash"))
--- hl.bind(meta .. " + SHIFT + Z", hl.dsp.window.move({ workspace = "special:stash", follow = false }))
-
--- Audio
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-
--- Volume
-hl.bind(
-  "XF86AudioMute",
-  hl.dsp.exec_cmd(
-    "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '/MUTED/ {print 0; next} {print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock"
-  )
-)
-hl.bind(
-  "XF86AudioRaiseVolume",
-  hl.dsp.exec_cmd(
-    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+; rmpc volume +5; wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock"
-  ),
-  { repeating = true, locked = true }
-)
-hl.bind(
-  "XF86AudioLowerVolume",
-  hl.dsp.exec_cmd(
-    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-; rmpc volume -5; wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock"
-  ),
-  { repeating = true, locked = true }
-)
-
--- Microphone
-hl.bind(
-  "SHIFT + XF86AudioMute",
-  hl.dsp.exec_cmd(
-    "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle; wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | awk '/MUTED/ {print 0; next} {print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock"
-  )
-)
-hl.bind(
-  "SHIFT + XF86AudioRaiseVolume",
-  hl.dsp.exec_cmd(
-    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%+; wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | awk '{print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock"
-  ),
-  { repeating = true, locked = true }
-)
-hl.bind(
-  "SHIFT + XF86AudioLowerVolume",
-  hl.dsp.exec_cmd(
-    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%-; wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | awk '{print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock"
-  ),
-  { repeating = true, locked = true }
-)
-
--- Brightness
-hl.bind(
-  "F11",
-  hl.dsp.exec_cmd(
-    "CUR=$(ddcutil --bus=6 getvcp 10 | awk -F 'current value = ' '{print $2}' | awk -F, '{print $1}' | tr -d ' '); VAL=$((CUR - 5)); [ $VAL -lt 0 ]   && VAL=0;   ddcutil --bus=6 setvcp 10 $VAL & echo $VAL > $XDG_RUNTIME_DIR/wob.sock"
-  ),
-  { repeating = true }
-)
-hl.bind(
-  "F12",
-  hl.dsp.exec_cmd(
-    "CUR=$(ddcutil --bus=6 getvcp 10 | awk -F 'current value = ' '{print $2}' | awk -F, '{print $1}' | tr -d ' '); VAL=$((CUR + 5)); [ $VAL -gt 100 ] && VAL=100; ddcutil --bus=6 setvcp 10 $VAL & echo $VAL > $XDG_RUNTIME_DIR/wob.sock"
-  ),
-  { repeating = true }
-)
-
--- Zoom
-hl.bind(hyper .. " + CTRL + Z", hl.dsp.exec_cmd(vars.pypr .. " zoom"))
-hl.bind(hyper .. " + CTRL + BACKSPACE", zoom_0)
-
-hl.bind(hyper .. " + CTRL + MINUS", function() zoom(0.9) end, { repeating = true })
-hl.bind(hyper .. " + CTRL + EQUAL", function() zoom(1.1) end, { repeating = true })
-hl.bind(hyper .. " + CTRL + KP_SUBTRACT", function() zoom(0.9) end, { repeating = true })
-hl.bind(hyper .. " + CTRL + KP_ADD", function() zoom(1.1) end, { repeating = true })
-
--- █▀▄▀█ ▄▀█ █▀ ▀█▀ █▀▀ █▀█   █   ▄▀█ █▄█ █▀█ █ █ ▀█▀
--- █ ▀ █ █▀█ ▄█  █  ██▄ █▀▄   █▄▄ █▀█  █  █▄█ █▄█  █
-
-hl.bind(meta .. " + CTRL + EQUAL", hl.dsp.layout("addmaster"))
-hl.bind(meta .. " + CTRL + MINUS", hl.dsp.layout("removemaster"))
-
-hl.bind(meta .. " + SHIFT + MINUS", hl.dsp.layout("mfact -0.05"))
-hl.bind(meta .. " + SHIFT + EQUAL", hl.dsp.layout("mfact +0.05"))
-
--- █▀ █▀▀ █▀█ █▀█ █   █   █ █▄ █ █▀▀   █   ▄▀█ █▄█ █▀█ █ █ ▀█▀
--- ▄█ █▄▄ █▀▄ █▄█ █▄▄ █▄▄ █ █ ▀█ █▄█   █▄▄ █▀█  █  █▄█ █▄█  █
-
--- Keybinds
-hl.bind(meta .. " + ALT + P", hl.dsp.layout("promote")) -- focused window in new col
-hl.bind(meta .. " + ALT + F", hl.dsp.layout("fit active")) -- center/fit
-
-hl.bind(meta .. " + ALT + H", hl.dsp.layout("swapcol l"))
-hl.bind(meta .. " + ALT + L", hl.dsp.layout("swapcol r"))
-
--- Columns
-hl.bind(meta .. " + ALT + COMMA", hl.dsp.layout("move -col"))
-hl.bind(meta .. " + ALT + PERIOD", hl.dsp.layout("move +col"))
-
--- Windows
---- Moving
-hl.bind(meta .. " + SHIFT + H", hl.dsp.window.move({ direction = "l" }))
-hl.bind(meta .. " + SHIFT + K", hl.dsp.window.move({ direction = "u" }))
-hl.bind(meta .. " + SHIFT + J", hl.dsp.window.move({ direction = "d" }))
-hl.bind(meta .. " + SHIFT + L", hl.dsp.window.move({ direction = "r" }))
-
-hl.bind(meta .. " + SHIFT + LEFT", hl.dsp.window.move({ direction = "l" }))
-hl.bind(meta .. " + SHIFT + UP", hl.dsp.window.move({ direction = "u" }))
-hl.bind(meta .. " + SHIFT + DOWN", hl.dsp.window.move({ direction = "d" }))
-hl.bind(meta .. " + SHIFT + RIGHT", hl.dsp.window.move({ direction = "r" }))
-
---- Resizing
-hl.bind(meta .. " + ALT + MINUS", hl.dsp.layout("colresize -0.1"))
-hl.bind(meta .. " + ALT + EQUAL", hl.dsp.layout("colresize +0.1"))
-
--- █▀▄▀█ █▀█ █ █ █▀ █▀▀   █▄▄ █ █▄ █ █▀▄ █ █▄ █ █▀▀ █▀
--- █ ▀ █ █▄█ █▄█ ▄█ ██▄   █▄█ █ █ ▀█ █▄▀ █ █ ▀█ █▄█ ▄█
-
-hl.bind(meta .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
-hl.bind(meta .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
--- hl.bind(meta .. " + mouse:274", hl.dsp.window.drag(), { mouse = true })
-
--- Focusing
-hl.bind(meta .. " + mouse_up", hl.dsp.focus({ direction = "l" }))
-hl.bind(meta .. " + mouse_down", hl.dsp.focus({ direction = "r" }))
-
--- Resize
-hl.bind(meta .. " + CTRL + mouse_up", hl.dsp.window.resize({ x = -40, y = 0, relative = true }))
-hl.bind(meta .. " + CTRL + mouse_down", hl.dsp.window.resize({ x = 40, y = 0, relative = true }))
-hl.bind(meta .. " + SHIFT + mouse_up", hl.dsp.window.resize({ x = 0, y = -40, relative = true }))
-hl.bind(meta .. " + SHIFT + mouse_down", hl.dsp.window.resize({ x = 0, y = 40, relative = true }))
-
--- Moving to Workspace
-hl.bind(meta .. " + " .. hyper .. " + mouse_up", hl.dsp.focus({ workspace = "m-1" }))
-hl.bind(meta .. " + " .. hyper .. " + mouse_down", hl.dsp.focus({ workspace = "m+1" }))
-
--- Zoom
-hl.bind(hyper .. " + CTRL + mouse_up", function() zoom(0.9) end)
-hl.bind(hyper .. " + CTRL + mouse_down", function() zoom(1.1) end)
-
--- █ █ █▀▄▀█
--- ▀▄▀ █ ▀ █
-
-hl.bind(meta .. " + CTRL + ALT + P", hl.dsp.submap("passthru"))
-hl.define_submap("passthru", function() hl.bind(meta .. " + CTRL + ALT + P", hl.dsp.submap("reset")) end)
-
--- Windows VM
-hl.bind(
-  hyper .. " + CTRL + BACKSLASH",
-  hl.dsp.exec_cmd("[float; size 60% 70%; center] " .. vars.term .. " " .. bin .. "/windows")
-)
-
--- Windows VM Desktop
-hl.bind(meta .. " + CTRL + ALT + W", hl.dsp.exec_cmd(bin .. "/windows --desktop"))
+-- Apply Binds & Submaps
+for _, b in ipairs(binds) do
+  if b.submap then
+    hl.bind(b[1], b[2])
+    hl.define_submap(b.submap.name, function()
+      for _, sb in ipairs(b.submap.binds) do
+        hl.bind(sb[1], sb[2], sb[3])
+      end
+      hl.bind(b.submap.exit or "catchall", hl.dsp.submap("reset"))
+    end)
+  elseif type(b[2]) == "string" then
+    hl.bind(b[1], hl.dsp.exec_cmd(b[2]), { locked = true, repeating = b[3] })
+  else
+    hl.bind(b[1], b[2], b[3])
+  end
+end

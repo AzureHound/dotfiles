@@ -32,6 +32,7 @@ hl.config({
   },
 
   render = {
+    cm_auto_hdr = false,
     direct_scanout = true,
   },
 
