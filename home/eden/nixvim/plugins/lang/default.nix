@@ -16,6 +16,7 @@
     ./nix.nix
     ./nushell.nix
     # ./python.nix
+    ./qml.nix
     ./shell.nix
     # ./sql.nix
     # ./svelte.nix
