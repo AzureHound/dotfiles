@@ -14,7 +14,7 @@
         }
         {
           time = "17:00";
-          temperature = 4600;
+          temperature = 5250;
         }
         {
           time = "20:00";

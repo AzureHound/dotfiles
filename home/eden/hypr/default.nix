@@ -38,7 +38,7 @@ in
     ./hyprlock.nix
     ./hyprpaper.nix
     ./hyprshot.nix
-    # ./hyprsunset.nix
+    ./hyprsunset.nix
     ./hyprtoolkit.nix
 
     ./plugins.nix

@@ -2,7 +2,8 @@
 
 {
   services.wlsunset = {
-    enable = pkgs.stdenv.hostPlatform.isLinux && config.pixel.profiles.graphical.enable;
+    enable =
+      pkgs.stdenv.hostPlatform.isLinux && config.pixel.profiles.graphical.enable && !config.services.hyprsunset.enable;
 
     latitude = 23.83;
     longitude = 91.28;
