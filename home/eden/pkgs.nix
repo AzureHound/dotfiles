@@ -121,7 +121,7 @@ in
       slurp
       # systemctl-tui
       sysz
-      tesseract
+      (tesseract.override { enableLanguages = [ "eng" ]; })
       timr-tui
       # usbutils
       unimatrix
