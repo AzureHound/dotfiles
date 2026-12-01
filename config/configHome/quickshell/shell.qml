@@ -1,3 +1,13 @@
-import Quickshell
+//@ pragma IconTheme Adwaita
 
-Scope {}
+import Quickshell
+import qs.modules
+
+Scope {
+    Desktop {}
+    IdleFade {}
+    // LockScreen {}
+    // QuickSettingsPopup {}
+    ScreenshotEditor {}
+    Wallpicker {}
+}

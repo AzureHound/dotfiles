@@ -74,7 +74,7 @@ function send_notification() {
     xdg-open "$1"
     ;;
   "edit")
-    satty -f "$1"
+    qs ipc call screenshot edit "$1" 2>/dev/null || satty -f "$1"
     ;;
   "folder")
     nautilus "$1"

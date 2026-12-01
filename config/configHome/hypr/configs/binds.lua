@@ -45,6 +45,10 @@ local binds = {
   { meta .. " + " .. hyper .. " + R", hl.dsp.exec_cmd("hyprctl reload") },
   { hyper .. " + CTRL + DELETE", hl.dsp.exit() }, -- Kill Hyprland
 
+  -- Quickshell
+  { meta .. " + W", hl.dsp.exec_cmd(vars.qs .. " wallpicker toggle") },
+  { meta .. " + SHIFT + W", hl.dsp.exec_cmd("qs ipc call wallpaper random") },
+
   -- Pickers/Launchers
   { "ALT + SPACE", hl.dsp.exec_cmd(vars.launcher) },
   { hyper .. " + CTRL + E", hl.dsp.exec_cmd(scripts .. "/emoji") },
@@ -74,8 +78,8 @@ local binds = {
 
   -- Wallpaper
   -- { meta .. " + SHIFT + W", hl.dsp.exec_cmd(vars.pypr .. " wall next") },
-  { meta .. " + SHIFT + W", hl.dsp.exec_cmd(scripts .. "/wallpaper") },
-  { meta .. " + W", hl.dsp.exec_cmd(launcher_scripts .. "/wallpaper/wallpaper") },
+  -- { meta .. " + SHIFT + W", hl.dsp.exec_cmd(scripts .. "/wallpaper") },
+  -- { meta .. " + W", hl.dsp.exec_cmd(launcher_scripts .. "/wallpaper/wallpaper") },
   -- { meta .. " + SHIFT + W", hl.dsp.exec_cmd(scripts .. "/mpvpaper") },
   -- { meta .. " + W", hl.dsp.exec_cmd(launcher_scripts .. "/wallpaper/mpvpaper") },
 

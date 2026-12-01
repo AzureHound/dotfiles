@@ -2,7 +2,7 @@
 
 {
   services.hyprpaper = {
-    inherit (config.programs.hyprland) enable;
+    enable = config.programs.hyprland.enable && !config.programs.quickshell.enable;
 
     settings = {
       # █ █ █▄█ █▀█ █▀█ █▀█ ▄▀█ █▀█ █▀▀ █▀█

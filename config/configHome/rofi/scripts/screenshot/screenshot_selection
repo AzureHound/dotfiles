@@ -25,7 +25,9 @@ fi
 
 screenshot="$screenshots_dir/$choice"
 
-if command -v satty &>/dev/null; then
+if qs ipc call screenshot edit "$screenshot" 2>/dev/null; then
+  :
+elif command -v satty &>/dev/null; then
   satty -f "$screenshot"
 else
   xdg-open "$screenshot"
