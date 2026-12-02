@@ -4,10 +4,20 @@ import Quickshell
 import qs.modules
 
 Scope {
+    Ipc {}
+    // Bar {}
     Desktop {}
-    IdleFade {}
-    // LockScreen {}
-    // QuickSettingsPopup {}
+    // Osd {}
+    QuickSettingsPopup {}
+    ScreenshotOverlay {}
+    ScreenshotGrabber {}
     ScreenshotEditor {}
-    Wallpicker {}
+    // NetworkPasswordDialog {}
+    PolkitDialog {}
+    // PowerMenu {}
+    // IdleFade {}
+    // LockScreen {}
+    // SettingsWindow {}
+    BluetoothWatch {}
+    AccountSync {}
 }

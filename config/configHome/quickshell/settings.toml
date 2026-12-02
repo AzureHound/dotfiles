@@ -1,0 +1,80 @@
+# Quickshell settings. Edited from the settings window (gear in quick settings),
+# but hand edits are fine too: the shell reloads this file when it changes.
+
+[general]
+# Name
+username = "eden"
+# Profile picture
+profile_picture = "/home/eden/.face"
+# Wallpaper
+wallpaper = "/home/eden/Developer/Wallpapers/flowers.png"
+
+[appearance]
+# Theme
+theme = "dark"
+# Accent colour
+accent = "lavender"
+# Corner rounding
+rounding = 14
+# Animations
+animations = false
+# Animation speed
+animation_speed = 1
+
+[bar]
+# Screen edge
+side = "right"
+# Style
+style = "floating"
+# Start
+start = ["launcher", "workspaces"]
+# Middle
+middle = []
+# End
+end = ["tray", "status"]
+# Status capsule
+status = ["notifications", "volume", "mic", "network", "battery"]
+# Colour-coded workspaces
+workspace_colours = true
+# 24-hour clock
+clock_24h = true
+# Hidden tray icons
+tray_hidden = ["Spotify"]
+# Battery percentage
+battery_percent = true
+
+[notifications]
+# Do not disturb
+dnd = false
+# Pop-up toasts
+toasts = true
+# Toast duration (s)
+toast_timeout = 5
+# Muted apps
+blacklist = ["Spotify"]
+# Hide paused media after (minutes)
+media_timeout = 5
+
+[lock]
+# Lock when idle (minutes)
+idle_minutes = 10
+# Show notification count
+notification_count = true
+
+[osd]
+# Volume OSD
+volume = true
+# Microphone OSD
+mic = true
+# Brightness OSD
+brightness = true
+
+[screenshot]
+# Save to disk
+save = true
+# Folder
+folder = ""
+# Open in the editor
+editor = "picker"
+# Notification
+notify = true

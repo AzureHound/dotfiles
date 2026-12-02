@@ -10,7 +10,7 @@ local term = "kitty"
 local variables = {
   launcher = "rofi -show drun",
   pypr = "pypr-client",
-  qs = "qs ipc call",
+  qs = "qs ipc call ",
 
   bar = {
     launch = bar,

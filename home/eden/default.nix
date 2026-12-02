@@ -85,7 +85,7 @@
     ./superfile.nix
     ./sway
     ./swayimg.nix
-    ./swaync.nix
+    # ./swaync.nix
     ./syncthing.nix
     ./theme.nix
     ./thunderbird.nix

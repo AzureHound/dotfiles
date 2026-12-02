@@ -46,8 +46,14 @@ local binds = {
   { hyper .. " + CTRL + DELETE", hl.dsp.exit() }, -- Kill Hyprland
 
   -- Quickshell
-  { meta .. " + W", hl.dsp.exec_cmd(vars.qs .. " wallpicker toggle") },
-  { meta .. " + SHIFT + W", hl.dsp.exec_cmd("qs ipc call wallpaper random") },
+  -- { meta .. " + W", hl.dsp.exec_cmd(vars.qs .. "wallpicker toggle") },
+  -- { meta .. " + SHIFT + W", hl.dsp.exec_cmd(vars.qs .. "wallpaper random") },
+
+  { "CTRL + ESCAPE", hl.dsp.exec_cmd(vars.qs .. "screenshot menu") },
+
+  { meta .. " + N", hl.dsp.exec_cmd(vars.qs .. "shell notifications") },
+  { meta .. " + CTRL + N", hl.dsp.exec_cmd(vars.qs .. "notifications clear") },
+  { meta .. " + ALT + N", hl.dsp.exec_cmd(vars.qs .. "shell dnd") },
 
   -- Pickers/Launchers
   { "ALT + SPACE", hl.dsp.exec_cmd(vars.launcher) },
@@ -64,17 +70,17 @@ local binds = {
   -- { hyper .. " + CTRL + Y", hl.dsp.exec_cmd(launcher_scripts .. "/clipboard/clipboard") },
   { meta .. " + ESCAPE", hl.dsp.exec_cmd(launcher_scripts .. "/powermenu/powermenu") },
   { hyper .. " + RETURN", hl.dsp.exec_cmd(launcher_scripts .. "/game-launcher/game_launcher") },
-  { "PRINT", hl.dsp.exec_cmd(launcher_scripts .. "/screenshot/screenshot --freeze") },
-  { "CTRL + ESCAPE", hl.dsp.exec_cmd(launcher_scripts .. "/screenshot/screenshot --freeze") },
+  -- { "PRINT", hl.dsp.exec_cmd(launcher_scripts .. "/screenshot/screenshot --freeze") },
+  -- { "CTRL + ESCAPE", hl.dsp.exec_cmd(launcher_scripts .. "/screenshot/screenshot --freeze") },
   -- { "CTRL + ALT + M", hl.dsp.exec_cmd(vars.term .. " " .. bin .. "/hidpi") },
   { meta .. " + I", hl.dsp.exec_cmd(vars.tmux .. " multiplexer") },
   { hyper .. " + BACKSLASH", hl.dsp.exec_cmd("kitten quick-access-terminal") },
 
   -- Notification Panel
-  { meta .. " + N", hl.dsp.exec_cmd(vars.notifications.toggle) },
-  { meta .. " + CTRL + N", hl.dsp.exec_cmd(vars.notifications.read) },
-  { meta .. " + ALT + N", hl.dsp.exec_cmd(vars.notifications.disturb) },
-  { meta .. " + SHIFT + N", hl.dsp.exec_cmd(vars.notifications.reload) },
+  -- { meta .. " + N", hl.dsp.exec_cmd(vars.notifications.toggle) },
+  -- { meta .. " + CTRL + N", hl.dsp.exec_cmd(vars.notifications.read) },
+  -- { meta .. " + ALT + N", hl.dsp.exec_cmd(vars.notifications.disturb) },
+  -- { meta .. " + SHIFT + N", hl.dsp.exec_cmd(vars.notifications.reload) },
 
   -- Wallpaper
   -- { meta .. " + SHIFT + W", hl.dsp.exec_cmd(vars.pypr .. " wall next") },
