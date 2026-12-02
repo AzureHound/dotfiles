@@ -43,7 +43,7 @@ Variants {
         Component.onCompleted: show(wallpaper)
 
         FileView {
-            path: Quickshell.env("HOME") + "/.cache/quickshell/current_wallpaper"
+            path: Quickshell.env("HOME") + "/.cache/quickshell/desktop"
             watchChanges: false
             onLoaded: {
                 if (Settings.wallpaper === "") {

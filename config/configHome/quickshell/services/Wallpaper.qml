@@ -170,7 +170,7 @@ Singleton {
             fi
 
             mkdir -p "$HOME/.cache/quickshell"
-            echo "$WALLPAPER" > "$HOME/.cache/quickshell/current_wallpaper"
+            echo "$WALLPAPER" > "$HOME/.cache/quickshell/desktop"
 
             if [ -n "$STABLE_COPY_PATH" ]; then
                 EXPANDED="\${STABLE_COPY_PATH/#\\~/$HOME}"

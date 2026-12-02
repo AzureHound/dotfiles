@@ -115,7 +115,7 @@ Scope {
 
             FileView {
                 id: activeWallpaperFile
-                path: Quickshell.env("HOME") + "/.cache/quickshell/current_wallpaper"
+                path: Quickshell.env("HOME") + "/.cache/quickshell/desktop"
                 watchChanges: false
             }
 
