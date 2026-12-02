@@ -1,4 +1,9 @@
-{ lib, config, ... }:
+{
+  lib,
+  pkgs,
+  config,
+  ...
+}:
 
 let
   inherit (lib.modules) mkIf;
@@ -8,6 +13,10 @@ in
   config = mkIf config.pixel.profiles.development.enable {
     programs.zed-editor = {
       enable = true;
+
+      extraPackages = with pkgs; [
+        qt6.qtdeclarative
+      ];
 
       extensions = [
         "autocorrect"
@@ -20,6 +29,7 @@ in
         "nix"
         "powershell"
         "toml"
+        "qml"
       ];
 
       userSettings = {

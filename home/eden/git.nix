@@ -63,6 +63,7 @@ in
 
           # Dependencies
           ".direnv/"
+          ".qmlls.ini"
           "node_modules/"
           "npm-debug.log*"
           "package-lock.json"
