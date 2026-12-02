@@ -1,4 +1,10 @@
-{ appimageTools, fetchurl }:
+{
+  appimageTools,
+  cacert,
+  coreutils,
+  fetchurl,
+  writeShellScript,
+}:
 
 let
   pname = "longshot";
@@ -12,10 +18,32 @@ let
   appimageContents = appimageTools.extract {
     inherit pname version src;
   };
+
+  appimageBypass = writeShellScript "appimage-bypass" ''
+    target="$(${coreutils}/bin/realpath "$1")"
+    shift
+    link="/tmp/appimage-bypass-$$"
+    ${coreutils}/bin/ln -sf "$target" "$link"
+    "$link" "$@"
+    rc=$?
+    ${coreutils}/bin/rm -f "$link"
+    exit $rc
+  '';
 in
 
 appimageTools.wrapType2 {
   inherit pname version src;
+
+  extraBwrapArgs = [
+    "--tmpfs"
+    "/run/binfmt"
+    "--ro-bind"
+    "${appimageBypass}"
+    "/run/binfmt/AppImage"
+    "--setenv"
+    "SSL_CERT_FILE"
+    "${cacert}/etc/ssl/certs/ca-bundle.crt"
+  ];
 
   extraInstallCommands = ''
     install -Dm444 ${appimageContents}/longshot-launcher.desktop $out/share/applications/${pname}.desktop
