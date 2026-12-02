@@ -243,7 +243,7 @@ local window_rules = {
 -- █▄▄ █▀█  █  ██▄ █▀▄  █▀▄ █▄█ █▄▄ ██▄ ▄█
 
 local layer_rules = {
-  { match = { namespace = "slapper|hyprlock|selection|quickshell" }, animation = "fade" },
+  { match = { namespace = "slapper|hyprlock|selection|wallpicker" }, animation = "fade" },
   { match = { namespace = "wob|steam|hyprpaper|hyprpicker|selection|screenshot|screenshot-editor" }, no_anim = true },
   {
     match = { namespace = "rofi" },

@@ -16,7 +16,6 @@ Singleton {
   readonly property bool quickSettingsOpen: Rules.isOpen(_state, "quickSettings")
   readonly property bool settingsOpen: _state.settings
   readonly property bool powerMenuOpen: _state.powerMenu
-  readonly property bool cheatsheetOpen: _state.cheatsheet
   readonly property bool wifiPasswordOpen: _state.wifiPassword
   // detail card stacked on the quick settings sheet, or ""
   readonly property string quickPanel: _state.card

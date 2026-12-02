@@ -46,8 +46,8 @@ local binds = {
   { hyper .. " + CTRL + DELETE", hl.dsp.exit() }, -- Kill Hyprland
 
   -- Quickshell
-  -- { meta .. " + W", hl.dsp.exec_cmd(vars.qs .. "wallpicker toggle") },
-  -- { meta .. " + SHIFT + W", hl.dsp.exec_cmd(vars.qs .. "wallpaper random") },
+  { meta .. " + W", hl.dsp.exec_cmd(vars.qs .. "wallpicker toggle") },
+  { meta .. " + SHIFT + W", hl.dsp.exec_cmd(vars.qs .. "wallpaper random") },
 
   { "CTRL + ESCAPE", hl.dsp.exec_cmd(vars.qs .. "screenshot menu") },
 

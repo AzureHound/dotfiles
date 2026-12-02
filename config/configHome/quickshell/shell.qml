@@ -20,4 +20,5 @@ Scope {
     // SettingsWindow {}
     BluetoothWatch {}
     AccountSync {}
+    Wallpicker {}
 }
