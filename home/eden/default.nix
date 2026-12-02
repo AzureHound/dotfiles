@@ -68,7 +68,7 @@
     ./pi.nix
     ./posting.nix
     # ./qt.nix
-    ./quickshell.nix
+    ./quickshell
     ./qutebrowser.nix
     ./rg.nix
     ./rmpc.nix

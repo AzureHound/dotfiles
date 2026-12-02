@@ -94,7 +94,6 @@
     # "lsfg-vk"
     "OpenRGB"
     "pypr"
-    "quickshell"
     # "vkBasalt"
   ];
 }
