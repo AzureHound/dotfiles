@@ -96,7 +96,6 @@ function claimPath(s, config, ocr) {
   return { state: copy(s, { lastStamp: config.stamp, stampUses: uses }), path: `${folder}/Screenshot_${config.stamp}${suffix}.png` };
 }
 
-
 // ---- files
 
 function track(s, path, saved) {

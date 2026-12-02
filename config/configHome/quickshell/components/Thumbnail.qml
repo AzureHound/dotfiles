@@ -5,34 +5,34 @@ import qs.data
 // A picture cropped to a rounded rectangle, with its border drawn over the top
 // so the image's corners can't poke past it.
 Item {
-  id: root
+    id: root
 
-  property alias source: image.source
-  property alias sourceSize: image.sourceSize
-  readonly property alias status: image.status
-  property real radius: Theme.radiusSm
-  property int borderWidth: 1
-  property color borderColor: Theme.colors.border
+    property alias source: image.source
+    property alias sourceSize: image.sourceSize
+    readonly property alias status: image.status
+    property real radius: Theme.radiusSm
+    property int borderWidth: 1
+    property color borderColor: Theme.colors.border
 
-  ClippingRectangle {
-    anchors.fill: parent
-    radius: root.radius
-    color: Theme.colors.overlay
+    ClippingRectangle {
+        anchors.fill: parent
+        radius: root.radius
+        color: Theme.colors.overlay
 
-    Image {
-      id: image
-      anchors.fill: parent
-      fillMode: Image.PreserveAspectCrop
-      asynchronous: true
-      cache: true
+        Image {
+            id: image
+            anchors.fill: parent
+            fillMode: Image.PreserveAspectCrop
+            asynchronous: true
+            cache: true
+        }
     }
-  }
 
-  Rectangle {
-    anchors.fill: parent
-    radius: root.radius
-    color: "transparent"
-    border.width: root.borderWidth
-    border.color: root.borderColor
-  }
+    Rectangle {
+        anchors.fill: parent
+        radius: root.radius
+        color: "transparent"
+        border.width: root.borderWidth
+        border.color: root.borderColor
+    }
 }

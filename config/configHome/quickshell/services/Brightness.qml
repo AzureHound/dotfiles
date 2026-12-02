@@ -18,13 +18,16 @@ Singleton {
     property bool available: false
 
     readonly property string icon: {
-        if (brightness > 0.66) return "display-brightness-high-symbolic";
-        if (brightness > 0.33) return "display-brightness-medium-symbolic";
+        if (brightness > 0.66)
+            return "display-brightness-high-symbolic";
+        if (brightness > 0.33)
+            return "display-brightness-medium-symbolic";
         return "display-brightness-low-symbolic";
     }
 
     function setBrightness(value: real): void {
-        if (!available) return;
+        if (!available)
+            return;
         brightness = Math.max(0.05, Math.min(1, value));
         System.setBrightness(device, Math.round(brightness * max));
     }
@@ -33,7 +36,12 @@ Singleton {
         setBrightness(Math.round((brightness + delta) * 20) / 20);
     }
 
-    FileView { id: maxFile; path: root.dir && `${root.dir}/max_brightness`; blockLoading: true; printErrors: false }
+    FileView {
+        id: maxFile
+        path: root.dir && `${root.dir}/max_brightness`
+        blockLoading: true
+        printErrors: false
+    }
 
     FileView {
         path: root.max > 0 ? `${root.dir}/brightness` : ""
@@ -43,7 +51,6 @@ Singleton {
             root.available = true;
         }
     }
-
 
     reloadableId: "brightness"
 }

@@ -23,7 +23,12 @@ Item {
 
     Rectangle {
         visible: root.count > 0 && !Notifications.dndEnabled
-        anchors { top: parent.top; right: parent.right; topMargin: -2; rightMargin: -2 }
+        anchors {
+            top: parent.top
+            right: parent.right
+            topMargin: -2
+            rightMargin: -2
+        }
         width: 7
         radius: Theme.pill(width)
         height: 7
@@ -33,7 +38,6 @@ Item {
     }
 
     BarTooltip {
-        text: Notifications.dndEnabled ? "Do not disturb"
-            : root.count === 1 ? "1 notification" : `${root.count} notifications`
+        text: Notifications.dndEnabled ? "Do not disturb" : root.count === 1 ? "1 notification" : `${root.count} notifications`
     }
 }

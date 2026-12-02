@@ -21,23 +21,28 @@ Singleton {
     readonly property BluetoothDevice connectedDevice: devices.find(d => d.connected) ?? null
     readonly property bool connected: connectedDevice !== null
     // for views: rows are added and removed as devices come and go, not rebuilt when one connects
-    readonly property ScriptModel deviceModel: ScriptModel { values: [...root.devices] }
+    readonly property ScriptModel deviceModel: ScriptModel {
+        values: [...root.devices]
+    }
 
     readonly property string icon: {
-        if (state === BluetoothAdapterState.Blocked) return "bluetooth-disabled-symbolic";
-        if (!powered) return "bluetooth-disabled-symbolic";
-        if (connected) return "bluetooth-active-symbolic";
+        if (state === BluetoothAdapterState.Blocked)
+            return "bluetooth-disabled-symbolic";
+        if (!powered)
+            return "bluetooth-disabled-symbolic";
+        if (connected)
+            return "bluetooth-active-symbolic";
         return "bluetooth-symbolic";
     }
 
     readonly property var _adapterInfo: ({
-        blocked: state === BluetoothAdapterState.Blocked,
-        enabling: state === BluetoothAdapterState.Enabling,
-        disabling: state === BluetoothAdapterState.Disabling,
-        powered: powered,
-        connectedName: connectedDevice?.name ?? null,
-        connectedBattery: connectedDevice?.batteryAvailable ? connectedDevice.battery : null,
-    })
+            blocked: state === BluetoothAdapterState.Blocked,
+            enabling: state === BluetoothAdapterState.Enabling,
+            disabling: state === BluetoothAdapterState.Disabling,
+            powered: powered,
+            connectedName: connectedDevice?.name ?? null,
+            connectedBattery: connectedDevice?.batteryAvailable ? connectedDevice.battery : null
+        })
 
     readonly property string statusText: Status.adapterStatus(_adapterInfo)
     // on or off, or the connected device
@@ -52,7 +57,7 @@ Singleton {
             pairing: device.pairing,
             connecting: device.state === BluetoothDeviceState.Connecting,
             disconnecting: device.state === BluetoothDeviceState.Disconnecting,
-            battery: device.batteryAvailable ? device.battery : null,
+            battery: device.batteryAvailable ? device.battery : null
         };
     }
 
@@ -69,9 +74,12 @@ Singleton {
     // what clicking a device does: disconnect it, connect it, or pair it
     function activate(device: BluetoothDevice): void {
         const action = Status.primaryAction(describe(device));
-        if (action === "disconnect") device.disconnect();
-        else if (action === "connect") device.connect();
-        else device.pair();
+        if (action === "disconnect")
+            device.disconnect();
+        else if (action === "connect")
+            device.connect();
+        else
+            device.pair();
     }
 
     function setConnected(device: BluetoothDevice, on: bool): void {
@@ -79,7 +87,8 @@ Singleton {
     }
 
     function setDiscoverable(on: bool): void {
-        if (adapter) adapter.discoverable = on;
+        if (adapter)
+            adapter.discoverable = on;
     }
 
     function toggle(): void {

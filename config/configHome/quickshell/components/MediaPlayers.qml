@@ -19,7 +19,7 @@ Box {
     WheelHandler {
         enabled: Media.players.length > 1
         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-        onWheel: (e) => {
+        onWheel: e => {
             const list = Media.players;
             const i = list.indexOf(Media.selectedPlayer);
             Media.selectedPlayer = list[(i + (e.angleDelta.y < 0 ? 1 : list.length - 1)) % list.length];
@@ -33,7 +33,10 @@ Box {
     }
 
     ClippingRectangle {
-        anchors { fill: parent; margins: 1 }
+        anchors {
+            fill: parent
+            margins: 1
+        }
         radius: Math.max(0, root.radius - 1)
         color: "transparent"
 
@@ -62,15 +65,26 @@ Box {
             anchors.fill: parent
             gradient: Gradient {
                 orientation: Gradient.Horizontal
-                GradientStop { position: 0.0; color: Utils.withAlpha(Theme.colors.base, 0.35) }
-                GradientStop { position: 1.0; color: Utils.withAlpha(Theme.colors.base, 0.75) }
+                GradientStop {
+                    position: 0.0
+                    color: Utils.withAlpha(Theme.colors.base, 0.35)
+                }
+                GradientStop {
+                    position: 1.0
+                    color: Utils.withAlpha(Theme.colors.base, 0.75)
+                }
             }
         }
     }
 
     ColumnLayout {
         id: content
-        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
+        anchors {
+            left: parent.left
+            right: parent.right
+            top: parent.top
+            margins: 12
+        }
         spacing: 10
 
         // one tab per player when there's more than one; the selected one is
@@ -96,7 +110,6 @@ Box {
                     border.color: selected ? Utils.withAlpha(Theme.colors.accent, 0.5) : Theme.colors.border
                     onClicked: Media.selectedPlayer = modelData
 
-
                     StyledText {
                         id: tabLabel
                         anchors.centerIn: parent
@@ -113,14 +126,19 @@ Box {
             Layout.fillWidth: true
             spacing: 12
 
-            MediaArt { Layout.alignment: Qt.AlignTop; size: details.implicitHeight }
+            MediaArt {
+                Layout.alignment: Qt.AlignTop
+                size: details.implicitHeight
+            }
 
             ColumnLayout {
                 id: details
                 Layout.fillWidth: true
                 spacing: 6
 
-                Titles { Layout.fillWidth: true }
+                Titles {
+                    Layout.fillWidth: true
+                }
 
                 RowLayout {
                     Layout.alignment: Qt.AlignHCenter
@@ -132,7 +150,9 @@ Box {
                         onClicked: root.player.previous()
                     }
 
-                    PlayButton { diameter: 32 }
+                    PlayButton {
+                        diameter: 32
+                    }
 
                     Control {
                         icon: "media-skip-forward-symbolic"
@@ -141,10 +161,11 @@ Box {
                     }
                 }
             }
-
         }
 
-        Progress { Layout.fillWidth: true }
+        Progress {
+            Layout.fillWidth: true
+        }
     }
 
     // skip buttons
@@ -165,7 +186,11 @@ Box {
         radius: diameter / 2
         color: hovered ? Qt.lighter(Theme.colors.accent, 1.08) : Theme.colors.accent
         scale: pressed ? 0.92 : 1
-        Behavior on scale { NumberAnimation { duration: 90 } }
+        Behavior on scale {
+            NumberAnimation {
+                duration: 90
+            }
+        }
 
         MyIcon {
             anchors.centerIn: parent
@@ -228,11 +253,19 @@ Box {
         RowLayout {
             Layout.fillWidth: true
 
-            Caption { text: Utils.formatDuration(Media.position); mono: true }
+            Caption {
+                text: Utils.formatDuration(Media.position)
+                mono: true
+            }
 
-            Item { Layout.fillWidth: true }
+            Item {
+                Layout.fillWidth: true
+            }
 
-            Caption { text: Utils.formatDuration(Media.length); mono: true }
+            Caption {
+                text: Utils.formatDuration(Media.length)
+                mono: true
+            }
         }
     }
 }

@@ -6,15 +6,20 @@ import qs.data
 // and sit a pixel in, so a hovered row never covers the outline; give each row
 // after the first a Hairline. `rowRadius` fits a row's corners inside the box.
 Box {
-  default property alias rows: column.data
-  readonly property real rowRadius: Math.max(0, radius - 1)
+    default property alias rows: column.data
+    readonly property real rowRadius: Math.max(0, radius - 1)
 
-  Layout.fillWidth: true
-  implicitHeight: column.implicitHeight + 2
+    Layout.fillWidth: true
+    implicitHeight: column.implicitHeight + 2
 
-  ColumnLayout {
-    id: column
-    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 1 }
-    spacing: 0
-  }
+    ColumnLayout {
+        id: column
+        anchors {
+            left: parent.left
+            right: parent.right
+            top: parent.top
+            margins: 1
+        }
+        spacing: 0
+    }
 }

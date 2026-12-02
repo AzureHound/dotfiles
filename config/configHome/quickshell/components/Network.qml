@@ -9,5 +9,7 @@ MyIcon {
     size: 16
     color: Networking.connected ? Theme.colors.text : Theme.colors.textSubtle
 
-    BarTooltip { text: Networking.statusText }
+    BarTooltip {
+        text: Networking.statusText
+    }
 }

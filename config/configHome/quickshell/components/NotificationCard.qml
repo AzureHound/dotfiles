@@ -16,9 +16,9 @@ Clickable {
     readonly property bool replyFocused: replyField.input.activeFocus
     readonly property bool cardHovered: hover.hovered
 
-    signal dismissed()
-    signal replied()
-    signal actionInvoked()
+    signal dismissed
+    signal replied
+    signal actionInvoked
 
     implicitHeight: column.implicitHeight + 24
     radius: elevated ? Theme.sheetRadius : Theme.radiusMd
@@ -26,26 +26,38 @@ Clickable {
     border.color: critical ? Theme.colors.error : Theme.colors.border
     border.width: elevated && !critical ? 0 : 1
 
-
     readonly property var defaultAction: notification?.actions.find(a => a.identifier === "default") ?? null
-    readonly property var extraActions: (notification?.actions ?? [])
-        .filter(a => a.identifier !== "default" && a.text !== "")
-        .map(a => ({ kind: "action", text: a.text, action: a }))
+    readonly property var extraActions: (notification?.actions ?? []).filter(a => a.identifier !== "default" && a.text !== "").map(a => ({
+                kind: "action",
+                text: a.text,
+                action: a
+            }))
     // clicking the card already views it, so the chip is only worth showing beside other actions
-    readonly property var chips: extraActions.length > 0
-        ? [{ kind: "view", text: defaultAction?.text || "View" }, ...extraActions]
-        : []
+    readonly property var chips: extraActions.length > 0 ? [
+        {
+            kind: "view",
+            text: defaultAction?.text || "View"
+        },
+        ...extraActions] : []
 
     // as a toast it floats like the other popups
-    CardSurface { visible: root.elevated; radius: root.radius; raised: true; z: -1 }
+    CardSurface {
+        visible: root.elevated
+        radius: root.radius
+        raised: true
+        z: -1
+    }
 
-    HoverHandler { id: hover }
+    HoverHandler {
+        id: hover
+    }
 
     onClicked: view()
 
     function view(): void {
         const n = notification;
-        if (!n) return;
+        if (!n)
+            return;
         defaultAction?.invoke();
         const entry = DesktopEntries.heuristicLookup(n.desktopEntry || n.appName);
         const ids = [n.desktopEntry, n.appName, entry?.id, entry?.startupClass].filter(s => s).map(s => s.toLowerCase());
@@ -56,7 +68,8 @@ Clickable {
     }
 
     function sendReply(): void {
-        if (replyField.text.length === 0) return;
+        if (replyField.text.length === 0)
+            return;
         notification.sendInlineReply(replyField.text);
         replyField.text = "";
         root.replied();
@@ -64,7 +77,12 @@ Clickable {
 
     ColumnLayout {
         id: column
-        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
+        anchors {
+            left: parent.left
+            right: parent.right
+            top: parent.top
+            margins: 12
+        }
         spacing: 10
 
         RowLayout {
@@ -140,7 +158,11 @@ Clickable {
                 size: 12
                 color: Theme.colors.textMuted
                 opacity: hover.hovered || root.elevated ? 1 : 0
-                Behavior on opacity { Anim { duration: Theme.animFast } }
+                Behavior on opacity {
+                    Anim {
+                        duration: Theme.animFast
+                    }
+                }
                 onClicked: {
                     root.notification?.dismiss();
                     root.dismissed();
@@ -163,7 +185,8 @@ Clickable {
                     text: modelData.text
                     filled: modelData.kind === "view"
                     onClicked: {
-                        if (modelData.kind === "view") return root.view();
+                        if (modelData.kind === "view")
+                            return root.view();
                         modelData.action.invoke();
                         root.actionInvoked();
                     }

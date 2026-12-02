@@ -9,211 +9,244 @@ import qs.services
 // connect or forget, and a scan for new ones to pair. Scanning runs while the
 // page is open.
 ColumnLayout {
-  id: root
+    id: root
 
-  spacing: 10
-
-  readonly property QsBluetooth.BluetoothAdapter adapter: Bluetooth.adapter
-  readonly property list<QsBluetooth.BluetoothDevice> paired: Bluetooth.devices
-    .filter(d => d.paired)
-    .sort((a, b) => b.connected - a.connected || a.name.localeCompare(b.name))
-  readonly property list<QsBluetooth.BluetoothDevice> nearby: Bluetooth.devices
-    .filter(d => !d.paired && d.deviceName !== "")
-
-  Component.onCompleted: if (Bluetooth.powered) Bluetooth.startDiscovery()
-  Component.onDestruction: Bluetooth.stopDiscovery()
-
-  StyledText {
-    visible: root.adapter === null
-    Layout.alignment: Qt.AlignHCenter
-    Layout.topMargin: 40
-    text: "No Bluetooth adapter"
-    color: Theme.colors.textMuted
-  }
-
-  RowGroup {
-    visible: root.adapter !== null
-
-    SwitchRow {
-      label: "Bluetooth"
-      hint: root.adapter?.name ?? ""
-      on: Bluetooth.powered
-      onToggled: Bluetooth.toggle()
-    }
-
-    SwitchRow {
-      divided: true
-      enabled: Bluetooth.powered
-      label: "Visible to other devices"
-      hint: "So a phone or another computer can find this one to pair."
-      on: Bluetooth.discoverable
-      onToggled: Bluetooth.setDiscoverable(!Bluetooth.discoverable)
-    }
-  }
-
-  SectionLabel { visible: root.adapter !== null; text: "My devices"; size: 16; Layout.topMargin: 10 }
-
-  StyledText {
-    visible: root.adapter !== null && root.paired.length === 0
-    Layout.leftMargin: 2
-    text: "Nothing paired yet"
-    color: Theme.colors.textMuted
-    font.pixelSize: 12
-  }
-
-  RowGroup {
-    visible: root.paired.length > 0
-
-    Repeater {
-      model: ScriptModel { values: [...root.paired] }
-
-      DeviceRow {
-        required property int index
-        divided: index > 0
-        detail: Bluetooth.deviceDetail(modelData)
-        active: modelData.connected
-
-        BoxButton {
-          implicitHeight: 28
-          fontSize: 11
-          text: modelData.connected ? "Disconnect" : "Connect"
-          enabled: Bluetooth.powered && modelData.state !== QsBluetooth.BluetoothDeviceState.Connecting
-          onClicked: Bluetooth.setConnected(modelData, !modelData.connected)
-        }
-
-        BoxButton {
-          implicitHeight: 28
-          fontSize: 11
-          text: "Forget"
-          onClicked: modelData.forget()
-        }
-      }
-    }
-  }
-
-  RowLayout {
-    visible: root.adapter !== null
-    Layout.fillWidth: true
-    Layout.topMargin: 10
     spacing: 10
 
-    SectionLabel { text: "Nearby"; size: 16 }
+    readonly property QsBluetooth.BluetoothAdapter adapter: Bluetooth.adapter
+    readonly property list<QsBluetooth.BluetoothDevice> paired: Bluetooth.devices.filter(d => d.paired).sort((a, b) => b.connected - a.connected || a.name.localeCompare(b.name))
+    readonly property list<QsBluetooth.BluetoothDevice> nearby: Bluetooth.devices.filter(d => !d.paired && d.deviceName !== "")
 
-    Caption {
-      Layout.fillWidth: true
-      text: !Bluetooth.powered ? "Bluetooth is off"
-        : Bluetooth.discovering ? (root.nearby.length === 0 ? "Searching…" : "Scanning")
-        : `${root.nearby.length} found`
+    Component.onCompleted: if (Bluetooth.powered)
+        Bluetooth.startDiscovery()
+    Component.onDestruction: Bluetooth.stopDiscovery()
+
+    StyledText {
+        visible: root.adapter === null
+        Layout.alignment: Qt.AlignHCenter
+        Layout.topMargin: 40
+        text: "No Bluetooth adapter"
+        color: Theme.colors.textMuted
     }
 
-    BoxButton {
-      visible: Bluetooth.powered
-      implicitHeight: 26
-      fontSize: 11
-      text: Bluetooth.discovering ? "Stop" : "Scan"
-      onClicked: Bluetooth.discovering ? Bluetooth.stopDiscovery() : Bluetooth.startDiscovery()
+    RowGroup {
+        visible: root.adapter !== null
+
+        SwitchRow {
+            label: "Bluetooth"
+            hint: root.adapter?.name ?? ""
+            on: Bluetooth.powered
+            onToggled: Bluetooth.toggle()
+        }
+
+        SwitchRow {
+            divided: true
+            enabled: Bluetooth.powered
+            label: "Visible to other devices"
+            hint: "So a phone or another computer can find this one to pair."
+            on: Bluetooth.discoverable
+            onToggled: Bluetooth.setDiscoverable(!Bluetooth.discoverable)
+        }
     }
-  }
 
-  RowGroup {
-    visible: Bluetooth.powered && root.nearby.length > 0
+    SectionLabel {
+        visible: root.adapter !== null
+        text: "My devices"
+        size: 16
+        Layout.topMargin: 10
+    }
 
-    Repeater {
-      model: ScriptModel { values: [...root.nearby] }
+    StyledText {
+        visible: root.adapter !== null && root.paired.length === 0
+        Layout.leftMargin: 2
+        text: "Nothing paired yet"
+        color: Theme.colors.textMuted
+        font.pixelSize: 12
+    }
 
-      DeviceRow {
-        required property int index
-        divided: index > 0
-        detail: modelData.pairing ? "Pairing…" : modelData.address
+    RowGroup {
+        visible: root.paired.length > 0
+
+        Repeater {
+            model: ScriptModel {
+                values: [...root.paired]
+            }
+
+            DeviceRow {
+                required property int index
+                divided: index > 0
+                detail: Bluetooth.deviceDetail(modelData)
+                active: modelData.connected
+
+                BoxButton {
+                    implicitHeight: 28
+                    fontSize: 11
+                    text: modelData.connected ? "Disconnect" : "Connect"
+                    enabled: Bluetooth.powered && modelData.state !== QsBluetooth.BluetoothDeviceState.Connecting
+                    onClicked: Bluetooth.setConnected(modelData, !modelData.connected)
+                }
+
+                BoxButton {
+                    implicitHeight: 28
+                    fontSize: 11
+                    text: "Forget"
+                    onClicked: modelData.forget()
+                }
+            }
+        }
+    }
+
+    RowLayout {
+        visible: root.adapter !== null
+        Layout.fillWidth: true
+        Layout.topMargin: 10
+        spacing: 10
+
+        SectionLabel {
+            text: "Nearby"
+            size: 16
+        }
+
+        Caption {
+            Layout.fillWidth: true
+            text: !Bluetooth.powered ? "Bluetooth is off" : Bluetooth.discovering ? (root.nearby.length === 0 ? "Searching…" : "Scanning") : `${root.nearby.length} found`
+        }
 
         BoxButton {
-          implicitHeight: 28
-          fontSize: 11
-          text: modelData.pairing ? "Cancel" : "Pair"
-          onClicked: modelData.pairing ? modelData.cancelPair() : modelData.pair()
+            visible: Bluetooth.powered
+            implicitHeight: 26
+            fontSize: 11
+            text: Bluetooth.discovering ? "Stop" : "Scan"
+            onClicked: Bluetooth.discovering ? Bluetooth.stopDiscovery() : Bluetooth.startDiscovery()
         }
-      }
     }
-  }
 
-  component SwitchRow: Item {
-    id: sw
-    property string label: ""
-    property string hint: ""
-    property bool on: false
-    property bool divided: false
-    signal toggled()
+    RowGroup {
+        visible: Bluetooth.powered && root.nearby.length > 0
 
-    Layout.fillWidth: true
-    implicitHeight: swText.implicitHeight + 24
-    opacity: enabled ? 1 : 0.5
+        Repeater {
+            model: ScriptModel {
+                values: [...root.nearby]
+            }
 
-    Hairline { visible: sw.divided; inset: 14 }
+            DeviceRow {
+                required property int index
+                divided: index > 0
+                detail: modelData.pairing ? "Pairing…" : modelData.address
 
-    RowLayout {
-      anchors { fill: parent; leftMargin: 14; rightMargin: 12 }
-      spacing: 12
+                BoxButton {
+                    implicitHeight: 28
+                    fontSize: 11
+                    text: modelData.pairing ? "Cancel" : "Pair"
+                    onClicked: modelData.pairing ? modelData.cancelPair() : modelData.pair()
+                }
+            }
+        }
+    }
 
-      ColumnLayout {
-        id: swText
+    component SwitchRow: Item {
+        id: sw
+        property string label: ""
+        property string hint: ""
+        property bool on: false
+        property bool divided: false
+        signal toggled
+
         Layout.fillWidth: true
-        spacing: 2
+        implicitHeight: swText.implicitHeight + 24
+        opacity: enabled ? 1 : 0.5
 
-        StyledText { text: sw.label; font.pixelSize: 13 }
+        Hairline {
+            visible: sw.divided
+            inset: 14
+        }
 
-        Caption { Layout.fillWidth: true; visible: text !== ""; text: sw.hint }
-      }
+        RowLayout {
+            anchors {
+                fill: parent
+                leftMargin: 14
+                rightMargin: 12
+            }
+            spacing: 12
 
-      ToggleSwitch { on: sw.on; onToggled: if (sw.enabled) sw.toggled() }
+            ColumnLayout {
+                id: swText
+                Layout.fillWidth: true
+                spacing: 2
+
+                StyledText {
+                    text: sw.label
+                    font.pixelSize: 13
+                }
+
+                Caption {
+                    Layout.fillWidth: true
+                    visible: text !== ""
+                    text: sw.hint
+                }
+            }
+
+            ToggleSwitch {
+                on: sw.on
+                onToggled: if (sw.enabled)
+                    sw.toggled()
+            }
+        }
     }
-  }
 
-  // a device with its icon, name and state; buttons go on the right
-  component DeviceRow: Item {
-    id: dev
-    required property QsBluetooth.BluetoothDevice modelData
-    property string detail: ""
-    property bool active: false
-    property bool divided: false
-    default property alias actions: buttons.data
+    // a device with its icon, name and state; buttons go on the right
+    component DeviceRow: Item {
+        id: dev
+        required property QsBluetooth.BluetoothDevice modelData
+        property string detail: ""
+        property bool active: false
+        property bool divided: false
+        default property alias actions: buttons.data
 
-    Layout.fillWidth: true
-    implicitHeight: 56
-
-    Hairline { visible: dev.divided; inset: 14 }
-
-    RowLayout {
-      anchors { fill: parent; leftMargin: 14; rightMargin: 12 }
-      spacing: 12
-
-      MyIcon {
-        icon: dev.modelData.icon || "bluetooth-symbolic"
-        size: 16
-        color: dev.active ? Theme.colors.accent : Theme.colors.textMuted
-      }
-
-      ColumnLayout {
         Layout.fillWidth: true
-        spacing: 2
+        implicitHeight: 56
 
-        StyledText {
-          Layout.fillWidth: true
-          text: dev.modelData.name || dev.modelData.address
-          font.pixelSize: 13
+        Hairline {
+            visible: dev.divided
+            inset: 14
         }
 
-        StyledText {
-          Layout.fillWidth: true
-          text: dev.detail
-          font.pixelSize: 11
-          color: dev.active ? Theme.colors.accent : Theme.colors.textMuted
-        }
-      }
+        RowLayout {
+            anchors {
+                fill: parent
+                leftMargin: 14
+                rightMargin: 12
+            }
+            spacing: 12
 
-      RowLayout {
-        id: buttons
-        spacing: 6
-      }
+            MyIcon {
+                icon: dev.modelData.icon || "bluetooth-symbolic"
+                size: 16
+                color: dev.active ? Theme.colors.accent : Theme.colors.textMuted
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 2
+
+                StyledText {
+                    Layout.fillWidth: true
+                    text: dev.modelData.name || dev.modelData.address
+                    font.pixelSize: 13
+                }
+
+                StyledText {
+                    Layout.fillWidth: true
+                    text: dev.detail
+                    font.pixelSize: 11
+                    color: dev.active ? Theme.colors.accent : Theme.colors.textMuted
+                }
+            }
+
+            RowLayout {
+                id: buttons
+                spacing: 6
+            }
+        }
     }
-  }
 }

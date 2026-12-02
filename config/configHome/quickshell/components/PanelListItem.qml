@@ -15,13 +15,14 @@ Clickable {
 
     implicitHeight: 40
     radius: Theme.radiusSm
-    color: active ? Utils.withAlpha(tint, 0.12)
-         : root.hovered ? Theme.colors.surfaceRaised
-         : "transparent"
-
+    color: active ? Utils.withAlpha(tint, 0.12) : root.hovered ? Theme.colors.surfaceRaised : "transparent"
 
     RowLayout {
-        anchors { fill: parent; leftMargin: 12; rightMargin: 12 }
+        anchors {
+            fill: parent
+            leftMargin: 12
+            rightMargin: 12
+        }
         spacing: 12
 
         MyIcon {

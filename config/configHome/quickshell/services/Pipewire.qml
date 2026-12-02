@@ -20,7 +20,13 @@ Singleton {
     readonly property string sourceIcon: levelIcon("microphone-sensitivity", sourceMuted, sourceVolume)
 
     readonly property var groups: {
-        const g = { sinks: [], sources: [], streams: [], micUsers: [], screenShares: [] };
+        const g = {
+            sinks: [],
+            sources: [],
+            streams: [],
+            micUsers: [],
+            screenShares: []
+        };
         for (const n of QsPipewire.Pipewire.nodes.values) {
             const name = n.name ?? "";
             switch (n.type) {
@@ -28,16 +34,19 @@ Singleton {
                 g.sinks.push(n);
                 break;
             case QsPipewire.PwNodeType.AudioSource:
-                if (!name.endsWith(".monitor")) g.sources.push(n);
+                if (!name.endsWith(".monitor"))
+                    g.sources.push(n);
                 break;
             case QsPipewire.PwNodeType.AudioOutStream:
                 g.streams.push(n);
                 break;
             case QsPipewire.PwNodeType.AudioInStream:
-                if (!name.startsWith("effect_") && n.properties?.["stream.monitor"] !== "true") g.micUsers.push(n);
+                if (!name.startsWith("effect_") && n.properties?.["stream.monitor"] !== "true")
+                    g.micUsers.push(n);
                 break;
             case QsPipewire.PwNodeType.VideoSource:
-                if (name.includes("xdpw")) g.screenShares.push(n);
+                if (name.includes("xdpw"))
+                    g.screenShares.push(n);
                 break;
             }
         }
@@ -52,36 +61,51 @@ Singleton {
     // For views: these lists are rebuilt whenever any node changes, and a model
     // that only adds and removes the rows that did keeps the rest (and what is
     // being dragged in them) alive.
-    readonly property ScriptModel sinkModel: ScriptModel { values: [...root.sinks] }
-    readonly property ScriptModel sourceModel: ScriptModel { values: [...root.sources] }
-    readonly property ScriptModel streamModel: ScriptModel { values: [...root.streams] }
-    readonly property ScriptModel micUserModel: ScriptModel { values: [...root.micUsers] }
+    readonly property ScriptModel sinkModel: ScriptModel {
+        values: [...root.sinks]
+    }
+    readonly property ScriptModel sourceModel: ScriptModel {
+        values: [...root.sources]
+    }
+    readonly property ScriptModel streamModel: ScriptModel {
+        values: [...root.streams]
+    }
+    readonly property ScriptModel micUserModel: ScriptModel {
+        values: [...root.micUsers]
+    }
 
     QsPipewire.PwObjectTracker {
         objects: [root.sink, root.source, ...root.streams, ...root.micUsers]
     }
 
     function levelIcon(base: string, muted: bool, volume: real): string {
-        if (muted || volume <= 0) return `${base}-muted-symbolic`;
-        if (volume > 0.66) return `${base}-high-symbolic`;
-        if (volume > 0.33) return `${base}-medium-symbolic`;
+        if (muted || volume <= 0)
+            return `${base}-muted-symbolic`;
+        if (volume > 0.66)
+            return `${base}-high-symbolic`;
+        if (volume > 0.33)
+            return `${base}-medium-symbolic`;
         return `${base}-low-symbolic`;
     }
 
     function setSinkVolume(volume: real): void {
-        if (sink?.audio) sink.audio.volume = Math.max(0, Math.min(1, volume));
+        if (sink?.audio)
+            sink.audio.volume = Math.max(0, Math.min(1, volume));
     }
 
     function toggleSinkMute(): void {
-        if (sink?.audio) sink.audio.muted = !sink.audio.muted;
+        if (sink?.audio)
+            sink.audio.muted = !sink.audio.muted;
     }
 
     function setSourceVolume(volume: real): void {
-        if (source?.audio) source.audio.volume = Math.max(0, Math.min(1, volume));
+        if (source?.audio)
+            source.audio.volume = Math.max(0, Math.min(1, volume));
     }
 
     function toggleSourceMute(): void {
-        if (source?.audio) source.audio.muted = !source.audio.muted;
+        if (source?.audio)
+            source.audio.muted = !source.audio.muted;
     }
 
     function setDefaultSource(node: QsPipewire.PwNode): void {
@@ -104,16 +128,21 @@ Singleton {
 
     function nodeIcon(node: QsPipewire.PwNode): string {
         const n = (node?.name ?? "").toLowerCase();
-        if (n.includes("bluez")) return "audio-headphones-symbolic";
-        if (n.includes("hdmi")) return "video-display-symbolic";
-        if (n.includes("usb")) return "audio-headset-symbolic";
+        if (n.includes("bluez"))
+            return "audio-headphones-symbolic";
+        if (n.includes("hdmi"))
+            return "video-display-symbolic";
+        if (n.includes("usb"))
+            return "audio-headset-symbolic";
         return "audio-speakers-symbolic";
     }
 
     function inputIcon(node: QsPipewire.PwNode): string {
         const n = (node?.name ?? "").toLowerCase();
-        if (n.includes("bluez")) return "audio-headset-symbolic";
-        if (n.includes("webcam") || n.includes("camera")) return "camera-web-symbolic";
+        if (n.includes("bluez"))
+            return "audio-headset-symbolic";
+        if (n.includes("webcam") || n.includes("camera"))
+            return "camera-web-symbolic";
         return "audio-input-microphone-symbolic";
     }
 

@@ -18,8 +18,7 @@ Item {
         id: iconSource
         anchors.fill: parent
         // prefer the symbolic variant: colourising a full-colour icon fills it into a solid block
-        source: root.icon === "" ? ""
-          : Quickshell.iconPath(`${root.icon.replace(/-symbolic$/, "")}-symbolic`, true) || Quickshell.iconPath(root.icon)
+        source: root.icon === "" ? "" : Quickshell.iconPath(`${root.icon.replace(/-symbolic$/, "")}-symbolic`, true) || Quickshell.iconPath(root.icon)
         visible: root.icon !== ""
 
         layer.enabled: true
@@ -29,6 +28,10 @@ Item {
             colorizationColor: root.color
         }
 
-        Behavior on opacity { Anim { duration: Theme.animFast } }
+        Behavior on opacity {
+            Anim {
+                duration: Theme.animFast
+            }
+        }
     }
 }

@@ -23,19 +23,33 @@ Item {
         color: mouseArea.pressed ? Theme.colors.overlay : root.hoverColor
         opacity: mouseArea.containsMouse && root.enabled ? 1 : 0
 
-        Behavior on opacity { Anim { duration: Theme.animFast } }
+        Behavior on opacity {
+            Anim {
+                duration: Theme.animFast
+            }
+        }
     }
 
-    MyIcon { anchors.centerIn: parent; icon: root.icon; size: root.size; color: root.color }
+    MyIcon {
+        anchors.centerIn: parent
+        icon: root.icon
+        size: root.size
+        color: root.color
+    }
 
     MouseArea {
         id: mouseArea
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: root.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
-        onClicked: if (root.enabled) root.clicked()
+        onClicked: if (root.enabled)
+            root.clicked()
     }
 
     scale: mouseArea.pressed ? 0.92 : 1.0
-    Behavior on scale { NumberAnimation { duration: 90 } }
+    Behavior on scale {
+        NumberAnimation {
+            duration: 90
+        }
+    }
 }

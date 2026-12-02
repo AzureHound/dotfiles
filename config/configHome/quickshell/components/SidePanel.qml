@@ -12,114 +12,131 @@ import qs.data
 // the right, under the capsule. The round close button overhangs the top
 // corner furthest from the bar (tucked inside it when attached).
 PanelWindow {
-  id: root
+    id: root
 
-  property string namespace: "panel"
-  property bool fill: true
-  default property alias content: body.data
+    property string namespace: "panel"
+    property bool fill: true
+    default property alias content: body.data
 
-  signal closeRequested()
+    signal closeRequested
 
-  readonly property bool fromTop: BarPlacement.side === "top"
-  // close button sits on the left corner unless the bar is on the left
-  readonly property bool closeOnLeft: BarPlacement.side !== "left"
+    readonly property bool fromTop: BarPlacement.side === "top"
+    // close button sits on the left corner unless the bar is on the left
+    readonly property bool closeOnLeft: BarPlacement.side !== "left"
 
-  // breathing room around the sheet; the top leaves space for the close button
-  readonly property int edge: BarPlacement.floating ? 8 : 0
-  readonly property int buttonRoom: BarPlacement.floating ? 12 : 0
+    // breathing room around the sheet; the top leaves space for the close button
+    readonly property int edge: BarPlacement.floating ? 8 : 0
+    readonly property int buttonRoom: BarPlacement.floating ? 12 : 0
 
-  color: "transparent"
-  anchors {
-    top: true
-    bottom: true
-    left: BarPlacement.side === "left"
-    right: BarPlacement.side !== "left"
-  }
-  readonly property var beside: BarPlacement.windowMargins(0)
-  margins {
-    left: beside.left
-    right: beside.right - 46
-    top: beside.top
-    bottom: beside.bottom + 2
-  }
-
-  implicitWidth: 380 + (BarPlacement.floating ? Theme.cardGap : 0) + buttonRoom
-  exclusionMode: ExclusionMode.Ignore
-  WlrLayershell.layer: WlrLayer.Overlay
-  WlrLayershell.namespace: namespace
-  WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
-  mask: Region { item: sheet; Region { item: close } }
-
-  Item {
-    id: sheet
-    x: !BarPlacement.floating ? 0 : root.closeOnLeft ? root.buttonRoom : Theme.cardGap
-    width: 380
-    readonly property real topY: root.buttonRoom
-    readonly property real room: parent.height - topY - root.edge
-    height: root.fill ? room : Math.min(room, body.implicitHeight + body.anchors.margins * 2)
-    y: root.fill || root.fromTop ? topY : parent.height - root.edge - height
-    focus: true
-    Keys.onEscapePressed: root.closeRequested()
-
-    // slide in from the bar
-    transform: Translate {
-      id: slide
-      readonly property var start: BarPlacement.slide(16)
-      x: start.x
-      y: start.y
-      Behavior on x { Anim {} }
-      Behavior on y { Anim {} }
+    color: "transparent"
+    anchors {
+        top: true
+        bottom: true
+        left: BarPlacement.side === "left"
+        right: BarPlacement.side !== "left"
     }
-    opacity: 0
-    Component.onCompleted: {
-      slide.x = 0;
-      slide.y = 0;
-      opacity = 1;
-    }
-    Behavior on opacity { Anim {} }
-
-    CardSurface {
-      attached: !BarPlacement.floating
-      radius: attached ? 0 : Theme.sheetRadius
-      raised: false
+    readonly property var beside: BarPlacement.windowMargins(0)
+    margins {
+        left: beside.left
+        right: beside.right - 46
+        top: beside.top
+        bottom: beside.bottom + 2
     }
 
-    // attached under a top/bottom bar: close off the side facing the screen
-    Rectangle {
-      visible: !BarPlacement.floating && !BarPlacement.vertical
-      anchors { top: parent.top; bottom: parent.bottom; left: parent.left }
-      width: 1
-      color: Theme.colors.border
+    implicitWidth: 380 + (BarPlacement.floating ? Theme.cardGap : 0) + buttonRoom
+    exclusionMode: ExclusionMode.Ignore
+    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.namespace: namespace
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
+    mask: Region {
+        item: sheet
+        Region {
+            item: close
+        }
     }
 
     Item {
-      id: body
-      anchors { fill: parent; margins: 16 }
-      implicitHeight: children.length > 0 ? children[0].implicitHeight : 0
+        id: sheet
+        x: !BarPlacement.floating ? 0 : root.closeOnLeft ? root.buttonRoom : Theme.cardGap
+        width: 380
+        readonly property real topY: root.buttonRoom
+        readonly property real room: parent.height - topY - root.edge
+        height: root.fill ? room : Math.min(room, body.implicitHeight + body.anchors.margins * 2)
+        y: root.fill || root.fromTop ? topY : parent.height - root.edge - height
+        focus: true
+        Keys.onEscapePressed: root.closeRequested()
+
+        // slide in from the bar
+        transform: Translate {
+            id: slide
+            readonly property var start: BarPlacement.slide(16)
+            x: start.x
+            y: start.y
+            Behavior on x {
+                Anim {}
+            }
+            Behavior on y {
+                Anim {}
+            }
+        }
+        opacity: 0
+        Component.onCompleted: {
+            slide.x = 0;
+            slide.y = 0;
+            opacity = 1;
+        }
+        Behavior on opacity {
+            Anim {}
+        }
+
+        CardSurface {
+            attached: !BarPlacement.floating
+            radius: attached ? 0 : Theme.sheetRadius
+            raised: false
+        }
+
+        // attached under a top/bottom bar: close off the side facing the screen
+        Rectangle {
+            visible: !BarPlacement.floating && !BarPlacement.vertical
+            anchors {
+                top: parent.top
+                bottom: parent.bottom
+                left: parent.left
+            }
+            width: 1
+            color: Theme.colors.border
+        }
+
+        Item {
+            id: body
+            anchors {
+                fill: parent
+                margins: 16
+            }
+            implicitHeight: children.length > 0 ? children[0].implicitHeight : 0
+        }
+
+        Clickable {
+            id: close
+            width: 24
+            height: 24
+            radius: Theme.pill(width)
+            // attached sheets have no corner to hang a close button off; escape or
+            // the bar capsule closes them
+            visible: BarPlacement.floating
+            x: root.closeOnLeft ? -root.buttonRoom + 2 : parent.width - width + root.buttonRoom - 2
+            y: -root.buttonRoom + 2
+            color: hovered ? Theme.colors.accent : Theme.colors.overlay
+            border.width: 1
+            border.color: hovered ? Theme.colors.accent : Theme.colors.borderStrong
+            onClicked: root.closeRequested()
+
+            MyIcon {
+                anchors.centerIn: parent
+                icon: "window-close-symbolic"
+                size: 10
+                color: close.hovered ? Theme.colors.textOnAccent : Theme.colors.text
+            }
+        }
     }
-
-    Clickable {
-      id: close
-      width: 24
-      height: 24
-      radius: Theme.pill(width)
-      // attached sheets have no corner to hang a close button off; escape or
-      // the bar capsule closes them
-      visible: BarPlacement.floating
-      x: root.closeOnLeft ? -root.buttonRoom + 2 : parent.width - width + root.buttonRoom - 2
-      y: -root.buttonRoom + 2
-      color: hovered ? Theme.colors.accent : Theme.colors.overlay
-      border.width: 1
-      border.color: hovered ? Theme.colors.accent : Theme.colors.borderStrong
-      onClicked: root.closeRequested()
-
-
-      MyIcon {
-        anchors.centerIn: parent
-        icon: "window-close-symbolic"
-        size: 10
-        color: close.hovered ? Theme.colors.textOnAccent : Theme.colors.text
-      }
-    }
-  }
 }

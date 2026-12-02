@@ -14,12 +14,9 @@ Singleton {
     readonly property bool charging: displayDevice?.state === QsUPower.UPowerDeviceState.Charging
 
     readonly property string icon: {
-        if (!isPresent) return "battery-missing-symbolic";
-        const level = percentage >= 90 ? "full"
-            : percentage >= 60 ? "good"
-            : percentage >= 30 ? "medium"
-            : percentage >= 10 ? "low"
-            : "empty";
+        if (!isPresent)
+            return "battery-missing-symbolic";
+        const level = percentage >= 90 ? "full" : percentage >= 60 ? "good" : percentage >= 30 ? "medium" : percentage >= 10 ? "low" : "empty";
         return `battery-${level}${charging ? "-charging" : ""}-symbolic`;
     }
 

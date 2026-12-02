@@ -9,14 +9,20 @@ Item {
     implicitWidth: BarPlacement.vertical ? 34 : row.implicitWidth + 12
     implicitHeight: BarPlacement.vertical ? column.implicitHeight + 8 : 34
 
-    HoverHandler { id: hover }
+    HoverHandler {
+        id: hover
+    }
 
     Rectangle {
         anchors.fill: parent
         radius: Theme.innerRadius
         color: Utils.withAlpha(Theme.colors.text, 0.08)
         opacity: hover.hovered ? 1 : 0
-        Behavior on opacity { Anim { duration: Theme.animFast } }
+        Behavior on opacity {
+            Anim {
+                duration: Theme.animFast
+            }
+        }
     }
 
     // side bar: stacked hours / minutes / period
@@ -61,7 +67,11 @@ Item {
         anchors.centerIn: parent
         spacing: 3
 
-        StyledText { text: Time.hours; serif: true; font.pixelSize: 19 }
+        StyledText {
+            text: Time.hours
+            serif: true
+            font.pixelSize: 19
+        }
 
         StyledText {
             text: Time.minutes
@@ -82,5 +92,7 @@ Item {
         }
     }
 
-    BarTooltip { text: Time.longDate }
+    BarTooltip {
+        text: Time.longDate
+    }
 }

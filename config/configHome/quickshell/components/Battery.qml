@@ -20,9 +20,7 @@ ColumnLayout {
             text: `${Math.round(UPower.percentage)}%${UPower.charging ? " · charging" : ""}`
         }
         size: 16
-        color: root.low ? Theme.colors.error
-            : UPower.charging ? Theme.colors.success
-            : Theme.colors.text
+        color: root.low ? Theme.colors.error : UPower.charging ? Theme.colors.success : Theme.colors.text
     }
 
     StyledText {
