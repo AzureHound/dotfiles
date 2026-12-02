@@ -1,5 +1,9 @@
+{ config, ... }:
+
 {
   services.mako = {
+    enable = config.programs.sway.enable && !config.programs.quickshell.enable;
+
     settings = {
       layer = "overlay";
       width = 350;

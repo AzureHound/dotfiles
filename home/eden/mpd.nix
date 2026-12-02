@@ -10,7 +10,7 @@ let
 in
 
 {
-  config = mkIf (pkgs.stdenv.hostPlatform.isLinux && config.pixel.profiles.media.listening.enable) {
+  config = mkIf (pkgs.stdenv.hostPlatform.isLinux && (config.programs.rmpc.enable || config.services.swaync.enable)) {
     services = {
       mpd = {
         enable = true;
@@ -38,10 +38,13 @@ in
         '';
       };
 
-      playerctld = {
+      mpd-mpris = {
         enable = true;
       };
 
+      playerctld = {
+        enable = true;
+      };
     };
 
     home.packages = with pkgs; [ mpc ];

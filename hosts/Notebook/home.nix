@@ -41,10 +41,7 @@ in
     '';
   };
 
-  services = {
-    mako.enable = true;
-    syncthing.enable = true;
-  };
+  services.syncthing.enable = true;
 
   home.packages = with pkgs; [
     brightnessctl
