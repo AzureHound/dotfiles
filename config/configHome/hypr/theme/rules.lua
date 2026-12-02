@@ -209,7 +209,7 @@ local window_rules = {
   { match = { class = "^(kitty|footclient|ghostty|codium)$" }, opacity = "0.84 override 0.84 override" },
   {
     match = {
-      class = "^(.*brave.*|.*mpv.*|.*eden.*|.*org\\.gnome\\.NautilusPreviewer.*|.*org\\.kde\\.kdenlive.*|.*wob.*|.*zen.*)$",
+      class = "^(.*brave.*|.*mpv.*|.*eden.*|.*org\\.gnome\\.Nautilus.*|.*org\\.gnome\\.NautilusPreviewer.*|.*org\\.kde\\.kdenlive.*|.*wob.*|.*zen.*)$",
     },
     opacity = "1 override",
   },
