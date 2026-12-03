@@ -206,6 +206,8 @@ local window_rules = {
 
   { match = { class = ".*" }, suppress_event = "maximize" },
 
+  { match = { class = "^(xdg-desktop-portal-gtk)$", title = "^(Open With…)$" }, animation = "fade" },
+
   { match = { class = "^(kitty|footclient|ghostty|codium)$" }, opacity = "0.84 override 0.84 override" },
   {
     match = {
