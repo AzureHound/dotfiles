@@ -17,6 +17,7 @@ rofi_cmd() {
   rofi -dmenu \
     -p "Uptime: $uptime" \
     -mesg "Uptime: $uptime" \
+    -kb-accept-entry "Return,KP_Enter,space" \
     -theme "$theme"
 }
 
@@ -29,6 +30,7 @@ confirm_cmd() {
     -dmenu \
     -p 'Confirmation' \
     -mesg 'Are you sure?' \
+    -kb-accept-entry "Return,KP_Enter,space" \
     -theme "$theme"
 }
 
