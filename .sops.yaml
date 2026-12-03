@@ -19,3 +19,9 @@ creation_rules:
           - *Newton
           - *Notebook
           - *Orion
+
+  # - path_regex: secrets/services/(vaultwarden|wakapi)\.yaml$
+  #   key_groups:
+  #     - age:
+  #         - *eden
+  #         - *Legion
