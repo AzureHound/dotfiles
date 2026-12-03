@@ -63,7 +63,6 @@ in
 
           # Dependencies
           ".direnv/"
-          ".qmlls.ini"
           "node_modules/"
           "npm-debug.log*"
           "package-lock.json"
@@ -85,6 +84,7 @@ in
           "*.swp"
           ".idea"
           ".iml"
+          ".qmlls.ini"
           ".vscode"
 
           # Logs
