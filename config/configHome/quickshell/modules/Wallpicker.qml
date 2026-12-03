@@ -24,9 +24,7 @@ Scope {
             id: main
             implicitHeight: Screen.height
             implicitWidth: Screen.width
-            color: Theme.colors.base
-            // color: "transparent"
-            property bool bgToggle: false
+            color: "transparent"
             property bool applying: false
 
             readonly property string wallpaperDir: Wallpaper.wallpaperDir
@@ -39,6 +37,9 @@ Scope {
             readonly property real edgeScale: 0.55
             readonly property real gapPx: 20
             readonly property real skewFactor: -0.18
+            readonly property real extraW: Math.abs(skewFactor) * cardH
+            readonly property real halfW: width / 2
+            readonly property real halfH: height / 2
             readonly property var scales: [centerScale, 0.9, 0.75, 0.7, 0.62]
 
             function scaleForOffset(offset) {
@@ -71,9 +72,7 @@ Scope {
                 right: true
             }
 
-            aboveWindows: true
             exclusionMode: "Ignore"
-            exclusiveZone: 1
 
             WlrLayershell.layer: WlrLayer.Overlay
             WlrLayershell.namespace: "wallpicker"
@@ -111,40 +110,73 @@ Scope {
             }
 
             function updateBackground() {
-                if (folderModel.count === 0)
+                if (!pathView.initialized || folderModel.count === 0)
                     return;
-                const fullPath = "file://" + wallpaperDir + folderModel.get(pathView.currentIndex, "fileName");
-                const target = bgToggle ? bgImageA : bgImageB;
-                if (target.source === fullPath && target.status === Image.Ready)
-                    bgToggle = !bgToggle;
-                else
-                    target.source = fullPath;
+                const name = pathView.currentItem?.modelFileName || folderModel.get(pathView.currentIndex, "fileName");
+                if (!name)
+                    return;
+                const fullPath = "file://" + wallpaperDir + name;
+                if (backgroundLayer.frontBg.source.toString() === fullPath && backgroundLayer.frontBg.status === Image.Ready)
+                    return;
+                const incoming = backgroundLayer.frontBg === bgImageA ? bgImageB : bgImageA;
+                const outgoing = backgroundLayer.frontBg;
+                outgoing.fadeAnim.stop();
+                outgoing.opacity = 1.0;
+                outgoing.z = 1;
+                incoming.fadeAnim.stop();
+                incoming.opacity = 0.0;
+                incoming.z = 2;
+                backgroundLayer.frontBg = incoming;
+                if (incoming.source.toString() === fullPath && incoming.status === Image.Ready) {
+                    incoming.fadeAnim.start();
+                } else {
+                    incoming.source = fullPath;
+                }
             }
 
             Item {
                 id: backgroundLayer
                 anchors.fill: parent
-                opacity: pathView.opacity
+                property Image frontBg: bgImageA
+
+                WheelHandler {
+                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                    onWheel: event => {
+                        if (event.angleDelta.y < 0 || event.angleDelta.x > 0)
+                            pathView.incrementCurrentIndex();
+                        else if (event.angleDelta.y > 0 || event.angleDelta.x < 0)
+                            pathView.decrementCurrentIndex();
+                    }
+                }
 
                 Image {
                     id: bgImageA
                     anchors.fill: parent
                     fillMode: Image.PreserveAspectCrop
-                    asynchronous: true
+                    asynchronous: false
                     cache: false
                     smooth: true
-                    sourceSize.width: main.width
-                    sourceSize.height: main.height
-                    opacity: bgToggle ? 0.0 : 1.0
+                    sourceSize.width: Screen.width
+                    sourceSize.height: Screen.height
+                    source: Settings.general.wallpaper ? "file://" + Settings.general.wallpaper : ""
+                    z: 2
+                    opacity: 1.0
+                    property alias fadeAnim: fadeA
                     onStatusChanged: {
-                        if (status === Image.Ready && main.bgToggle)
-                            main.bgToggle = false;
-                    }
-                    Behavior on opacity {
-                        NumberAnimation {
-                            duration: 500
-                            easing.type: Easing.InOutQuad
+                        if (status === Image.Ready && backgroundLayer.frontBg === bgImageA) {
+                            if (pathView.hasRevealed)
+                                fadeA.start();
+                            else
+                                opacity = 1.0;
                         }
+                    }
+                    NumberAnimation on opacity {
+                        id: fadeA
+                        running: false
+                        from: 0.0
+                        to: 1.0
+                        duration: 500
+                        easing.type: Easing.InOutQuad
                     }
                 }
 
@@ -152,40 +184,29 @@ Scope {
                     id: bgImageB
                     anchors.fill: parent
                     fillMode: Image.PreserveAspectCrop
-                    asynchronous: true
+                    asynchronous: false
                     cache: false
                     smooth: true
-                    sourceSize.width: main.width
-                    sourceSize.height: main.height
-                    opacity: bgToggle ? 1.0 : 0.0
+                    sourceSize.width: Screen.width
+                    sourceSize.height: Screen.height
+                    z: 1
+                    opacity: 0.0
+                    property alias fadeAnim: fadeB
                     onStatusChanged: {
-                        if (status === Image.Ready && !main.bgToggle)
-                            main.bgToggle = true;
-                    }
-                    Behavior on opacity {
-                        NumberAnimation {
-                            duration: 500
-                            easing.type: Easing.InOutQuad
+                        if (status === Image.Ready && backgroundLayer.frontBg === bgImageB) {
+                            if (pathView.hasRevealed)
+                                fadeB.start();
+                            else
+                                opacity = 1.0;
                         }
                     }
-                }
-
-                Rectangle {
-                    anchors.fill: parent
-                    gradient: Gradient {
-                        orientation: Gradient.Vertical
-                        GradientStop {
-                            position: 0.0
-                            color: "#00000000"
-                        }
-                        GradientStop {
-                            position: 0.72
-                            color: "#00000000"
-                        }
-                        GradientStop {
-                            position: 1.0
-                            color: "#99000000"
-                        }
+                    NumberAnimation on opacity {
+                        id: fadeB
+                        running: false
+                        from: 0.0
+                        to: 1.0
+                        duration: 500
+                        easing.type: Easing.InOutQuad
                     }
                 }
             }
@@ -196,8 +217,11 @@ Scope {
                 focus: true
                 interactive: false
                 visible: !main.applying
+                highlightMoveDuration: initialized ? 220 : 0
+                cacheItemCount: 6
 
                 opacity: 0
+                property bool initialized: false
                 property bool hasRevealed: false
                 property bool currentImageReady: false
 
@@ -207,9 +231,16 @@ Scope {
                 preferredHighlightEnd: 0.5
 
                 onCurrentIndexChanged: {
+                    if (!initialized)
+                        return;
                     updateBackground();
                     if (!hasRevealed)
                         currentImageReady = false;
+                }
+
+                onCurrentItemChanged: {
+                    if (initialized)
+                        updateBackground();
                 }
 
                 onCurrentImageReadyChanged: {
@@ -225,8 +256,7 @@ Scope {
                     target: pathView
                     property: "opacity"
                     to: 1
-                    duration: 20
-                    easing.type: Easing.OutCubic
+                    duration: 0
                 }
 
                 Timer {
@@ -247,23 +277,27 @@ Scope {
                         if (folderModel.count === 0)
                             return;
                         const activePath = Settings.general.wallpaper || "";
+                        const activeName = activePath.split("/").pop();
                         let matchedIndex = -1;
-                        if (activePath.length > 0) {
+                        if (activeName.length > 0) {
                             for (let i = 0; i < folderModel.count; i++) {
-                                if (folderModel.get(i, "filePath") === activePath) {
+                                if (folderModel.get(i, "fileName") === activeName) {
                                     matchedIndex = i;
                                     break;
                                 }
                             }
                         }
                         pathView.currentIndex = matchedIndex === -1 ? Math.floor(folderModel.count / 2) : matchedIndex;
-                        updateBackground();
-                        revealFallback.restart();
+                        Qt.callLater(() => {
+                            pathView.initialized = true;
+                            updateBackground();
+                            revealFallback.restart();
+                        });
                     }
                 }
 
                 function activateCurrent() {
-                    const fileName = folderModel.get(pathView.currentIndex, "fileName");
+                    const fileName = pathView.currentItem?.modelFileName || folderModel.get(pathView.currentIndex, "fileName");
                     if (!fileName)
                         return;
                     const target = main.wallpaperDir + fileName;
@@ -280,8 +314,8 @@ Scope {
                 }
 
                 path: Path {
-                    startX: main.width / 2 + main.cumulativeOffset(-5)
-                    startY: main.height / 2
+                    startX: main.halfW + main.cumulativeOffset(-5)
+                    startY: main.halfH
                     PathAttribute {
                         name: "itemWidth"
                         value: main.widthForOffset(-5)
@@ -303,8 +337,8 @@ Scope {
                     }
 
                     PathLine {
-                        x: main.width / 2 + main.cumulativeOffset(-4)
-                        y: main.height / 2
+                        x: main.halfW + main.cumulativeOffset(-4)
+                        y: main.halfH
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -327,8 +361,8 @@ Scope {
                     }
 
                     PathLine {
-                        x: main.width / 2 + main.cumulativeOffset(-3)
-                        y: main.height / 2
+                        x: main.halfW + main.cumulativeOffset(-3)
+                        y: main.halfH
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -351,8 +385,8 @@ Scope {
                     }
 
                     PathLine {
-                        x: main.width / 2 + main.cumulativeOffset(-2)
-                        y: main.height / 2
+                        x: main.halfW + main.cumulativeOffset(-2)
+                        y: main.halfH
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -375,8 +409,8 @@ Scope {
                     }
 
                     PathLine {
-                        x: main.width / 2 + main.cumulativeOffset(-1)
-                        y: main.height / 2
+                        x: main.halfW + main.cumulativeOffset(-1)
+                        y: main.halfH
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -399,8 +433,8 @@ Scope {
                     }
 
                     PathLine {
-                        x: main.width / 2
-                        y: main.height / 2
+                        x: main.halfW
+                        y: main.halfH
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -423,8 +457,8 @@ Scope {
                     }
 
                     PathLine {
-                        x: main.width / 2 + main.cumulativeOffset(1)
-                        y: main.height / 2
+                        x: main.halfW + main.cumulativeOffset(1)
+                        y: main.halfH
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -447,8 +481,8 @@ Scope {
                     }
 
                     PathLine {
-                        x: main.width / 2 + main.cumulativeOffset(2)
-                        y: main.height / 2
+                        x: main.halfW + main.cumulativeOffset(2)
+                        y: main.halfH
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -471,8 +505,8 @@ Scope {
                     }
 
                     PathLine {
-                        x: main.width / 2 + main.cumulativeOffset(3)
-                        y: main.height / 2
+                        x: main.halfW + main.cumulativeOffset(3)
+                        y: main.halfH
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -495,8 +529,8 @@ Scope {
                     }
 
                     PathLine {
-                        x: main.width / 2 + main.cumulativeOffset(4)
-                        y: main.height / 2
+                        x: main.halfW + main.cumulativeOffset(4)
+                        y: main.halfH
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -519,8 +553,8 @@ Scope {
                     }
 
                     PathLine {
-                        x: main.width / 2 + main.cumulativeOffset(5)
-                        y: main.height / 2
+                        x: main.halfW + main.cumulativeOffset(5)
+                        y: main.halfH
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -548,6 +582,7 @@ Scope {
                     width: PathView.itemWidth || cardW
                     height: cardH
 
+                    readonly property string modelFileName: fileName
                     property bool isCurrent: PathView.isCurrentItem
 
                     scale: PathView.itemScale ?? 1.0
@@ -578,17 +613,16 @@ Scope {
 
                         Image {
                             id: img
-                            readonly property real extraW: Math.abs(main.skewFactor) * main.cardH
-                            x: -extraW / 2
+                            x: -main.extraW / 2
                             y: 0
-                            width: parent.width + extraW
+                            width: parent.width + main.extraW
                             height: parent.height
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
-                            cache: false
-                            smooth: true
+                            cache: true
+                            smooth: !pathView.moving
                             source: fileName ? "file://" + cacheDir + fileName : ""
-                            sourceSize.width: cardW * centerWidthScale + extraW
+                            sourceSize.width: cardW * centerWidthScale + main.extraW
                             sourceSize.height: height
 
                             transform: Matrix4x4 {

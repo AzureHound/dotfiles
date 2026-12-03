@@ -28,12 +28,14 @@ Variants {
 
         property Image front: a
         readonly property Image back: front === a ? b : a
+        property Image pendingLayer: null
+        property real pixelProgress: 0.0
 
         function show(path: string): void {
             if (path === "")
                 return;
             const url = Qt.resolvedUrl(path);
-            if (front.source.toString() === url.toString())
+            if (front.source.toString() === url.toString() && !pendingLayer)
                 return;
             const layer = front.source.toString() === "" ? front : back;
             layer.capped = false;
@@ -41,15 +43,73 @@ Variants {
             layer.source = url;
         }
 
+        function commitPixelSwap(): void {
+            if (!pendingLayer)
+                return;
+            const layer = pendingLayer;
+            pendingLayer = null;
+            win.front.z = 0;
+            win.front.opacity = 0;
+            win.front.source = "";
+            layer.z = 1;
+            layer.opacity = 1;
+            win.front = layer;
+            Wallpaper.ready = true;
+        }
+
         readonly property string wallpaper: Settings.general.wallpaper
         onWallpaperChanged: show(wallpaper)
         Component.onCompleted: show(wallpaper)
 
-        Layer {
-            id: a
+        SequentialAnimation {
+            id: pixelTransition
+
+            NumberAnimation {
+                target: win
+                property: "pixelProgress"
+                from: 0.0
+                to: 1.0
+                duration: 650
+                easing.type: Easing.InCubic
+            }
+
+            ScriptAction {
+                script: win.commitPixelSwap()
+            }
+
+            NumberAnimation {
+                target: win
+                property: "pixelProgress"
+                from: 1.0
+                to: 0.0
+                duration: 700
+                easing.type: Easing.OutCubic
+            }
         }
-        Layer {
-            id: b
+
+        Item {
+            id: stage
+            anchors.fill: parent
+            visible: !pixelTransition.running
+
+            Layer {
+                id: a
+            }
+            Layer {
+                id: b
+            }
+        }
+
+        ShaderEffectSource {
+            id: stageSource
+            anchors.fill: parent
+            sourceItem: stage
+            live: true
+            hideSource: false
+            smooth: false
+            visible: pixelTransition.running
+            readonly property real factor: Math.max(1, 1 + Math.pow(win.pixelProgress, 2) * 84)
+            textureSize: Qt.size(Math.max(18, Math.round(win.width / factor)), Math.max(10, Math.round(win.height / factor)))
         }
     }
 
@@ -61,6 +121,7 @@ Variants {
         cache: false
         opacity: 0
         Behavior on opacity {
+            enabled: !pixelTransition.running && !win.pendingLayer
             NumberAnimation {
                 duration: Theme.animNormal * 3
                 easing.type: Easing.InOutQuad
@@ -83,6 +144,12 @@ Variants {
             if (!capped && implicitWidth > screenPx.width && implicitHeight > screenPx.height) {
                 capped = true;
                 sourceSize = screenPx;
+                return;
+            }
+            if (Wallpaper.pixelateNext && win.front.source.toString() !== "" && layer !== win.front) {
+                Wallpaper.pixelateNext = false;
+                win.pendingLayer = layer;
+                pixelTransition.restart();
                 return;
             }
             Wallpaper.ready = true;

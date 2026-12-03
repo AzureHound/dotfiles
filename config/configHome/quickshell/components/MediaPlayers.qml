@@ -236,17 +236,50 @@ Box {
         visible: Media.hasProgress
         spacing: 3
 
-        Rectangle {
+        Item {
+            id: track
+            readonly property bool canSeek: (Media.selectedPlayer?.canSeek ?? false) && (Media.selectedPlayer?.positionSupported ?? false)
+            property real dragRatio: 0
+
             Layout.fillWidth: true
-            implicitHeight: 4
-            radius: Theme.pill(height)
-            color: Utils.withAlpha(Theme.colors.text, 0.15)
+            implicitHeight: 12
 
             Rectangle {
-                width: parent.width * Media.progress
-                height: parent.height
+                anchors.verticalCenter: parent.verticalCenter
+                width: parent.width
+                height: seekMouse.containsMouse || seekMouse.pressed ? 6 : 4
                 radius: Theme.pill(height)
-                color: Theme.colors.accent
+                color: Utils.withAlpha(Theme.colors.text, 0.15)
+
+                Rectangle {
+                    width: parent.width * (seekMouse.pressed ? track.dragRatio : Media.progress)
+                    height: parent.height
+                    radius: Theme.pill(height)
+                    color: Theme.colors.accent
+                }
+            }
+
+            MouseArea {
+                id: seekMouse
+                anchors.fill: parent
+                enabled: track.canSeek
+                hoverEnabled: true
+                cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+
+                function ratioFor(x: real): real {
+                    return Math.max(0, Math.min(1, x / Math.max(1, width)));
+                }
+
+                onPressed: mouse => track.dragRatio = ratioFor(mouse.x)
+                onPositionChanged: mouse => {
+                    if (pressed)
+                        track.dragRatio = ratioFor(mouse.x);
+                }
+                onReleased: mouse => {
+                    const target = ratioFor(mouse.x) * Media.length;
+                    Media.selectedPlayer.position = target;
+                    Media.selectedPlayer.positionChanged();
+                }
             }
         }
 
@@ -254,7 +287,7 @@ Box {
             Layout.fillWidth: true
 
             Caption {
-                text: Utils.formatDuration(Media.position)
+                text: Utils.formatDuration(seekMouse.pressed ? track.dragRatio * Media.length : Media.position)
                 mono: true
             }
 

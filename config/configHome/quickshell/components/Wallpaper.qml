@@ -9,6 +9,7 @@ Singleton {
     id: root
 
     property bool ready: true
+    property bool pixelateNext: false
 
     readonly property string wallpaperDir: {
         const cur = Settings.general.wallpaper;
@@ -38,6 +39,7 @@ Singleton {
     }
 
     function applyRandom(): void {
+        pixelateNext = true;
         randomProc.command = ["bash", "-c", `pick=$(find "$1" ${findExpr} ! -path "$2" | shuf -n 1); [ -z "$pick" ] && pick=$(find "$1" ${findExpr} | shuf -n 1); printf '%s' "$pick"`, "_", wallpaperDir, Settings.general.wallpaper];
         randomProc.running = true;
     }

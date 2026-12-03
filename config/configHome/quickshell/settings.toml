@@ -63,11 +63,11 @@ notification_count = true
 
 [osd]
 # Volume OSD
-volume = true
+volume = false
 # Microphone OSD
-mic = true
+mic = false
 # Brightness OSD
-brightness = true
+brightness = false
 
 [screenshot]
 # Save to disk

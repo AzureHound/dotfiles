@@ -8,7 +8,7 @@ import qs.data
 Singleton {
     id: root
 
-    property list<MprisPlayer> players: Mpris.players.values.filter(player => player?.trackTitle != "")
+    property list<MprisPlayer> players: Mpris.players.values.filter(player => player?.trackTitle != "" && player?.dbusName !== "org.mpris.MediaPlayer2.playerctld")
     property MprisPlayer selectedPlayer: players.length > 0 ? players[0] : null
     readonly property ScriptModel playerModel: ScriptModel {
         values: [...root.players]

@@ -7,8 +7,9 @@ Scope {
     Ipc {}
     // Bar {}
     Desktop {}
-    // Osd {}
+    Osd {}
     QuickSettingsPopup {}
+    RecordingDot {}
     ScreenshotOverlay {}
     ScreenshotGrabber {}
     ScreenshotEditor {}
