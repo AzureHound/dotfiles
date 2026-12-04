@@ -93,7 +93,7 @@ local binds = {
   { meta .. " + RETURN", hl.dsp.exec_cmd(vars.term) },
   { meta .. " + SHIFT + RETURN", hl.dsp.exec_cmd(vars.term_ALT) },
   { meta .. " + B", hl.dsp.exec_cmd(vars.browser) },
-  { hyper .. " + CTRL + P", hl.dsp.exec_cmd(vars.browser_ALT .. " --private-window") },
+  { hyper .. " + CTRL + P", hl.dsp.exec_cmd(vars.browser_ALT) },
   { meta .. " + E", hl.dsp.exec_cmd(vars.file_mgr) },
   { meta .. " + SHIFT + E", hl.dsp.exec_cmd(vars.file_mgr_gui) },
 
