@@ -16,24 +16,91 @@ in
     policies = {
       AIControls = {
         Default = {
+          Locked = true;
           Value = "blocked";
         };
       };
-      AutofillAddressEnabled = true;
-      AutofillCreditCardEnabled = false;
       DisableAppUpdate = true;
       DisableFeedbackCommands = true;
+      DisableFirefoxAccounts = true;
       DisableFirefoxStudies = true;
       DisablePocket = true;
+      # DisableRemoteImprovements = true;
       DisableTelemetry = true;
       DontCheckDefaultBrowser = true;
+
       EnableTrackingProtection = {
-        Value = true;
+        BaselineExceptions = false;
+        Category = "strict";
+        ConvenienceExceptions = false;
         Cryptomining = true;
+        EmailTracking = true;
         Fingerprinting = true;
+        SuspectedFingerprinting = true;
+        Locked = true;
+        Value = true;
       };
-      NoDefaultBookmarks = true;
+      # HttpsOnlyMode = "force_enabled";
+      NetworkPrediction = false;
+
+      AutofillAddressEnabled = true;
+      AutofillCreditCardEnabled = false;
+      DisableFormHistory = true;
+      DisableProfileImport = true;
       OfferToSaveLogins = false;
+      PasswordManagerEnabled = false;
+      SanitizeOnShutdown = {
+        Downloads = true;
+        FormData = true;
+        Locked = true;
+      };
+
+      SearchEngines = {
+        # Default = "DuckDuckGo";
+        Remove = [
+          "Bing"
+          "Perplexity"
+          # "YouTube"
+          "eBay"
+        ];
+      };
+      SearchSuggestEnabled = false;
+
+      FirefoxHome = {
+        Highlights = false;
+        Pocket = false;
+        # Search = false;
+        Snippets = false;
+        SponsoredPocket = false;
+        SponsoredStories = false;
+        SponsoredTopSites = false;
+        Stories = false;
+        TopSites = false;
+        Weather = false;
+        Widgets.Enabled = false;
+      };
+      FirefoxSuggest = {
+        ImproveSuggest = false;
+        SponsoredSuggestions = false;
+        WebSuggestions = false;
+        Locked = true;
+      };
+      Homepage.StartPage = "previous-session";
+
+      # NewTabPage = false;
+      NoDefaultBookmarks = true;
+      OverrideFirstRunPage = "";
+      OverridePostUpdatePage = "";
+      UserMessaging = {
+        ExtensionRecommendations = false;
+        FeatureRecommendations = false;
+        FirefoxLabs = false;
+        MoreFromMozilla = false;
+        SkipOnboarding = true;
+        UrlbarInterventions = false;
+        WhatsNew = false;
+        Locked = true;
+      };
     };
 
     profiles.${name} = {
@@ -207,7 +274,7 @@ in
         "browser.newtabpage.activity-stream.showSponsoredCheckboxes" = false;
         "browser.newtabpage.activity-stream.showSponsoredTopSites" = false;
         # "browser.startup.homepage" = "file:///home/${name}/Developer/Startpage/index.html";
-        "browser.startup.page" = 3;
+        # "browser.startup.page" = 3;
         "browser.tabs.inTitlebar" = 0;
         "browser.tabs.unloadOnLowMemory" = true;
         "browser.tabs.warnOnClose" = true;
@@ -302,8 +369,6 @@ in
         "network.trr.mode" = if config.pixel.profiles.laptop.enable then 0 else 5;
         "nimbus.rollouts.enabled" = false;
         "privacy.globalprivacycontrol.enabled" = true;
-        "privacy.trackingprotection.allow_list.baseline.enabled" = true;
-        "privacy.trackingprotection.allow_list.convenience.enabled" = true;
         "privacy.trackingprotection.allow_list.hasUserInteractedWithETPSettings" = true;
         "privacy.userContext.newTabContainerOnLeftClick.enabled" = true;
         "sidebar.backupState" = builtins.toJSON {
@@ -313,7 +378,7 @@ in
           launcherWidth = 0;
           panelOpen = false;
         };
-        "sidebar.main.tools" = "history,bookmarks,passwords";
+        "sidebar.main.tools" = "history,bookmarks";
         "sidebar.new-sidebar.has-used" = true;
         "sidebar.position_start" = false;
         "sidebar.revamp" = true;
