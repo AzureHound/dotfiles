@@ -23,7 +23,6 @@
 
   programs = {
     # chromium.enable = true;
-    firefox.enable = true;
     # fish.enable = true;
     hyprland.enable = true;
     kitty.enable = true;
@@ -35,6 +34,21 @@
     thunderbird.enable = true;
     zen-browser.enable = true;
     zsh.enable = true;
+
+    firefox = {
+      enable = true;
+
+      policies = {
+        SanitizeOnShutdown = {
+          Cache = true;
+          Cookies = true;
+          History = true;
+          OfflineApps = true;
+          Sessions = true;
+          SiteSettings = true;
+        };
+      };
+    };
   };
 
   services = {
