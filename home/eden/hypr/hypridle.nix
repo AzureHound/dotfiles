@@ -13,10 +13,8 @@ in
       # █▀█   █   █▀▀  █▀▄  █ █▄▀ █▄▄ ██▄
 
       "$scripts" = "$HOME/.config/hypr/scripts";
-
-      "$screensaver" = "pidof hyprlock || $scripts/screensaver";
-
-      "$lock_cmd" = "pidof hyprlock || hyprlock";
+      "$screensaver" = "$scripts/screensaver";
+      "$lock_cmd" = "qs ipc call shell lock";
       "$suspend_cmd" = "systemctl suspend || loginctl suspend";
 
       general = {
@@ -29,21 +27,16 @@ in
       };
 
       listener = [
-        # Screensaver
         {
-          timeout = 600; # 10 min
+          timeout = 600;
           on-timeout = "$screensaver";
         }
-
-        # Screenlock
         {
-          timeout = 1200; # 20 min
+          timeout = 1200;
           on-timeout = "loginctl lock-session";
         }
-
-        # Suspend
         {
-          timeout = 10800; # 3 hour
+          timeout = 10800;
           on-timeout = "$suspend_cmd";
         }
       ];

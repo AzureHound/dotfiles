@@ -10,7 +10,7 @@ let
 in
 
 {
-  config = mkIf (pkgs.stdenv.hostPlatform.isLinux && (config.programs.rmpc.enable || config.services.swaync.enable)) {
+  config = mkIf (pkgs.stdenv.hostPlatform.isLinux && (config.programs.rmpc.enable)) {
     services = {
       mpd = {
         enable = true;

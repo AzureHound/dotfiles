@@ -20,30 +20,35 @@ PanelWindow {
 
     signal closeRequested
 
-    readonly property bool fromTop: BarPlacement.side === "top"
+    readonly property bool fromTop: false
     // close button sits on the left corner unless the bar is on the left
-    readonly property bool closeOnLeft: BarPlacement.side !== "left"
+    readonly property bool closeOnLeft: true
 
     // breathing room around the sheet; the top leaves space for the close button
-    readonly property int edge: BarPlacement.floating ? 8 : 0
-    readonly property int buttonRoom: BarPlacement.floating ? 12 : 0
+    readonly property int edge: 8
+    readonly property int buttonRoom: 12
 
     color: "transparent"
     anchors {
         top: true
         bottom: true
-        left: BarPlacement.side === "left"
-        right: BarPlacement.side !== "left"
+        left: false
+        right: true
     }
-    readonly property var beside: BarPlacement.windowMargins(0)
+    readonly property var beside: ({
+            left: 0,
+            right: root.edge,
+            top: root.edge,
+            bottom: root.edge
+        })
     margins {
         left: beside.left
-        right: beside.right - 46
+        right: beside.right + 4
         top: beside.top
-        bottom: beside.bottom + 2
+        bottom: beside.bottom - 3
     }
 
-    implicitWidth: 380 + (BarPlacement.floating ? Theme.cardGap : 0) + buttonRoom
+    implicitWidth: 380 + Theme.cardGap + buttonRoom
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: namespace
@@ -57,7 +62,7 @@ PanelWindow {
 
     Item {
         id: sheet
-        x: !BarPlacement.floating ? 0 : root.closeOnLeft ? root.buttonRoom : Theme.cardGap
+        x: root.closeOnLeft ? root.buttonRoom : Theme.cardGap
         width: 380
         readonly property real topY: root.buttonRoom
         readonly property real room: parent.height - topY - root.edge
@@ -69,7 +74,10 @@ PanelWindow {
         // slide in from the bar
         transform: Translate {
             id: slide
-            readonly property var start: BarPlacement.slide(16)
+            readonly property var start: ({
+                    x: 16,
+                    y: 0
+                })
             x: start.x
             y: start.y
             Behavior on x {
@@ -90,14 +98,14 @@ PanelWindow {
         }
 
         CardSurface {
-            attached: !BarPlacement.floating
-            radius: attached ? 0 : Theme.sheetRadius
+            attached: false
+            radius: Theme.sheetRadius
             raised: false
         }
 
         // attached under a top/bottom bar: close off the side facing the screen
         Rectangle {
-            visible: !BarPlacement.floating && !BarPlacement.vertical
+            visible: false
             anchors {
                 top: parent.top
                 bottom: parent.bottom
@@ -123,7 +131,7 @@ PanelWindow {
             radius: Theme.pill(width)
             // attached sheets have no corner to hang a close button off; escape or
             // the bar capsule closes them
-            visible: BarPlacement.floating
+            visible: true
             x: root.closeOnLeft ? -root.buttonRoom + 2 : parent.width - width + root.buttonRoom - 2
             y: -root.buttonRoom + 2
             color: hovered ? Theme.colors.accent : Theme.colors.overlay

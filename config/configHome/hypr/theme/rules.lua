@@ -245,21 +245,15 @@ local window_rules = {
 -- █▄▄ █▀█  █  ██▄ █▀▄  █▀▄ █▄█ █▄▄ ██▄ ▄█
 
 local layer_rules = {
-  { match = { namespace = "slapper|hyprlock|selection|recording-indicator|wallpicker" }, animation = "fade" },
-  { match = { namespace = "wob|steam|hyprpaper|hyprpicker|selection|screenshot|screenshot-editor" }, no_anim = true },
+  { match = { namespace = "osd|polkit|powermenu|recording-indicator|screenshot|screenshot-editor|selection|wallpicker" }, animation = "fade" },
+  { match = { namespace = "hyprpicker|selection|settings|steam" }, no_anim = true },
   {
-    match = { namespace = "rofi" },
+    match = { namespace = "game-launcher|launcher|windows" },
     animation = "default",
     blur = true,
     -- dim_around = true,
     ignore_alpha = 0,
   },
-  {
-    match = { namespace = "swaync-(control-center|notification-window)" },
-    ignore_alpha = 0,
-    animation = "slide",
-  },
-  { match = { namespace = "waybar" }, blur = true, ignore_alpha = 0 },
   { match = { namespace = "zen" }, no_screen_share = true },
 }
 

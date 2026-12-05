@@ -71,7 +71,6 @@
     pyprland
     qemu
     terminal-rain-lightning
-    tty-clock
     # upscaler
     # vkbasalt
     # vscodium

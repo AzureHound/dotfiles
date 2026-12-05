@@ -3,15 +3,8 @@
 
 // The pure half of the Settings module: what a Setting is (key, type, default,
 // options), how one is checked, written to and read from TOML or IPC text, and
-// the lists the settings window and bar are built from. No Quickshell types, so
+// the lists the settings window is built from. No Quickshell types, so
 // it runs under qmltestrunner.
-
-// ids the bar can place, and the status capsule's own icons
-const barItems = ["launcher", "workspaces", "clock", "media", "mic", "tray", "status"];
-const statusItems = ["notifications", "volume", "mic", "network", "battery"];
-// bar items that get a card of their own, because they only show while
-// something is happening (a player, mic in use or screen share)
-const loneItems = ["media", "mic"];
 
 const itemNames = {
   launcher: "Launcher", workspaces: "Workspaces", clock: "Clock", media: "Media", mic: "Microphone", tray: "Tray",
@@ -33,6 +26,8 @@ const schema = [
         default: "", hint: "Also set as your account picture, which the login screen shows. Empty keeps the current one." },
       { key: "wallpaper", group: "Desktop", label: "Wallpaper", type: "wallpaper",
         default: "" },
+      { key: "lockscreen", group: "Desktop", label: "Lockscreen bg", type: "wallpaper",
+        default: "", hint: "Empty uses the current wallpaper." },
     ]
   },
   {
@@ -48,28 +43,6 @@ const schema = [
       { key: "animations", group: "Shape and motion", label: "Animations", type: "bool", default: true },
       { key: "animation_speed", group: "Shape and motion", label: "Animation speed", type: "float", default: 1.0, min: 0.25, max: 2.0, step: 0.05,
         hint: "Multiplier on every transition. Lower is snappier." },
-    ]
-  },
-  {
-    name: "bar", title: "Bar", icon: "view-dual-symbolic", group: "Desktop",
-    entries: [
-      { key: "side", group: "Position", label: "Screen edge", type: "choice", default: "left", options: ["left", "right", "top", "bottom"] },
-      { key: "style", group: "Position", label: "Style", type: "choice", default: "attached", options: ["attached", "floating"],
-        hint: "Floating cards with gaps, or one strip along the edge." },
-      { key: "start", group: "Layout", label: "Start", type: "items", pool: "bar", options: barItems, default: ["launcher", "workspaces"],
-        hint: "Top of a side bar, left of a top or bottom one." },
-      { key: "middle", group: "Layout", label: "Middle", type: "items", pool: "bar", options: barItems, default: ["clock"] },
-      { key: "end", group: "Layout", label: "End", type: "items", pool: "bar", options: barItems, default: ["media", "tray", "status"],
-        hint: "Media only shows while something plays. The mic can sit here too, but starts in the status capsule." },
-      { key: "status", group: "Layout", label: "Status capsule", type: "items", options: statusItems,
-        default: ["notifications", "volume", "mic", "network", "battery"],
-        hint: "Icons in the button that opens quick settings. The mic only shows while an app records or shares the screen." },
-      { key: "workspace_colours", group: "Items", label: "Colour-coded workspaces", type: "bool", default: true,
-        hint: "Off uses the accent colour for every workspace." },
-      { key: "clock_24h", group: "Items", label: "24-hour clock", type: "bool", default: false },
-      { key: "tray_hidden", group: "Items", label: "Hidden tray icons", type: "list", default: ["Spotify"],
-        hint: "Tray icons from these apps are never shown. Matches the icon's id or title." },
-      { key: "battery_percent", group: "Items", label: "Battery percentage", type: "bool", default: true },
     ]
   },
   {
@@ -232,10 +205,6 @@ function serialize(values) {
 function applySet(values, path, value) {
   const next = Object.assign({}, values);
   next[path] = value;
-  // floating cards are meant to be soft: picking floating with near-square
-  // corners rounds them, which the rounding slider can still undo
-  if (path === "bar.style" && value === "floating" && next["appearance.rounding"] < 6)
-    next["appearance.rounding"] = 10;
   return next;
 }
 
@@ -253,17 +222,6 @@ function fromText(path, text) {
 
 function toText(value) {
   return JSON.stringify(value);
-}
-
-// bar items -> cards: runs of items share a card, lone items get their own
-function barCards(items) {
-  const out = [];
-  for (const id of items) {
-    const last = out[out.length - 1];
-    if (!loneItems.includes(id) && last && !loneItems.includes(last[0])) last.push(id);
-    else out.push([id]);
-  }
-  return out;
 }
 
 // One object per section holding that section's values: accessors.osd.volume.

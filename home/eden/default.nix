@@ -8,7 +8,6 @@
     ./bat.nix
     ./batsignal.nix
     ./btop.nix
-    ./caffeine.nix
     ./cava.nix
     ./chromium.nix
     ./clipse.nix
@@ -73,8 +72,6 @@
     ./rg.nix
     ./rmpc.nix
     ./rnnoise.nix
-    ./rofi.nix
-    ./satty.nix
     ./screen.nix
     ./shell
     ./sops.nix
@@ -85,7 +82,6 @@
     ./superfile.nix
     ./sway
     ./swayimg.nix
-    ./swaync.nix
     ./syncthing.nix
     ./theme.nix
     ./thunderbird.nix
@@ -98,7 +94,6 @@
     ./w3m.nix
     ./wiremix.nix
     ./wlsunset.nix
-    ./wob.nix
     ./yazi.nix
     ./yt-dlp.nix
     ./zathura.nix

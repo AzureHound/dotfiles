@@ -20,6 +20,7 @@ ColumnLayout {
     readonly property bool cardOpen: openPanel !== "" && !(openPanel === "network" && Networking.ethernetConnected)
     // where detail cards stack; set by the sheet so they can cover all of it
     property Item stackHost: null
+    readonly property var visibleStreams: Pipewire.streams.filter(s => Pipewire.streamName(s) !== "KeyboardSounds")
 
     function togglePanel(name: string): void {
         Surfaces.toggleCard(name);
@@ -190,7 +191,7 @@ ColumnLayout {
 
                 Caption {
                     Layout.maximumWidth: 170
-                    text: Pipewire.streams.length === 0 ? "Nothing playing" : Pipewire.streams.length === 1 ? Pipewire.streamName(Pipewire.streams[0]) : `${Pipewire.streams.length} playing`
+                    text: root.visibleStreams.length === 0 ? "Nothing playing" : root.visibleStreams.length === 1 ? Pipewire.streamName(root.visibleStreams[0]) : `${root.visibleStreams.length} playing`
                 }
 
                 MyIcon {
@@ -223,8 +224,8 @@ ColumnLayout {
     DetailPanel {
         open: root.openPanel === "audio"
         title: "Apps"
-        emptyText: Pipewire.streams.length === 0 ? "Nothing is playing" : ""
-        model: Pipewire.streamModel
+        emptyText: root.visibleStreams.length === 0 ? "Nothing is playing" : ""
+        model: root.visibleStreams
 
         delegate: AppVolumeRow {
             required property Pw.PwNode modelData
@@ -447,7 +448,7 @@ ColumnLayout {
 
         signal actionClicked
 
-        readonly property bool fromTop: BarPlacement.side === "top"
+        readonly property bool fromTop: false
 
         parent: root.stackHost
         z: 2

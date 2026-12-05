@@ -11,7 +11,7 @@ Singleton {
 
     component Colors: QtObject {
         readonly property bool light: Settings.appearance.theme === "light"
-        readonly property var p: light ? latte : dark
+        readonly property var t: light ? latte : dark
 
         // catppuccin macchiato
         readonly property var dark: ({
@@ -71,32 +71,32 @@ Singleton {
                 scrim: "#b0232634"
             })
 
-        property color base: p.base
-        property color surface: p.surface
-        property color surfaceRaised: p.surfaceRaised
-        property color overlay: p.overlay
+        property color base: t.base
+        property color surface: t.surface
+        property color surfaceRaised: t.surfaceRaised
+        property color overlay: t.overlay
 
-        property color border: p.border
-        property color borderStrong: p.borderStrong
+        property color border: t.border
+        property color borderStrong: t.borderStrong
 
-        property color text: p.text
-        property color textMuted: p.textMuted
-        property color textSubtle: p.textSubtle
+        property color text: t.text
+        property color textMuted: t.textMuted
+        property color textSubtle: t.textSubtle
 
-        property color rosewater: p.rosewater
-        property color flamingo: p.flamingo
-        property color pink: p.pink
-        property color mauve: p.mauve
-        property color red: p.red
-        property color maroon: p.maroon
-        property color peach: p.peach
-        property color yellow: p.yellow
-        property color green: p.green
-        property color teal: p.teal
-        property color sky: p.sky
-        property color sapphire: p.sapphire
-        property color blue: p.blue
-        property color lavender: p.lavender
+        property color rosewater: t.rosewater
+        property color flamingo: t.flamingo
+        property color pink: t.pink
+        property color mauve: t.mauve
+        property color red: t.red
+        property color maroon: t.maroon
+        property color peach: t.peach
+        property color yellow: t.yellow
+        property color green: t.green
+        property color teal: t.teal
+        property color sky: t.sky
+        property color sapphire: t.sapphire
+        property color blue: t.blue
+        property color lavender: t.lavender
 
         property list<color> pops: [pink, sky, green, yellow, peach, blue, mauve, teal, red, lavender]
 
@@ -116,13 +116,13 @@ Singleton {
                 blue,
                 lavender
             })[Settings.appearance.accent] ?? pink
-        property color textOnAccent: p.textOnAccent
+        property color textOnAccent: t.textOnAccent
         property color accentSoft: Utils.withAlpha(accent, 0.14)
 
         property color error: red
         property color success: green
 
-        property color scrim: p.scrim
+        property color scrim: t.scrim
     }
 
     component Fonts: QtObject {

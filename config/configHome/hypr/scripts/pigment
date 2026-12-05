@@ -11,8 +11,8 @@ if [[ -n "$color" ]]; then
   convert -size 48x48 xc:"$color" "$image" 2>/dev/null
 
   if [[ -f "$image" ]]; then
-    notify-send -i "$image" "Color Picker" "<b>$color</b> copied to clipboard"
+    notify-send -i "$image" "Color Picker" "copied to clipboard"
   else
-    notify-send -i "color-select" "Color Picker" "<b>$color</b> copied to clipboard"
+    notify-send -i "color-select" "Color Picker" "copied to clipboard"
   fi
 fi

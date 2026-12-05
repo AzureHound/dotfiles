@@ -13,7 +13,7 @@ Box {
     readonly property real s: 0.6
     readonly property real cardR: Theme.cardRadius * s
     readonly property real ctrlR: Theme.radiusMd * s
-    readonly property real gap: BarPlacement.floating ? 6 : 0
+    readonly property real gap: 6
 
     implicitHeight: 196
     clip: true
@@ -21,7 +21,7 @@ Box {
     // a mock card: the base fill with the soft outline floating cards get, or
     // a single hairline on the side away from the bar when attached
     component MockCard: Rectangle {
-        property bool attached: !BarPlacement.floating
+        property bool attached: false
         color: Theme.colors.base
         radius: attached ? 0 : root.cardR
         border.width: attached ? 0 : 1
@@ -31,157 +31,21 @@ Box {
     RowLayout {
         anchors {
             fill: parent
-            margins: BarPlacement.floating ? 10 : 1
+            margins: 10
         }
         spacing: root.gap
-        layoutDirection: BarPlacement.onRight ? Qt.RightToLeft : Qt.LeftToRight
-
-        // the bar: three cards when floating, one strip when attached
-        Item {
-            Layout.fillHeight: true
-            implicitWidth: 30
-
-            MockCard {
-                visible: !BarPlacement.floating
-                anchors.fill: parent
-            }
-
-            Column {
-                anchors {
-                    top: parent.top
-                    horizontalCenter: parent.horizontalCenter
-                }
-                spacing: 4
-
-                MockCard {
-                    attached: false
-                    visible: BarPlacement.floating
-                    width: 30
-                    height: head.implicitHeight + 10
-                    border.width: 1
-
-                    Column {
-                        id: head
-                        anchors.centerIn: parent
-                        spacing: 4
-
-                        Rectangle {
-                            width: 16
-                            height: 16
-                            radius: Math.max(0, root.cardR - 3)
-                            color: Theme.colors.accentSoft
-                            MyIcon {
-                                anchors.centerIn: parent
-                                icon: "nix-snowflake"
-                                size: 9
-                                color: Theme.colors.accent
-                            }
-                        }
-
-                        Repeater {
-                            model: 2
-                            Rectangle {
-                                required property int index
-                                readonly property color tint: Settings.bar.workspace_colours ? Theme.colors.pops[index % Theme.colors.pops.length] : Theme.colors.accent
-                                width: 16
-                                height: 16
-                                radius: Math.max(0, root.cardR - 3)
-                                color: index === 0 ? Utils.withAlpha(Theme.colors.text, 0.10) : "transparent"
-                                border.width: 1
-                                border.color: Utils.withAlpha(Theme.colors.text, index === 0 ? 0.18 : 0.10)
-
-                                Rectangle {
-                                    anchors.centerIn: parent
-                                    width: parent.index === 0 ? 6 : 3
-                                    height: width
-                                    radius: Theme.pill(width)
-                                    color: parent.index === 0 ? parent.tint : Theme.colors.text
-                                    opacity: parent.index === 0 ? 1 : 0.35
-                                }
-                            }
-                        }
-                    }
-                }
-
-                // attached: the same groups straight on the strip
-                Column {
-                    visible: !BarPlacement.floating
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    topPadding: 5
-                    spacing: 4
-
-                    Rectangle {
-                        width: 16
-                        height: 16
-                        radius: Math.max(0, root.cardR - 3)
-                        color: Theme.colors.accentSoft
-                        MyIcon {
-                            anchors.centerIn: parent
-                            icon: "nix-snowflake"
-                            size: 9
-                            color: Theme.colors.accent
-                        }
-                    }
-
-                    Repeater {
-                        model: 2
-                        Rectangle {
-                            required property int index
-                            width: 16
-                            height: 16
-                            radius: Math.max(0, root.cardR - 3)
-                            color: index === 0 ? Utils.withAlpha(Theme.colors.text, 0.10) : "transparent"
-                            border.width: 1
-                            border.color: Utils.withAlpha(Theme.colors.text, index === 0 ? 0.18 : 0.10)
-                        }
-                    }
-                }
-            }
-
-            MockCard {
-                attached: !BarPlacement.floating
-                anchors {
-                    bottom: parent.bottom
-                    horizontalCenter: parent.horizontalCenter
-                    bottomMargin: BarPlacement.floating ? 0 : 5
-                }
-                width: 30
-                height: clock.implicitHeight + 8
-                color: BarPlacement.floating ? Theme.colors.base : "transparent"
-                border.width: BarPlacement.floating ? 1 : 0
-
-                Column {
-                    id: clock
-                    anchors.centerIn: parent
-                    spacing: -4
-                    StyledText {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: Time.hours
-                        serif: true
-                        font.pixelSize: 13
-                    }
-                    StyledText {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: Time.minutes
-                        serif: true
-                        font.italic: true
-                        font.pixelSize: 13
-                        color: Theme.colors.textMuted
-                    }
-                }
-            }
-        }
+        layoutDirection: Qt.LeftToRight
 
         MockCard {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            attached: !BarPlacement.floating
-            border.width: BarPlacement.floating ? 1 : 0
+            attached: false
+            border.width: 1
 
             // attached sheets keep the one hairline on their far edge
             Rectangle {
-                visible: !BarPlacement.floating
-                x: BarPlacement.onRight ? 0 : parent.width - 1
+                visible: false
+                x: parent.width - 1
                 width: 1
                 height: parent.height
                 color: Theme.colors.border

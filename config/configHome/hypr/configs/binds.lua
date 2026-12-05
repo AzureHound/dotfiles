@@ -6,7 +6,6 @@ local hyper = "MOD3"
 local home = os.getenv("HOME")
 local bin = home .. "/.local/bin"
 local scripts = home .. "/.config/hypr/scripts"
-local launcher_scripts = home .. "/.config/rofi/scripts"
 
 local moveactivewindow =
   'grep -q "true" <<< $(hyprctl activewindow -j | jq -r .floating) && hyprctl dispatch moveactive'
@@ -40,23 +39,23 @@ local binds = {
   { meta .. " + " .. hyper .. " + ESCAPE", hl.dsp.exec_cmd("wl-freeze -a -s") },
   { meta .. " + ALT + BACKSPACE", hl.dsp.window.set_prop({ prop = "opaque", value = "toggle" }) },
   { meta .. " + ALT + SHIFT + BACKSPACE", hl.dsp.exec_cmd(scripts .. "/gaps") },
-  { meta .. " + ALT + 0", hl.dsp.exec_cmd(bin .. "/caffeine") },
   { meta .. " + Q", kill },
   { meta .. " + " .. hyper .. " + R", hl.dsp.exec_cmd("hyprctl reload") },
   { hyper .. " + CTRL + DELETE", hl.dsp.exit() }, -- Kill Hyprland
 
   -- Quickshell
-  { meta .. " + W", hl.dsp.exec_cmd(vars.qs .. "wallpicker toggle") },
-  { meta .. " + SHIFT + W", hl.dsp.exec_cmd(vars.qs .. "wallpaper random") },
+  { meta .. " + ALT + SPACE", hl.dsp.exec_cmd(vars.qs .. "launcher windows") },
 
+  { "PRINT", hl.dsp.exec_cmd(vars.qs .. "screenshot menu") },
   { "CTRL + ESCAPE", hl.dsp.exec_cmd(vars.qs .. "screenshot menu") },
 
-  { meta .. " + N", hl.dsp.exec_cmd(vars.qs .. "shell notifications") },
-  { meta .. " + CTRL + N", hl.dsp.exec_cmd(vars.qs .. "notifications clear") },
-  { meta .. " + ALT + N", hl.dsp.exec_cmd(vars.qs .. "shell dnd") },
+  { meta .. " + ALT + 0", hl.dsp.exec_cmd(vars.qs .. "shell keepAwake") },
+  { meta .. " + ESCAPE", hl.dsp.exec_cmd(vars.qs .. "shell powerMenu") },
+
+  { hyper .. " + RETURN", hl.dsp.exec_cmd(vars.qs .. "games toggle") },
 
   -- Pickers/Launchers
-  { "ALT + SPACE", hl.dsp.exec_cmd(vars.launcher) },
+  { "ALT + SPACE", hl.dsp.exec_cmd(vars.qs .. "launcher toggle") },
   { hyper .. " + CTRL + E", hl.dsp.exec_cmd(scripts .. "/emoji") },
   { hyper .. " + CTRL + G", hl.dsp.exec_cmd(scripts .. "/glyph") },
   { hyper .. " + CTRL + S", hl.dsp.exec_cmd(scripts .. "/ocr") },
@@ -65,29 +64,22 @@ local binds = {
   -- { hyper .. " + CTRL + R + SPACE", hl.dsp.exec_cmd(bin .. "/screenrecord -a") },
   { hyper .. " + ESCAPE + 9", hl.dsp.exec_cmd(scripts .. "/gamemode") },
   { meta .. " + CTRL + W", hl.dsp.exec_cmd(scripts .. "/webcam") },
-  -- { hyper .. " + CTRL + E", hl.dsp.exec_cmd(launcher_scripts .. "/emoji/emoji") },
-  { meta .. " + ALT + SPACE", hl.dsp.exec_cmd(launcher_scripts .. "/windows/windows") },
-  -- { hyper .. " + CTRL + Y", hl.dsp.exec_cmd(launcher_scripts .. "/clipboard/clipboard") },
-  { meta .. " + ESCAPE", hl.dsp.exec_cmd(launcher_scripts .. "/powermenu/powermenu") },
-  { hyper .. " + RETURN", hl.dsp.exec_cmd(launcher_scripts .. "/game-launcher/game_launcher") },
-  -- { "PRINT", hl.dsp.exec_cmd(launcher_scripts .. "/screenshot/screenshot --freeze") },
-  -- { "CTRL + ESCAPE", hl.dsp.exec_cmd(launcher_scripts .. "/screenshot/screenshot --freeze") },
   -- { "CTRL + ALT + M", hl.dsp.exec_cmd(vars.term .. " " .. bin .. "/hidpi") },
   { meta .. " + I", hl.dsp.exec_cmd(vars.tmux .. " multiplexer") },
   { hyper .. " + BACKSLASH", hl.dsp.exec_cmd("kitten quick-access-terminal") },
 
   -- Notification Panel
-  -- { meta .. " + N", hl.dsp.exec_cmd(vars.notifications.toggle) },
-  -- { meta .. " + CTRL + N", hl.dsp.exec_cmd(vars.notifications.read) },
-  -- { meta .. " + ALT + N", hl.dsp.exec_cmd(vars.notifications.disturb) },
-  -- { meta .. " + SHIFT + N", hl.dsp.exec_cmd(vars.notifications.reload) },
+  { meta .. " + N", hl.dsp.exec_cmd(vars.qs .. "shell notifications") },
+  { meta .. " + CTRL + N", hl.dsp.exec_cmd(vars.qs .. "notifications clear") },
+  { meta .. " + ALT + N", hl.dsp.exec_cmd(vars.qs .. "shell dnd") },
 
   -- Wallpaper
+  { meta .. " + W", hl.dsp.exec_cmd(vars.qs .. "wallpicker toggle") },
+  { meta .. " + SHIFT + W", hl.dsp.exec_cmd(vars.qs .. "wallpaper random") },
+
   -- { meta .. " + SHIFT + W", hl.dsp.exec_cmd(vars.pypr .. " wall next") },
   -- { meta .. " + SHIFT + W", hl.dsp.exec_cmd(scripts .. "/wallpaper") },
-  -- { meta .. " + W", hl.dsp.exec_cmd(launcher_scripts .. "/wallpaper/wallpaper") },
   -- { meta .. " + SHIFT + W", hl.dsp.exec_cmd(scripts .. "/mpvpaper") },
-  -- { meta .. " + W", hl.dsp.exec_cmd(launcher_scripts .. "/wallpaper/mpvpaper") },
 
   -- Vars
   { meta .. " + RETURN", hl.dsp.exec_cmd(vars.term) },
@@ -146,7 +138,6 @@ local binds = {
   { meta .. " + V", hl.dsp.exec_cmd(vars.pypr .. " toggle wiremix") },
   { hyper .. " + CTRL + Y", hl.dsp.exec_cmd(vars.pypr .. " toggle clipboard") },
   { meta .. " + BACKSLASH", hl.dsp.exec_cmd(vars.pypr .. " toggle term") },
-  { meta .. " + T", hl.dsp.exec_cmd(vars.pypr .. " toggle tty-clock") },
   { hyper .. " + CTRL + N", hl.dsp.exec_cmd(vars.pypr .. " toggle quick-note") },
   { hyper .. " + B", hl.dsp.exec_cmd(vars.pypr .. " toggle btop") },
   { hyper .. " + D", hl.dsp.exec_cmd(vars.pypr .. " toggle lazydocker") },
@@ -324,44 +315,44 @@ local binds = {
   -- Volume
   {
     "XF86AudioMute",
-    "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '/MUTED/ {print 0; next} {print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock",
+    "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
   },
   {
     "XF86AudioRaiseVolume",
-    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+; rmpc volume +5; wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock",
+    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+; rmpc volume +5",
     true,
   },
   {
     "XF86AudioLowerVolume",
-    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-; rmpc volume -5; wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock",
+    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-; rmpc volume -5",
     true,
   },
 
   -- Microphone
   {
     "SHIFT + XF86AudioMute",
-    "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle; wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | awk '/MUTED/ {print 0; next} {print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock",
+    "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
   },
   {
     "SHIFT + XF86AudioRaiseVolume",
-    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%+; wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | awk '{print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock",
+    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%+",
     true,
   },
   {
     "SHIFT + XF86AudioLowerVolume",
-    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%-; wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | awk '{print int($2 * 100)}' > $XDG_RUNTIME_DIR/wob.sock",
+    "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%-",
     true,
   },
 
   -- Brightness
   {
     "F11",
-    "CUR=$(ddcutil --bus=6 getvcp 10 | awk -F 'current value = ' '{print $2}' | awk -F, '{print $1}' | tr -d ' '); VAL=$((CUR - 5)); [ $VAL -lt 0 ]   && VAL=0;   ddcutil --bus=6 setvcp 10 $VAL & echo $VAL > $XDG_RUNTIME_DIR/wob.sock",
+    "CUR=$(ddcutil --bus=6 getvcp 10 | awk -F 'current value = ' '{print $2}' | awk -F, '{print $1}' | tr -d ' '); VAL=$((CUR - 5)); [ $VAL -lt 0 ] && VAL=0; ddcutil --bus=6 setvcp 10 $VAL & qs ipc call osd brightness $VAL",
     true,
   },
   {
     "F12",
-    "CUR=$(ddcutil --bus=6 getvcp 10 | awk -F 'current value = ' '{print $2}' | awk -F, '{print $1}' | tr -d ' '); VAL=$((CUR + 5)); [ $VAL -gt 100 ] && VAL=100; ddcutil --bus=6 setvcp 10 $VAL & echo $VAL > $XDG_RUNTIME_DIR/wob.sock",
+    "CUR=$(ddcutil --bus=6 getvcp 10 | awk -F 'current value = ' '{print $2}' | awk -F, '{print $1}' | tr -d ' '); VAL=$((CUR + 5)); [ $VAL -gt 100 ] && VAL=100; ddcutil --bus=6 setvcp 10 $VAL & qs ipc call osd brightness $VAL",
     true,
   },
 

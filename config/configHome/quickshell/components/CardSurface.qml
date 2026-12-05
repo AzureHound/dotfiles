@@ -113,11 +113,9 @@ Item {
 
     Rectangle {
         visible: root.attached
-        readonly property var line: BarPlacement.edgeLine(parent.width, parent.height, 1, false)
-        x: line.x
-        y: line.y
-        width: line.width
-        height: line.height
-        color: Theme.colors.border
+        anchors.fill: parent
+        color: "transparent"
+        border.width: 1
+        border.color: Theme.colors.border
     }
 }

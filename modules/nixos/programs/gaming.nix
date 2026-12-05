@@ -41,7 +41,7 @@ in
         # protontricks.enable = true;
 
         package = pkgs.steamWithMillennium.override {
-          extraArgs = "-gamepadui";
+          # extraArgs = "-gamepadui";
 
           extraEnv = {
             MANGOHUD = "1";

@@ -91,7 +91,7 @@ Scope {
             Image {
                 id: wallpaper
                 anchors.fill: parent
-                source: Settings.general.wallpaper
+                source: Settings.general.lockscreen || Settings.general.wallpaper
                 fillMode: Image.PreserveAspectCrop
                 asynchronous: true
                 visible: false
@@ -102,10 +102,10 @@ Scope {
                 source: wallpaper
                 visible: wallpaper.status === Image.Ready
                 blurEnabled: true
-                blur: 1.0
-                blurMax: 64
-                brightness: -0.35
-                saturation: -0.2
+                blur: 0.6
+                blurMax: 40
+                // brightness: -0.35
+                // saturation: -0.2
             }
 
             Rectangle {
@@ -126,35 +126,35 @@ Scope {
                 message: root.message
                 onSubmitted: root.submit()
 
-                Rectangle {
-                    id: notiCount
-                    readonly property int count: Notifications.list.length
-                    Layout.alignment: Qt.AlignHCenter
-                    visible: Settings.lock.notification_count && count > 0
-                    implicitWidth: countRow.implicitWidth + 20
-                    implicitHeight: 28
-                    radius: Theme.radiusSm
-                    color: Qt.rgba(0, 0, 0, 0.5)
-                    border.width: 1
-                    border.color: Theme.colors.border
-
-                    RowLayout {
-                        id: countRow
-                        anchors.centerIn: parent
-                        spacing: 8
-
-                        MyIcon {
-                            icon: "preferences-system-notifications-symbolic"
-                            size: 13
-                            color: Theme.colors.accent
-                        }
-
-                        StyledText {
-                            text: notiCount.count === 1 ? "1 notification" : `${notiCount.count} notifications`
-                            font.pixelSize: 12
-                        }
-                    }
-                }
+                // Rectangle {
+                //     id: notiCount
+                //     readonly property int count: Notifications.list.length
+                //     Layout.alignment: Qt.AlignHCenter
+                //     visible: Settings.lock.notification_count && count > 0
+                //     implicitWidth: countRow.implicitWidth + 20
+                //     implicitHeight: 28
+                //     radius: Theme.radiusSm
+                //     color: Qt.rgba(0, 0, 0, 0.5)
+                //     border.width: 1
+                //     border.color: Theme.colors.border
+                //
+                //     RowLayout {
+                //         id: countRow
+                //         anchors.centerIn: parent
+                //         spacing: 8
+                //
+                //         MyIcon {
+                //             icon: "preferences-system-notifications-symbolic"
+                //             size: 13
+                //             color: Theme.colors.accent
+                //         }
+                //
+                //         StyledText {
+                //             text: notiCount.count === 1 ? "1 notification" : `${notiCount.count} notifications`
+                //             font.pixelSize: 12
+                //         }
+                //     }
+                // }
             }
 
             Rectangle {

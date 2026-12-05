@@ -113,31 +113,32 @@ LazyLoader {
 
             ColumnLayout {
                 Layout.alignment: Qt.AlignHCenter
-                spacing: 2
+                spacing: 4
 
                 RowLayout {
                     Layout.alignment: Qt.AlignHCenter
-                    spacing: 6
+                    spacing: 10
 
                     StyledText {
                         text: Time.hours
-                        serif: true
-                        font.pixelSize: 44
+                        mono: true
+                        font.pixelSize: 100
                     }
                     StyledText {
                         text: Time.minutes
-                        serif: true
+                        mono: true
                         font.italic: true
-                        font.pixelSize: 44
+                        font.pixelSize: 100
                         color: Theme.colors.textMuted
+                        opacity: 0.75
                     }
                     StyledText {
                         visible: text !== ""
                         Layout.alignment: Qt.AlignBaseline
                         text: Time.period.toLowerCase()
-                        serif: true
+                        mono: true
                         font.italic: true
-                        font.pixelSize: 18
+                        font.pixelSize: 24
                         color: Theme.colors.accent
                     }
                 }
@@ -146,7 +147,7 @@ LazyLoader {
                     Layout.alignment: Qt.AlignHCenter
                     text: `${Settings.general.username} · ${Time.longDate}`
                     color: Theme.colors.textMuted
-                    font.pixelSize: 13
+                    font.pixelSize: 16
                 }
             }
 
@@ -188,7 +189,7 @@ LazyLoader {
                             StyledText {
                                 Layout.alignment: Qt.AlignHCenter
                                 text: tile.isArmed ? "Sure?" : tile.modelData.label
-                                font.pixelSize: 12
+                                font.pixelSize: 14
                                 font.weight: Font.DemiBold
                                 color: tile.isArmed ? Theme.colors.textOnAccent : Theme.colors.text
                             }
@@ -199,6 +200,7 @@ LazyLoader {
 
             Caption {
                 Layout.alignment: Qt.AlignHCenter
+                font.pixelSize: 13
                 text: win.armed !== "" ? "Click again or press Enter to confirm" : "←/→ to choose · Enter to select · Esc to close"
             }
         }

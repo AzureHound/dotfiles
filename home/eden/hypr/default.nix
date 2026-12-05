@@ -35,9 +35,6 @@ in
   imports = [
     ./hypr-qt-support.nix
     ./hypridle.nix
-    ./hyprlock.nix
-    ./hyprpaper.nix
-    ./hyprshot.nix
     ./hyprsunset.nix
     ./hyprtoolkit.nix
 
@@ -73,7 +70,6 @@ in
         -- local kb = "${keyboard}"
         -- local editor = "${defaults.editor}"
         -- local terminal = "${defaults.terminal}"
-        -- local screenLocker = "${defaults.screenLocker}"
 
         monitors = ${toLua { } monitorList}
 

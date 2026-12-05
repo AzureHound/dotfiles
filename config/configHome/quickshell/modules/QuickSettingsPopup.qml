@@ -26,7 +26,7 @@ LazyLoader {
                 Surfaces.close("quickSettings");
         }
 
-        readonly property list<string> layout: BarPlacement.side === "top" ? ["controls", "media", "notifications"] : ["notifications", "media", "controls"]
+        readonly property list<string> layout: ["notifications", "media", "controls"]
         readonly property real maxListHeight: (screen?.height ?? 1080) * 0.55
 
         GridLayout {
@@ -82,7 +82,7 @@ LazyLoader {
                     StyledText {
                         Layout.fillWidth: true
                         text: Settings.general.username
-                        serif: true
+                        mono: true
                         font.pixelSize: 24
                     }
 
@@ -107,11 +107,7 @@ LazyLoader {
                     size: 16
                     padding: 9
                     color: Theme.colors.textMuted
-                    // onClicked: Surfaces.openPowerMenu("")
-                    onClicked: {
-                        Surfaces.close("quickSettings");
-                        Quickshell.execDetached([Quickshell.env("HOME") + "/.config/rofi/scripts/powermenu/powermenu"]);
-                    }
+                    onClicked: Surfaces.openPowerMenu("")
                 }
             }
 
@@ -295,7 +291,7 @@ LazyLoader {
                 z: 3
                 active: Surfaces.wifiPasswordOpen
                 width: parent.width
-                y: BarPlacement.side === "top" ? 0 : parent.height - height
+                y: parent.height - height
                 sourceComponent: WifiPasswordPrompt {
                     implicitWidth: stack.width
                     radius: Theme.cardRadius

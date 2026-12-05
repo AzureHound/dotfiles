@@ -32,7 +32,6 @@ in
         ]
 
         ++ optionals isLinux [
-          "caffeine"
           "emoji"
           "glyph"
           "hidpi"

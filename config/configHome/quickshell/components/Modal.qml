@@ -8,6 +8,7 @@ PanelWindow {
     id: root
 
     property string namespace: "modal"
+    property bool dim: true
     default property alias content: wrapper.data
 
     // the Surface this is the window of: dismissing the modal closes it
@@ -37,7 +38,7 @@ PanelWindow {
 
     Rectangle {
         anchors.fill: parent
-        color: Theme.colors.scrim
+        color: root.dim ? Theme.colors.scrim : "transparent"
         opacity: holder.opacity
 
         MouseArea {

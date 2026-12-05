@@ -14,6 +14,7 @@ Scope {
         Modal {
             id: win
             namespace: "polkit"
+            // dim: false
             readonly property AuthFlow flow: agent.flow
             property bool submitting: false
             onDismissed: flow?.cancelAuthenticationRequest()

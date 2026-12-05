@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
+import Quickshell.Io
 import Quickshell.Services.Notifications as QsNotifications
 import qs.data
 import qs.components
@@ -12,10 +13,11 @@ Scope {
 
     property bool osdShown: false
     property string osdKind: "sink" // sink | source | brightness
+    property real customBrightness: 0
     readonly property bool osdMuted: osdKind === "sink" ? Pipewire.sinkMuted : osdKind === "source" ? Pipewire.sourceMuted : false
-    readonly property real osdVolume: osdKind === "sink" ? Pipewire.sinkVolume : osdKind === "source" ? Pipewire.sourceVolume : Brightness.brightness
+    readonly property real osdVolume: osdKind === "sink" ? Pipewire.sinkVolume : osdKind === "source" ? Pipewire.sourceVolume : (Brightness.available ? Brightness.brightness : root.customBrightness)
     readonly property string osdIcon: osdKind === "sink" ? Pipewire.sinkIcon : osdKind === "source" ? Pipewire.sourceIcon : Brightness.icon
-    readonly property color osdTint: Theme.colors.accent
+    readonly property color osdTint: "#b7bdf8"
 
     property var currentNotification: null
     property bool toastShown: false
@@ -65,91 +67,50 @@ Scope {
         osdHideTimer.restart();
     }
 
+    IpcHandler {
+        target: "osd"
+        function brightness(value: int): void {
+            if (!Settings.osd.brightness)
+                return;
+            root.customBrightness = Math.max(0, Math.min(100, value)) / 100.0;
+            root.showOsd("brightness");
+        }
+    }
+
     Timer {
         id: osdHideTimer
-        interval: 1500
+        interval: 1000
         onTriggered: root.osdShown = false
     }
 
     PanelWindow {
         id: osdWindow
 
-        visible: root.osdShown || osdPill.opacity > 0
+        visible: root.osdShown
         color: "transparent"
 
         WlrLayershell.namespace: "osd"
         WlrLayershell.layer: WlrLayer.Overlay
-        exclusionMode: ExclusionMode.Normal
+        exclusionMode: ExclusionMode.Ignore
 
         anchors.bottom: true
-        margins.bottom: 48
-        implicitWidth: 340
-        implicitHeight: 100
+        margins.bottom: 10
+        implicitWidth: 400
+        implicitHeight: 20
 
-        Item {
+        Rectangle {
             id: osdPill
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: root.osdShown ? 16 : 28
-            width: 280
-            height: 52
-            opacity: root.osdShown ? 1 : 0
+            anchors.fill: parent
+            color: "#363a4f"
 
-            Behavior on opacity {
-                Anim {}
-            }
-            Behavior on y {
-                Anim {}
-            }
-
-            CardSurface {
-                radius: Math.min(Theme.sheetRadius, height / 2)
-                raised: true
-            }
-
-            RowLayout {
+            Rectangle {
                 anchors {
-                    fill: parent
-                    leftMargin: 8
-                    rightMargin: 18
+                    left: parent.left
+                    top: parent.top
+                    bottom: parent.bottom
                 }
-                spacing: 12
-
-                IconChip {
-                    size: 36
-                    color: root.osdMuted ? Theme.colors.overlay : Utils.withAlpha(root.osdTint, 0.14)
-                    icon: root.osdIcon
-                    iconSize: 18
-                    iconColor: root.osdMuted ? Theme.colors.textMuted : root.osdTint
-                }
-
-                Rectangle {
-                    Layout.fillWidth: true
-                    implicitHeight: 6
-                    radius: Theme.pill(height)
-                    color: Theme.colors.overlay
-
-                    Rectangle {
-                        width: parent.width * Math.min(root.osdVolume, 1.0)
-                        height: parent.height
-                        radius: Theme.pill(height)
-                        color: root.osdMuted ? Theme.colors.textSubtle : root.osdTint
-
-                        Behavior on width {
-                            SmoothedAnimation {
-                                velocity: 600
-                            }
-                        }
-                    }
-                }
-
-                StyledText {
-                    Layout.preferredWidth: 34
-                    horizontalAlignment: Text.AlignRight
-                    text: root.osdMuted ? "—" : Math.round(root.osdVolume * 100)
-                    mono: true
-                    font.pixelSize: 13
-                    font.weight: Font.Medium
-                }
+                width: parent.width * Math.min(root.osdVolume, 1.0)
+                color: root.osdMuted ? Theme.colors.textSubtle : root.osdTint
             }
         }
     }

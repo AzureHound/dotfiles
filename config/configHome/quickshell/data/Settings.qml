@@ -15,7 +15,7 @@ Singleton {
     readonly property string configHome: Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config"
     readonly property string path: Quickshell.env("QUICKSHELL_SETTINGS") || `${configHome}/quickshell/settings.toml`
 
-    // the settings window and bar are built from these
+    // the settings window is built from these
     readonly property var schema: Schema.schema
     readonly property var pageGroups: Schema.pageGroups()
     readonly property var itemNames: Schema.itemNames
@@ -27,7 +27,6 @@ Singleton {
     readonly property var _tree: Schema.accessors(path => root.values[path])
     readonly property var general: _tree.general
     readonly property var appearance: _tree.appearance
-    readonly property var bar: _tree.bar
     readonly property var notifications: _tree.notifications
     readonly property var lock: _tree.lock
     readonly property var osd: _tree.osd
@@ -38,9 +37,6 @@ Singleton {
 
     function blurb(page: string): string {
         return Schema.blurb(page);
-    }
-    function barCards(items: var): var {
-        return Schema.barCards(items);
     }
     function entry(path: string): var {
         return Schema.entry(path);

@@ -8,6 +8,8 @@ username = "eden"
 profile_picture = "/home/eden/.face"
 # Wallpaper
 wallpaper = "/home/eden/Developer/Wallpapers/glass-red-abstract.png"
+# Lockscreen bg
+lockscreen = "/home/eden/Developer/Wallpapers/fireflies.jpg"
 
 [appearance]
 # Theme
@@ -17,31 +19,9 @@ accent = "lavender"
 # Corner rounding
 rounding = 14
 # Animations
-animations = false
+animations = true
 # Animation speed
 animation_speed = 1
-
-[bar]
-# Screen edge
-side = "right"
-# Style
-style = "floating"
-# Start
-start = ["launcher", "workspaces"]
-# Middle
-middle = []
-# End
-end = ["tray", "status"]
-# Status capsule
-status = ["notifications", "volume", "mic", "network", "battery"]
-# Colour-coded workspaces
-workspace_colours = true
-# 24-hour clock
-clock_24h = true
-# Hidden tray icons
-tray_hidden = ["Spotify"]
-# Battery percentage
-battery_percent = true
 
 [notifications]
 # Do not disturb
@@ -63,11 +43,11 @@ notification_count = true
 
 [osd]
 # Volume OSD
-volume = false
+volume = true
 # Microphone OSD
-mic = false
+mic = true
 # Brightness OSD
-brightness = false
+brightness = true
 
 [screenshot]
 # Save to disk

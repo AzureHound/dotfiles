@@ -77,34 +77,41 @@ send_notification() {
 run_fullscreen_record() {
   local current_output_file="$1"
 
-  local audio_args="-ac opus -a default_output"
+  local audio_target="default_output"
   if [ "$RECORD_AUDIO" -eq 2 ]; then
-    audio_args="-ac opus -a 'default_output|default_input'"
+    audio_target="default_output|default_input"
   fi
 
-  local res_arg=""
-  [ "$RESOLUTION" != "original" ] && res_arg="-s $RESOLUTION"
-
-  for i in {3..1}; do
-    notify-send -e \
-      -t 1100 \
-      -h string:x-canonical-private-synchronous:record_countdown \
-      -h int:value:$i \
-      -i "computer" \
-      "Recording in:" "<span color='#90a4f4' font='26px'><i><b>$i</b></i></span>"
-    if pgrep -f "gpu-screen-recorder" >/dev/null; then
-      notify-send -u normal -t "$NOTIF_TIMEOUT" "Recording exited" "Stopped before starting."
-      exit 0
-    fi
-    sleep 1
-  done
+  local cmd=(
+    gpu-screen-recorder
+    -w portal
+    -restore-portal-session yes
+    -ac opus
+    -a "$audio_target"
+    -v no
+    -f "$FPS"
+    -k hevc
+    -q very_high
+    -cr "$COLOR_RANGE"
+    -cursor "$CURSOR"
+    -o "$current_output_file"
+  )
+  [ "$RESOLUTION" != "original" ] && cmd+=(-s "$RESOLUTION")
 
   [ "$DELAY" -gt 0 ] && sleep "$DELAY"
 
-  eval gpu-screen-recorder -w portal -restore-portal-session yes $audio_args -v no -f "$FPS" $res_arg -k hevc -q very_high -cr "$COLOR_RANGE" -cursor "$CURSOR" -o \"$current_output_file\" || {
+  local err_log
+  err_log=$(mktemp)
+  if ! "${cmd[@]}" 2>"$err_log"; then
+    if grep -qiE "cancel|denied|aborted" "$err_log" && [ ! -s "$current_output_file" ]; then
+      rm -f "$err_log" "$current_output_file"
+      exit 0
+    fi
+    rm -f "$err_log"
     notify-send -u critical -t "$NOTIF_TIMEOUT" "Screen Recorder" "Recording failed!"
     exit 1
-  }
+  fi
+  rm -f "$err_log"
 
   send_notification "$current_output_file"
 }

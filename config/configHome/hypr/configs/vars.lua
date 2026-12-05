@@ -1,8 +1,6 @@
 -- █ █ ▄▀█ █▀█ █ ▄▀█ █▄▄ █   █▀▀ █▀
 -- ▀▄▀ █▀█ █▀▄ █ █▀█ █▄█ █▄▄ ██▄ ▄█
 
-local bar = "waybar"
-local notifications = "swaync-client"
 local browser_ALT = "firefox"
 local shell = "zsh -c "
 local term = "kitty"
@@ -11,20 +9,6 @@ local variables = {
   launcher = "rofi -show drun",
   pypr = "pypr-client",
   qs = "qs ipc call ",
-
-  bar = {
-    launch = bar,
-    toggle = "killall -SIGUSR1 " .. bar,
-    reload = "killall " .. bar .. "; " .. bar,
-  },
-
-  notifications = {
-    launch = notifications,
-    read = notifications .. " -C",
-    toggle = notifications .. " -t -sw",
-    disturb = notifications .. " -d",
-    reload = notifications .. " -R && " .. notifications .. " -rs",
-  },
 
   browser = "zen-beta",
   browser_ALT = browser_ALT,

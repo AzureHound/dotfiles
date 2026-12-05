@@ -10,5 +10,4 @@ in
   greenlight = pkg ./greenlight.nix;
   longshot = pkg ./longshot.nix;
   mechsim = pkg ./mechsim.nix;
-  swaync = pkg ./swaync.nix;
 }

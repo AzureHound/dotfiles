@@ -46,13 +46,5 @@ in
       type = str;
       default = "vim -M +MANPAGER -";
     };
-
-    screenLocker = {
-      type = nullOr (enum [
-        "hyprlock"
-        "swaylock"
-      ]);
-      default = "hyprlock";
-    };
   };
 }

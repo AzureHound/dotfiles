@@ -98,8 +98,4 @@ Item {
             }
         }
     }
-
-    BarTooltip {
-        text: [root.micTooltip, root.sharing ? "Screen is being shared" : "",].filter(s => s).join("\n")
-    }
 }

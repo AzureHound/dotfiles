@@ -1,6 +1,7 @@
 import Quickshell
 import Quickshell.Io
 import QtQuick
+import QtQuick.Layouts
 import Qt.labs.folderlistmodel
 import Quickshell.Wayland
 import qs.data
@@ -26,6 +27,9 @@ Scope {
             implicitWidth: Screen.width
             color: "transparent"
             property bool applying: false
+            property string query: ""
+            property bool searchVisible: false
+            property var allFiles: []
 
             readonly property string wallpaperDir: Wallpaper.wallpaperDir
             readonly property string cacheDir: Wallpaper.cacheDir
@@ -39,8 +43,52 @@ Scope {
             readonly property real skewFactor: -0.18
             readonly property real extraW: Math.abs(skewFactor) * cardH
             readonly property real halfW: width / 2
-            readonly property real halfH: height / 2
+            readonly property real pathY: height * 0.68
             readonly property var scales: [centerScale, 0.9, 0.75, 0.7, 0.62]
+
+            function fuzzyScore(q, str) {
+                if (q.length === 0)
+                    return 0;
+                const name = str.replace(/\.[^.]+$/, "").toLowerCase();
+                let qi = 0;
+                let score = 0;
+                let prevMatch = -2;
+                for (let si = 0; si < name.length && qi < q.length; si++) {
+                    if (name[si] === q[qi]) {
+                        score += (si === prevMatch + 1) ? 10 : 1;
+                        if (si === 0 || name[si - 1] === "-" || name[si - 1] === "_" || name[si - 1] === " ")
+                            score += 6;
+                        prevMatch = si;
+                        qi++;
+                    }
+                }
+                return qi === q.length ? score - (name.length - q.length) * 0.1 : -1;
+            }
+
+            readonly property var filteredFiles: {
+                const q = main.query.trim().toLowerCase().replace(/\s+/g, "");
+                if (q === "")
+                    return main.allFiles;
+                const scored = [];
+                for (let i = 0; i < main.allFiles.length; i++) {
+                    const f = main.allFiles[i];
+                    const s = fuzzyScore(q, f);
+                    if (s >= 0)
+                        scored.push({
+                            file: f,
+                            score: s
+                        });
+                }
+                scored.sort((a, b) => b.score - a.score);
+                return scored.map(x => x.file);
+            }
+
+            onFilteredFilesChanged: {
+                if (pathView.initialized && main.filteredFiles.length > 0) {
+                    pathView.currentIndex = 0;
+                    updateBackground();
+                }
+            }
 
             function scaleForOffset(offset) {
                 return scales[Math.abs(offset)] ?? edgeScale;
@@ -63,6 +111,18 @@ Scope {
                 for (let i = 0; i < Math.abs(n); i++)
                     sum += stepBetween(i);
                 return n < 0 ? -sum : sum;
+            }
+
+            function openSearch(): void {
+                main.searchVisible = true;
+                searchInput.forceActiveFocus();
+            }
+
+            function closeSearch(): void {
+                searchInput.text = "";
+                main.query = "";
+                main.searchVisible = false;
+                pathView.forceActiveFocus();
             }
 
             anchors {
@@ -110,9 +170,9 @@ Scope {
             }
 
             function updateBackground() {
-                if (!pathView.initialized || folderModel.count === 0)
+                if (!pathView.initialized || main.filteredFiles.length === 0)
                     return;
-                const name = pathView.currentItem?.modelFileName || folderModel.get(pathView.currentIndex, "fileName");
+                const name = pathView.currentItem?.modelFileName || main.filteredFiles[pathView.currentIndex];
                 if (!name)
                     return;
                 const fullPath = "file://" + wallpaperDir + name;
@@ -211,6 +271,91 @@ Scope {
                 }
             }
 
+            Rectangle {
+                id: searchPill
+                anchors {
+                    top: parent.top
+                    right: parent.right
+                    topMargin: 36
+                    rightMargin: 44
+                }
+                width: 260
+                height: 38
+                radius: height / 2
+                color: "#66181926"
+                border.width: 1
+                border.color: "#44cad3f5"
+                z: 15
+                visible: opacity > 0
+                opacity: main.searchVisible ? 1.0 : 0.0
+                scale: main.searchVisible ? 1.0 : 0.94
+
+                Behavior on opacity {
+                    NumberAnimation {
+                        duration: Theme.animFast
+                    }
+                }
+                Behavior on scale {
+                    Anim {
+                        duration: Theme.animFast
+                    }
+                }
+
+                RowLayout {
+                    anchors {
+                        fill: parent
+                        leftMargin: 14
+                        rightMargin: 14
+                    }
+                    spacing: 10
+
+                    MyIcon {
+                        icon: "system-search-symbolic"
+                        size: 14
+                        color: "#cad3f5"
+                    }
+
+                    TextInput {
+                        id: searchInput
+                        Layout.fillWidth: true
+                        verticalAlignment: TextInput.AlignVCenter
+                        color: "#cad3f5"
+                        font.family: Theme.monoFontFamily
+                        font.pixelSize: 12
+                        clip: true
+                        onTextChanged: main.query = text
+
+                        StyledText {
+                            anchors.fill: parent
+                            verticalAlignment: Text.AlignVCenter
+                            text: "Search..."
+                            mono: true
+                            color: "#99cad3f5"
+                            font.pixelSize: 12
+                            visible: searchInput.text === ""
+                        }
+
+                        Keys.onLeftPressed: pathView.decrementCurrentIndex()
+                        Keys.onRightPressed: pathView.incrementCurrentIndex()
+                        Keys.onPressed: event => {
+                            if (event.modifiers & Qt.ControlModifier) {
+                                if (event.key === Qt.Key_H || event.key === Qt.Key_K) {
+                                    pathView.decrementCurrentIndex();
+                                    event.accepted = true;
+                                } else if (event.key === Qt.Key_L || event.key === Qt.Key_J) {
+                                    pathView.incrementCurrentIndex();
+                                    event.accepted = true;
+                                }
+                            }
+                        }
+                        Keys.onEscapePressed: main.closeSearch()
+                        Keys.onReturnPressed: pathView.activateCurrent()
+                        Keys.onEnterPressed: pathView.activateCurrent()
+                        Keys.onDownPressed: pathView.forceActiveFocus()
+                    }
+                }
+            }
+
             PathView {
                 id: pathView
                 anchors.fill: parent
@@ -225,8 +370,8 @@ Scope {
                 property bool hasRevealed: false
                 property bool currentImageReady: false
 
-                model: folderModel
-                pathItemCount: 11
+                model: main.filteredFiles
+                pathItemCount: Math.min(11, Math.max(1, main.filteredFiles.length))
                 preferredHighlightBegin: 0.5
                 preferredHighlightEnd: 0.5
 
@@ -276,18 +421,15 @@ Scope {
                     onTriggered: {
                         if (folderModel.count === 0)
                             return;
+                        const list = [];
+                        for (let i = 0; i < folderModel.count; i++)
+                            list.push(folderModel.get(i, "fileName"));
+                        main.allFiles = list;
+
                         const activePath = Settings.general.wallpaper || "";
                         const activeName = activePath.split("/").pop();
-                        let matchedIndex = -1;
-                        if (activeName.length > 0) {
-                            for (let i = 0; i < folderModel.count; i++) {
-                                if (folderModel.get(i, "fileName") === activeName) {
-                                    matchedIndex = i;
-                                    break;
-                                }
-                            }
-                        }
-                        pathView.currentIndex = matchedIndex === -1 ? Math.floor(folderModel.count / 2) : matchedIndex;
+                        const matchedIndex = activeName.length > 0 ? list.indexOf(activeName) : -1;
+                        pathView.currentIndex = matchedIndex === -1 ? Math.floor(list.length / 2) : matchedIndex;
                         Qt.callLater(() => {
                             pathView.initialized = true;
                             updateBackground();
@@ -297,7 +439,9 @@ Scope {
                 }
 
                 function activateCurrent() {
-                    const fileName = pathView.currentItem?.modelFileName || folderModel.get(pathView.currentIndex, "fileName");
+                    if (main.filteredFiles.length === 0)
+                        return;
+                    const fileName = pathView.currentItem?.modelFileName || main.filteredFiles[pathView.currentIndex];
                     if (!fileName)
                         return;
                     const target = main.wallpaperDir + fileName;
@@ -315,7 +459,7 @@ Scope {
 
                 path: Path {
                     startX: main.halfW + main.cumulativeOffset(-5)
-                    startY: main.halfH
+                    startY: main.pathY
                     PathAttribute {
                         name: "itemWidth"
                         value: main.widthForOffset(-5)
@@ -338,7 +482,7 @@ Scope {
 
                     PathLine {
                         x: main.halfW + main.cumulativeOffset(-4)
-                        y: main.halfH
+                        y: main.pathY
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -362,7 +506,7 @@ Scope {
 
                     PathLine {
                         x: main.halfW + main.cumulativeOffset(-3)
-                        y: main.halfH
+                        y: main.pathY
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -386,7 +530,7 @@ Scope {
 
                     PathLine {
                         x: main.halfW + main.cumulativeOffset(-2)
-                        y: main.halfH
+                        y: main.pathY
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -410,7 +554,7 @@ Scope {
 
                     PathLine {
                         x: main.halfW + main.cumulativeOffset(-1)
-                        y: main.halfH
+                        y: main.pathY
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -434,7 +578,7 @@ Scope {
 
                     PathLine {
                         x: main.halfW
-                        y: main.halfH
+                        y: main.pathY
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -458,7 +602,7 @@ Scope {
 
                     PathLine {
                         x: main.halfW + main.cumulativeOffset(1)
-                        y: main.halfH
+                        y: main.pathY
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -482,7 +626,7 @@ Scope {
 
                     PathLine {
                         x: main.halfW + main.cumulativeOffset(2)
-                        y: main.halfH
+                        y: main.pathY
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -506,7 +650,7 @@ Scope {
 
                     PathLine {
                         x: main.halfW + main.cumulativeOffset(3)
-                        y: main.halfH
+                        y: main.pathY
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -530,7 +674,7 @@ Scope {
 
                     PathLine {
                         x: main.halfW + main.cumulativeOffset(4)
-                        y: main.halfH
+                        y: main.pathY
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -554,7 +698,7 @@ Scope {
 
                     PathLine {
                         x: main.halfW + main.cumulativeOffset(5)
-                        y: main.halfH
+                        y: main.pathY
                     }
                     PathAttribute {
                         name: "itemWidth"
@@ -579,10 +723,12 @@ Scope {
 
                 delegate: Item {
                     id: delegateItem
+                    required property int index
+                    required property string modelData
                     width: PathView.itemWidth || cardW
                     height: cardH
 
-                    readonly property string modelFileName: fileName
+                    readonly property string modelFileName: modelData
                     property bool isCurrent: PathView.isCurrentItem
 
                     scale: PathView.itemScale ?? 1.0
@@ -621,7 +767,7 @@ Scope {
                             asynchronous: true
                             cache: true
                             smooth: !pathView.moving
-                            source: fileName ? "file://" + cacheDir + fileName : ""
+                            source: modelData ? "file://" + cacheDir + modelData : ""
                             sourceSize.width: cardW * centerWidthScale + main.extraW
                             sourceSize.height: height
 
@@ -675,10 +821,15 @@ Scope {
                     } else if (event.key === Qt.Key_D) {
                         for (let i = 0; i < 7; i++)
                             pathView.decrementCurrentIndex();
-                    } else if (event.key === Qt.Key_Space || event.key === Qt.Key_Return) {
+                    } else if (event.key === Qt.Key_Slash) {
+                        main.openSearch();
+                    } else if (event.key === Qt.Key_Space || event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                         pathView.activateCurrent();
                     } else if (event.key === Qt.Key_Escape) {
-                        loader.active = false;
+                        if (main.searchVisible)
+                            main.closeSearch();
+                        else
+                            loader.active = false;
                     } else {
                         return;
                     }

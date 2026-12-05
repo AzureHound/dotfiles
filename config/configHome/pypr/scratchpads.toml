@@ -206,16 +206,6 @@ unfocus = "hide"
 hysteresis = 0.2
 lazy = true
 
-[scratchpads.tty-clock]
-animation = "fromBottom"
-command = "[term] Time tty-clock -SscC1b -f '%a, %d %b'"
-class = "Time"
-size = "40% 40%"
-margin = 110
-unfocus = "hide"
-hysteresis = 0.2
-lazy = true
-
 [scratchpads.unimatrix]
 animation = ""
 command = "[term] Matrix unimatrix -n -c red -s 90 -l 'o'"

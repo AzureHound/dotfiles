@@ -5,21 +5,22 @@ import qs.modules
 
 Scope {
     Ipc {}
-    // Bar {}
     Desktop {}
-    Osd {}
+    LockScreen {}
+    IdleFade {}
+    PowerMenu {}
+    PolkitDialog {}
+    NetworkPasswordDialog {}
     QuickSettingsPopup {}
+    Osd {}
     RecordingDot {}
+    Launcher {}
+    GameLauncher {}
+    Wallpicker {}
     ScreenshotOverlay {}
     ScreenshotGrabber {}
     ScreenshotEditor {}
-    // NetworkPasswordDialog {}
-    PolkitDialog {}
-    // PowerMenu {}
-    // IdleFade {}
-    // LockScreen {}
     // SettingsWindow {}
     BluetoothWatch {}
     AccountSync {}
-    Wallpicker {}
 }

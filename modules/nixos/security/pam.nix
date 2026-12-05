@@ -91,11 +91,7 @@ in
           }
         ];
 
-        services = {
-          hyprlock.text = "auth include login";
-          quickshell.text = "auth include login";
-          swaylock.text = "auth include login";
-        };
+        services.quickshell.text = "auth include login";
       }
 
       (mkIf config.pixel.profiles.graphical.enable {
