@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Multiplexer
+Exec=/home/eden/.local/bin/multiplexer
+Icon=/home/eden/.config/tmux/tmux.png
+StartupWMClass=multiplexer
+NoDisplay=true

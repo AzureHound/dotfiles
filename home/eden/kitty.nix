@@ -209,6 +209,7 @@ in
       map (f: "kitty/${f}") [
         "kitty-open-helper.sh"
         "kitty.app.icns"
+        "kitty.app.png"
         "neighboring_window.py"
         "open-actions.conf"
         "pass_keys.py"

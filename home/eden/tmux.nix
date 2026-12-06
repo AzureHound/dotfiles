@@ -85,6 +85,7 @@ in
         "theme.conf"
         "binds.conf"
         "scripts"
+        "tmux.png"
       ]
       ++ [
         "tmuxp"
