@@ -44,7 +44,7 @@ local binds = {
   { hyper .. " + CTRL + DELETE", hl.dsp.exit() }, -- Kill Hyprland
 
   -- Quickshell
-  { meta .. " + ALT + SPACE", hl.dsp.exec_cmd(vars.qs .. "launcher windows") },
+  { meta .. " + ALT + SPACE", hl.dsp.exec_cmd(vars.qs .. "windows toggle") },
 
   { "PRINT", hl.dsp.exec_cmd(vars.qs .. "screenshot menu") },
   { "CTRL + ESCAPE", hl.dsp.exec_cmd(vars.qs .. "screenshot menu") },

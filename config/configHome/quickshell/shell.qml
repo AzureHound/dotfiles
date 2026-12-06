@@ -23,4 +23,5 @@ Scope {
     // SettingsWindow {}
     BluetoothWatch {}
     AccountSync {}
+    Windows {}
 }
