@@ -88,7 +88,7 @@
     ./tmux.nix
     ./tt.nix
     ./udiskie.nix
-    ./vicinae
+    ./vicinae.nix
     ./vim.nix
     ./vivid.nix
     ./w3m.nix
