@@ -90,7 +90,6 @@
     ./tmux.nix
     ./tt.nix
     ./udiskie.nix
-    ./vicinae.nix
     ./vim.nix
     ./vivid.nix
     ./w3m.nix

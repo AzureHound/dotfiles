@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 usage() {
-  echo "usage: update-pins [brew|vicinae]..." >&2
+  echo "usage: update-pins [brew]..." >&2
   exit 2
 }
 
@@ -112,13 +112,13 @@ run_target() {
 main() {
   local -a targets=("$@")
   if [ ${#targets[@]} -eq 0 ]; then
-    targets=(brew vicinae)
+    targets=(brew)
   fi
 
   local t
   for t in "${targets[@]}"; do
     case "$t" in
-    brew | vicinae) run_target "$t" ;;
+    brew) run_target "$t" ;;
     *) usage ;;
     esac
   done

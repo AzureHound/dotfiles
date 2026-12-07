@@ -92,13 +92,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    vicinae = {
-      type = "github";
-      owner = "vicinaehq";
-      repo = "vicinae";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     jelly = {
       type = "github";
       owner = "AzureHound";

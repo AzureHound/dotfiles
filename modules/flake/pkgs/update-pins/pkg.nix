@@ -26,7 +26,7 @@ writeShellApplication {
   text = builtins.readFile ./update-pins.sh;
 
   meta = {
-    description = "Update the pinned brew and vicinae extension sources";
+    description = "Update the pinned brew sources";
     license = lib.licenses.eupl12;
     mainProgram = "update-pins";
   };
