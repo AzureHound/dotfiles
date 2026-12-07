@@ -19,8 +19,8 @@
       package = pkgs.fetchFromGitHub {
         owner = "homebrew";
         repo = "brew";
-        tag = "7.0.15";
-        hash = "sha256-8qp8StbMuOtXNqnfLa2ABjB+pIdHJBax5LJCs2eMhKQ=";
+        tag = "7.0.19";
+        hash = "sha256-/LbBJzW/AHA5b12oEXrWjcI4poKsE+eaKmRjRtcSHFY=";
       };
 
       mutableTaps = false;
@@ -31,15 +31,15 @@
         "homebrew/homebrew-core" = pkgs.fetchFromGitHub {
           owner = "homebrew";
           repo = "homebrew-core";
-          rev = "025dd60440758219ea95bfdc771d83148d3bfc7b";
-          hash = "sha256-DJho61R41jJVODW00wxOEFFmVDe3QBOay61vX1EJt0s=";
+          rev = "b2dc787dad4d4d2ae65d64bd1bec5c6c78f1427a";
+          hash = "sha256-ALLDiHh5rOmcabVBQ5pX3H6z0jMmyocbHQjwnTjiMo8=";
         };
 
         "homebrew/homebrew-cask" = pkgs.fetchFromGitHub {
           owner = "homebrew";
           repo = "homebrew-cask";
-          rev = "4d673f4a0a7ddac770d4d99b5897bc1cca9708df";
-          hash = "sha256-3xAeZ8sikwbWrEPXaKQd0fkJXgTR1f7kHB1OFu2MjxY=";
+          rev = "defdbba27909f587aeaee5839a8955e367d9295b";
+          hash = "sha256-K+uPY92IY85e4R/lQVsjjzlNMtOcuuPI3VVH+yAa1lo=";
         };
 
         # "abue-ammar/homebrew-tinycast" = pkgs.fetchFromGitHub {
