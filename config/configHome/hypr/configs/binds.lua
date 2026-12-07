@@ -139,6 +139,7 @@ local binds = {
   { hyper .. " + CTRL + Y", hl.dsp.exec_cmd(vars.pypr .. " toggle clipboard") },
   { meta .. " + BACKSLASH", hl.dsp.exec_cmd(vars.pypr .. " toggle term") },
   { hyper .. " + CTRL + N", hl.dsp.exec_cmd(vars.pypr .. " toggle quick-note") },
+  { hyper .. " + A", hl.dsp.exec_cmd(vars.pypr .. " toggle anime") },
   { hyper .. " + B", hl.dsp.exec_cmd(vars.pypr .. " toggle btop") },
   { hyper .. " + D", hl.dsp.exec_cmd(vars.pypr .. " toggle lazydocker") },
   { hyper .. " + G", hl.dsp.exec_cmd(vars.pypr .. " toggle nvitop") },

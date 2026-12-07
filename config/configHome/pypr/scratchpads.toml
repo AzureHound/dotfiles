@@ -17,6 +17,15 @@ unfocus = "hide"
 hysteresis = 0.6
 lazy = true
 
+[scratchpads.anime]
+animation = ""
+command = "[term] Anime ani-cli"
+class = "Anime"
+size = "80% 80%"
+unfocus = "hide"
+hysteresis = 0.2
+lazy = true
+
 [scratchpads.asciiquarium]
 animation = ""
 command = "[term] Aquarium asciiquarium -t"
