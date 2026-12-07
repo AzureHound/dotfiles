@@ -8,11 +8,11 @@
 
 let
   pname = "longshot";
-  version = "1.3.1";
+  version = "2.0.0";
 
   src = fetchurl {
-    url = "https://git.magicbean.dev/MagicBeanDev/LongshotLauncher/releases/download/v${version}/LongshotLauncher-v${version}-x86_64.AppImage";
-    hash = "sha256-pLXWNu9FUHjknBZ8iX7gcQ4Q3XrIC5QlLio3bDkh9UE=";
+    url = "https://git.magicbean.dev/MagicBeanDev/LongshotLauncher/releases/download/v${version}/LongshotLauncher-v${version}-linux-x64.AppImage";
+    hash = "sha256-UfkNqqV3TO3xodTsKa5Qd7SkJrd1W8JMYYbudxgJbog=";
   };
 
   appimageContents = appimageTools.extract {
