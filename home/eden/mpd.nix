@@ -38,7 +38,7 @@ in
         '';
       };
 
-      # mpd-mpris.enable = true;
+      mpd-mpris.enable = true;
       playerctld.enable = true;
     };
 
