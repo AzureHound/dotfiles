@@ -72,6 +72,8 @@
     ./rg.nix
     ./rmpc.nix
     ./rnnoise.nix
+    ./rofi.nix
+    ./satty.nix
     ./screen.nix
     ./shell
     ./sops.nix
@@ -94,6 +96,7 @@
     ./w3m.nix
     ./wiremix.nix
     ./wlsunset.nix
+    ./wob.nix
     ./yazi.nix
     ./yt-dlp.nix
     ./zathura.nix

@@ -2,7 +2,7 @@
 
 {
   services.mako = {
-    enable = config.programs.sway.enable && !config.programs.quickshell.enable;
+    inherit (config.programs.sway) enable;
 
     settings = {
       layer = "overlay";
