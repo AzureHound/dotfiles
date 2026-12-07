@@ -108,8 +108,8 @@ in
       # minivmac
       mkpkg.mechsim
       nautilus
-      nautilus-python
-      packet
+      # nautilus-python
+      # packet
       # pika-backup
       # pipeline
       # plocate
