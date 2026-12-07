@@ -90,6 +90,13 @@ const schema = [
         hint: "A preview of the capture and where it went." },
     ]
   },
+  {
+    name: "gaming", title: "Gaming", icon: "applications-games-symbolic", group: "Desktop",
+    entries: [
+      { key: "ignore", group: "Library", label: "Ignored games", type: "list",
+        default: [] },
+    ]
+  },
   { name: "sound", title: "Sound", icon: "audio-speakers-symbolic", group: "Devices", custom: true,
     blurb: "Outputs, inputs and apps", entries: [] },
   { name: "network", title: "Network", icon: "network-workgroup-symbolic", group: "Devices", custom: true,

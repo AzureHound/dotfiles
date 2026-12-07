@@ -31,6 +31,7 @@ Singleton {
     readonly property var lock: _tree.lock
     readonly property var osd: _tree.osd
     readonly property var screenshot: _tree.screenshot
+    readonly property var gaming: _tree.gaming
 
     // unset uses the account picture
     readonly property string profilePicture: general.profile_picture || `/var/lib/AccountsService/icons/${general.username}`

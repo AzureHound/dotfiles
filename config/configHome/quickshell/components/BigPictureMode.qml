@@ -479,17 +479,11 @@ PanelWindow {
                 win.moveRight();
             } else if (event.key === Qt.Key_H || event.key === Qt.Key_Left) {
                 win.moveLeft();
-            } else if (event.key === Qt.Key_U) {
-                for (let i = 0; i < 6; i++)
-                    win.moveRight();
-            } else if (event.key === Qt.Key_D) {
-                for (let i = 0; i < 6; i++)
-                    win.moveLeft();
             } else if (event.key === Qt.Key_Slash) {
                 win.openSearch();
             } else if (event.key === Qt.Key_Space || event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                 win.selectCurrent();
-            } else if (event.key === Qt.Key_Escape) {
+            } else if (event.key === Qt.Key_Escape || event.key === Qt.Key_Q) {
                 if (win.searchVisible)
                     win.closeSearch();
                 else

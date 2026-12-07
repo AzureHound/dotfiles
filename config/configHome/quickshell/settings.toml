@@ -35,6 +35,9 @@ blacklist = ["Spotify"]
 # Hide paused media after (minutes)
 media_timeout = 5
 
+[gaming]
+ignore = ["Lossless Scaling", "Ubisoft Connect Services"]
+
 [lock]
 # Lock when idle (minutes)
 idle_minutes = 10
