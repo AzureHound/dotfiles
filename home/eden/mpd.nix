@@ -38,13 +38,8 @@ in
         '';
       };
 
-      mpd-mpris = {
-        enable = true;
-      };
-
-      playerctld = {
-        enable = true;
-      };
+      # mpd-mpris.enable = true;
+      playerctld.enable = true;
     };
 
     home.packages = with pkgs; [ mpc ];

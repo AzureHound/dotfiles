@@ -14,7 +14,7 @@ in
     services = {
       # cliphist.enable = true;
 
-      # polkit-gnome.enable = true;
+      polkit-gnome.enable = config.programs.sway.enable;
     };
   };
 }

@@ -53,6 +53,7 @@ in
   # Symlinks
   home.scripts = mkScptLink [
     "battery"
+    "caffeine"
   ];
 
   # ignore .desktop

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
-if systemctl --user is-active --quiet caffeine.service; then
-  systemctl --user stop caffeine.service
-  notify-send -c caffeine "" "<span color='#c6a0f6'></span> DeCaffeinated"
+if systemctl --user is-active --quiet swayidle.service; then
+  systemctl --user stop swayidle.service &&
+    notify-send -c caffeine "" "<span color='#f0c6c6'>󰅶</span> Caffeinated"
 else
-  systemctl --user start caffeine.service
-  notify-send -c caffeine "" "<span color='#f0c6c6'>󰅶</span> Caffeinated"
+  systemctl --user start swayidle.service &&
+    notify-send -c caffeine "" "<span color='#c6a0f6'></span> DeCaffeinated"
 fi
