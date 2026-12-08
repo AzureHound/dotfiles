@@ -38,6 +38,7 @@
     ./jelly.nix
     ./jj.nix
     ./jrnl.nix
+    ./java.nix
     # ./keepassxc.nix
     ./kitty.nix
     ./lazydocker.nix

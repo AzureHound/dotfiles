@@ -28,6 +28,7 @@ in
     chromium.enable = true;
     firefox.enable = true;
     foot.enable = true;
+    # java.enable = true;
     # kitty.enable = true;
     # libreoffice.enable = true;
     # noctalia.enable = true;

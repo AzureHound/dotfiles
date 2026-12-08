@@ -238,9 +238,6 @@ in
     DOTNET_CLI_HOME = "${cfg.dataHome}/dotnet";
     GOMODCACHE = "${cfg.cacheHome}/go/pkg/mod";
     GOPATH = "${cfg.dataHome}/go";
-    GRADLE_USER_HOME = "${cfg.dataHome}/gradle";
-    JAVA_HOME = "${pkgs.jdk17}";
-    M2_HOME = "${cfg.dataHome}/m2";
     MYSQL_HISTFILE = "${cfg.dataHome}/mysql/mysql_history";
     NODE_REPL_HISTORY = "${cfg.dataHome}/node_repl_history";
     NUGET_PACKAGES = "${cfg.cacheHome}/NuGetPackages";
@@ -250,7 +247,6 @@ in
     RUSTUP_HOME = "${cfg.dataHome}/rustup";
     SQLITE_HISTORY = "${cfg.dataHome}/sqlite_history";
     WORKON_HOME = "${cfg.dataHome}/virtualenvs";
-    _JAVA_OPTIONS = "-Djava.util.prefs.userRoot='${cfg.configHome}/java'";
 
     NEWT_COLORS = ''
       root=#cad3f5,#24273a
