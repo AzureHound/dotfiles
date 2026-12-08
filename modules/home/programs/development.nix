@@ -29,6 +29,7 @@ in
       # gh-copilot
       go
       # hugo
+      # jdk17
       # lazysql
       # mkcert
       onefetch
