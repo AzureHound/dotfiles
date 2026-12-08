@@ -7,7 +7,6 @@ Scope {
     Ipc {}
     Desktop {}
     LockScreen {}
-    IdleFade {}
     PowerMenu {}
     PolkitDialog {}
     NetworkPasswordDialog {}

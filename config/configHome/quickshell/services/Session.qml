@@ -7,13 +7,9 @@ import Quickshell.Wayland
 import qs.data
 import "Session.js" as Rules
 
-// The login session's lock, idle policy and suspend. Callers lock, unlock or
-// suspend and read `locked` and `warning`; when the lock comes up on its own, how
-// long the warning before it lasts, and that suspend waits for the lock are here.
 Singleton {
     id: root
 
-    // holds off the idle lock and the warning before it
     property bool keepAwake: false
 
     // The lock outlives a shell restart (a crash mid-lock must come back locked),
@@ -27,9 +23,6 @@ Singleton {
     onLockConfirmedChanged: if (lockConfirmed && suspendPending)
         suspendNow()
 
-    // the idle warning: the screen is fading to black ahead of the lock
-    readonly property bool warning: warnMonitor.enabled && warnMonitor.isIdle
-    readonly property int warnFor: times.warnFor
     readonly property var times: Rules.idleTimes(Settings.lock.idle_minutes)
     readonly property bool idleEnabled: Rules.idleEnabled(Settings.lock.idle_minutes, locked, keepAwake)
 
@@ -78,15 +71,6 @@ Singleton {
         target: Quickshell
         property: "watchFiles"
         value: !root.locked
-    }
-
-    // two monitors, so that an inhibitor (a video playing) starting during the
-    // warning still holds the lock off
-    IdleMonitor {
-        id: warnMonitor
-        enabled: root.idleEnabled
-        timeout: root.times.warnAfter
-        respectInhibitors: true
     }
 
     IdleMonitor {
