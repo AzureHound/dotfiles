@@ -135,7 +135,7 @@ update *input:
 # update the pinned brew sources
 [group('dev')]
 [no-exit-message]
-update-pins *targets:
+update-pins +targets:
     nix run {{ flake }}#update-pins -- {{ targets }}
 
 # push to the mirrors

@@ -1,6 +1,7 @@
 {
   lib,
   writeShellApplication,
+  curl,
   jq,
   gnused,
   gawk,
@@ -14,6 +15,7 @@ writeShellApplication {
   name = "update-pins";
 
   runtimeInputs = [
+    curl
     jq
     gnused
     gawk
@@ -26,7 +28,7 @@ writeShellApplication {
   text = builtins.readFile ./update-pins.sh;
 
   meta = {
-    description = "Update the pinned brew sources";
+    description = "Update pinned sources";
     license = lib.licenses.eupl12;
     mainProgram = "update-pins";
   };

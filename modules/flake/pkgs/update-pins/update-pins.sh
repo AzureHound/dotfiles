@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 
 usage() {
-  echo "usage: update-pins [brew]..." >&2
+  echo "usage: update-pins <brew|longshot>..." >&2
   exit 2
 }
 
 FLAKE_ROOT="${FLAKE:-$(git rev-parse --show-toplevel)}"
 
 BREW_FILE="$FLAKE_ROOT/modules/darwin/brew/default.nix"
+LONGSHOT_FILE="$FLAKE_ROOT/home/eden/pkgs/longshot.nix"
 
 # shellcheck disable=SC2329
 prefetch_github() {
@@ -100,6 +101,47 @@ update_brew() {
   return "$rc"
 }
 
+# shellcheck disable=SC2329
+update_longshot() {
+  local tag version current url hash
+
+  tag=$(curl -fsSL "https://git.magicbean.dev/api/v1/repos/MagicBeanDev/LongshotLauncher/releases/latest" | jq -r .tag_name) || {
+    echo "longshot: failed to query the latest release" >&2
+    return 1
+  }
+  version="${tag#v}"
+  [[ $version =~ ^[0-9A-Za-z._-]+$ ]] || {
+    echo "longshot: unexpected version '$version'" >&2
+    return 1
+  }
+  current=$(sed -n 's/.*version = "\(.*\)";.*/\1/p' "$LONGSHOT_FILE") || {
+    echo "longshot: failed to read current pin" >&2
+    return 1
+  }
+  if [ "$version" = "$current" ]; then
+    echo "longshot: up to date ($version)"
+    return 0
+  fi
+
+  url="https://git.magicbean.dev/MagicBeanDev/LongshotLauncher/releases/download/v${version}/LongshotLauncher-v${version}-linux-x64.AppImage"
+  hash=$(nix store prefetch-file --json "$url" | jq -r .hash) || {
+    echo "longshot: prefetch failed for $version" >&2
+    return 1
+  }
+  is_sri "$hash" || {
+    echo "longshot: unexpected hash '$hash'" >&2
+    return 1
+  }
+  sed -i \
+    -e "s|version = \".*\";|version = \"$version\";|" \
+    -e "s|hash = \".*\";|hash = \"$hash\";|" \
+    "$LONGSHOT_FILE" || {
+    echo "longshot: failed to edit $LONGSHOT_FILE" >&2
+    return 1
+  }
+  echo "longshot: $current -> $version"
+}
+
 failed=0
 
 run_target() {
@@ -112,13 +154,13 @@ run_target() {
 main() {
   local -a targets=("$@")
   if [ ${#targets[@]} -eq 0 ]; then
-    targets=(brew)
+    usage
   fi
 
   local t
   for t in "${targets[@]}"; do
     case "$t" in
-    brew) run_target "$t" ;;
+    brew | longshot) run_target "$t" ;;
     *) usage ;;
     esac
   done
