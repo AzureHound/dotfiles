@@ -52,10 +52,11 @@ local window_rules = {
     float = true,
   },
   {
-    match = { title = "^(?i).*bitwarden.*$" },
+    match = { class = "^(.*([Ff]irefox|zen).*)$", title = "^(?i).*bitwarden.*$" },
     float = true,
-    size = "1278 812",
-    move = "321 134",
+    no_anim = true,
+    size = "1208 751",
+    move = "356 165",
   },
 
   -- Workspaces
