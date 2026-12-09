@@ -15,7 +15,7 @@ PREVIEW_TEXT="ABCDEFGHIJKLM\nNOPQRSTUVWXYZ\nabcdefghijklm\nnopqrstuvwxyz\n123456
 show_help() {
   printf "%s" "\
 usage: fontpreview [-h] [--font-size \"FONT_SIZE\"] [--bg-color \"BG_COLOR\"] 
-                   [--fg-color \"FG_COLOR\"] [--preview-text \"PREVIEW_TEXT\"]
+                   [--fg-color \"FG_COLOR\"] [--preview-text \"PREVIEW_TEXT\"] [DIR]
 
 ▗▄▄▄▖ ▗▄▖ ▗▖  ▗▖▗▄▄▄▖    ▗▄▄▖ ▗▄▄▖ ▗▄▄▄▖▗▖  ▗▖▗▄▄▄▖▗▄▄▄▖▗▖ ▗▖
 ▐▌   ▐▌ ▐▌▐▛▚▖▐▌  █      ▐▌ ▐▌▐▌ ▐▌▐▌   ▐▌  ▐▌  █  ▐▌   ▐▌ ▐▌
@@ -76,11 +76,20 @@ main() {
   [[ $FONTPREVIEW_FG_COLOR != "" ]] && FG_COLOR=$FONTPREVIEW_FG_COLOR
   [[ $FONTPREVIEW_PREVIEW_TEXT != "" ]] && PREVIEW_TEXT=$FONTPREVIEW_PREVIEW_TEXT
 
-  magick -list font |
-    awk -F: '/^[ ]*Font: /{print substr($NF,2)}' |
-    fzf --prompt="$SEARCH_PROMPT" \
-      --preview='bash -c "preview_font {}"' \
-      --preview-window=right:60%
+  if [[ -n "$1" && ! -d "$1" ]]; then
+    echo "error: '$1' is not a directory" >&2
+    exit 1
+  fi
+
+  {
+    if [[ -n "$1" ]]; then
+      find "$1" -type f \( -iname "*.ttf" -o -iname "*.otf" -o -iname "*.ttc" -o -iname "*.woff" -o -iname "*.woff2" \)
+    else
+      magick -list font | awk -F: '/^[ ]*Font: /{print substr($NF,2)}'
+    fi
+  } | fzf --prompt="$SEARCH_PROMPT" \
+    --preview='bash -c "preview_font {}"' \
+    --preview-window=right:60%
 }
 
 options=$(getopt -o h --long font-size:,bg-color:,fg-color:,preview-text:,version,help -- "$@")
@@ -120,4 +129,4 @@ while true; do
   shift
 done
 
-main
+main "$1"
