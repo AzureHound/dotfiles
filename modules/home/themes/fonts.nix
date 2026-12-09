@@ -154,6 +154,9 @@ in
     home.packages = optionals pkgs.stdenv.hostPlatform.isLinux (
       with inputs.apple-fonts.packages.${pkgs.stdenv.hostPlatform.system};
       [
+        sf-pro
+        sf-compact
+        sf-mono
         sf-pro-nerd
         sf-mono-nerd
       ]

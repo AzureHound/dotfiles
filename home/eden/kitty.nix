@@ -16,10 +16,10 @@ in
       shellIntegration.mode = "no-cursor";
 
       settings = {
-        font_family = "family='JetBrainsMono Nerd Font' style=Regular";
-        bold_font = "family='JetBrainsMono Nerd Font' style=SemiBold";
-        italic_font = "family='JetBrainsMono Nerd Font' style=Italic";
-        bold_italic_font = "family='JetBrainsMono Nerd Font' style='SemiBold Italic'";
+        font_family = "family='${config.pixel.style.fonts.name}' style=Regular";
+        bold_font = "family='${config.pixel.style.fonts.name}' style=SemiBold";
+        italic_font = "family='${config.pixel.style.fonts.name}' style=Italic";
+        bold_italic_font = "family='${config.pixel.style.fonts.name}' style='SemiBold Italic'";
         font_size = "12.9";
         modify_font = "cell_height 116%";
 
@@ -137,8 +137,7 @@ in
 
         "kitty_mod+p" =
           "launch --type=background --cwd=current sh -c 'swaymsg exec \"xdg-open .\"; swaymsg \"[con_id=\\\"$KITTY_WINDOW_ID\\\"] floating enable, move position center, resize set 60ppt 60ppt\"'";
-        "kitty_mod+/" =
-          "launch --location=hsplit --allow-remote-control kitty +kitten search.py @active-kitty-window-id";
+        "kitty_mod+/" = "launch --location=hsplit --allow-remote-control kitty +kitten search.py @active-kitty-window-id";
         "kitty_mod+x" = "launch --type=background --cwd=current sh -c 'zeditor $(pwd)'";
         "kitty_mod+y" = "launch --type=overlay-main --cwd=current yazi";
 

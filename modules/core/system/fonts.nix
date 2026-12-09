@@ -42,6 +42,7 @@ in
         twemoji-color-font
 
         maple-mono.truetype
+        ioskeley-mono.nf
       ]
 
       ++ (with pkgs.nerd-fonts; [

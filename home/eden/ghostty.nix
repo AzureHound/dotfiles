@@ -19,7 +19,7 @@ in
       # background-blur = 20;
 
       adjust-cell-height = "20%";
-      font-family = mkIf isDarwin config.pixel.style.fonts.name;
+      font-family = config.pixel.style.fonts.name;
       font-size = mkIf isDarwin 19;
 
       window-padding-x = "5,5";
