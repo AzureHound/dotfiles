@@ -93,7 +93,7 @@ const schema = [
   {
     name: "gaming", title: "Gaming", icon: "applications-games-symbolic", group: "Desktop",
     entries: [
-      { key: "ignore", group: "Library", label: "Ignored games", type: "list",
+      { key: "blacklist", group: "Library", label: "Muted games", type: "list",
         default: [] },
     ]
   },

@@ -59,7 +59,7 @@ Scope {
 
         Components.BigPictureMode {
             model: {
-                const ignored = new Set((Settings.gaming.ignore ?? []).map(s => s.toLowerCase()));
+                const ignored = new Set((Settings.gaming.blacklist ?? []).map(s => s.toLowerCase()));
                 const visible = root.gamesList.filter(g => !ignored.has(g.searchText));
                 const q = query.trim().toLowerCase();
                 return q === "" ? visible : visible.filter(g => g.searchText.includes(q));

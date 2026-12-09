@@ -60,5 +60,5 @@ editor = "picker"
 notify = true
 
 [gaming]
-# Ignored games
-ignore = ["Lossless Scaling", "Ubisoft Connect Services"]
+# Muted games
+blacklist = ["Lossless Scaling", "Ubisoft Connect Services"]
