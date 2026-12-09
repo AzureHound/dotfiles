@@ -111,6 +111,10 @@ Scope {
             Rectangle {
                 anchors.fill: parent
                 color: Qt.rgba(0, 0, 0, 0.35)
+
+                HoverHandler {
+                    cursorShape: Qt.BlankCursor
+                }
             }
 
             LoginPrompt {
