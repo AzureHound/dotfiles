@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 
 {
   programs.foot = {
@@ -6,8 +6,8 @@
 
     settings = {
       main = {
-        font = "JetBrainsMono Nerd Font:size=12.9, Noto Color Emoji:size=12.9";
-        # font = "Maple Mono:size=13, Noto Color Emoji:size=13";
+        font = "${config.pixel.style.fonts.mono-nerd}:size=12.9, Noto Color Emoji:size=12.9";
+        # font = "${config.pixel.style.fonts.monospace}:size=13, Noto Color Emoji:size=13";
         # font-size-adjustment = 0.5;
 
         term = "xterm-256color";

@@ -12,7 +12,7 @@
       border-radius = 5;
       default-timeout = 8000;
       ignore-timeout = 0;
-      font = "Maple Mono 12";
+      font = "${config.pixel.style.fonts.monospace} 12";
 
       background-color = "#24273a";
       text-color = "#cad3f5";

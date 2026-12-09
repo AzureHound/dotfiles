@@ -46,7 +46,7 @@ in
             milliseconds = 1000;
           };
         };
-        buffer_font_family = "JetBrainsMono Nerd Font";
+        buffer_font_family = config.pixel.style.fonts.mono-nerd;
         buffer_font_size = 17.0;
         calls = {
           mute_on_join = true;
@@ -146,7 +146,7 @@ in
           breadcrumbs = false;
           quick_actions = false;
         };
-        ui_font_family = "Maple Mono";
+        ui_font_family = config.pixel.style.fonts.monospace;
         ui_font_size = 18.0;
         vim_mode = true;
       };

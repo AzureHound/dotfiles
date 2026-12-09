@@ -1,6 +1,7 @@
 {
   pkgs,
   name,
+  config,
   inputs,
   ...
 }:
@@ -38,9 +39,9 @@ in
         "browser.download.folderList" = 2;
         "browser.download.useDownloadDir" = true;
         "datareporting.healthreport.uploadEnabled" = false;
-        "font.name.monospace.x-western" = "JetBrainsMono Nerd Font";
-        "font.name.sans-serif.x-western" = "Josefin Sans";
-        "font.name.serif.x-western" = "Josefin Sans";
+        "font.name.monospace.x-western" = config.pixel.style.fonts.mono-nerd;
+        "font.name.sans-serif.x-western" = config.pixel.style.fonts.name;
+        "font.name.serif.x-western" = config.pixel.style.fonts.name;
         "layout.css.always_underline_links" = true;
         "mail.SpellCheckBeforeSend" = true;
         "mail.citation_color" = "#8aadf4";

@@ -40,7 +40,7 @@ in
       guioptions = "";
       render-loading = false;
 
-      font = "Maple Mono 10.5";
+      font = "${config.pixel.style.fonts.monospace} 10.5";
 
       selection-clipboard = "clipboard";
       window-title-page = true;

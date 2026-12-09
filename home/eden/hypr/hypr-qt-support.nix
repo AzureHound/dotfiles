@@ -9,9 +9,9 @@
         style = "kvantum-dark";
         icon_theme = "Catppuccin-SE";
         color_scheme = "Catppuccin-Macchiato";
-        font = "Josefin Sans";
+        font = config.pixel.style.fonts.name;
         font_size = 12;
-        font_fixed = "JetBrainsMono Nerd Font";
+        font_fixed = config.pixel.style.fonts.mono-nerd;
         font_fixed_size = 12;
       };
 

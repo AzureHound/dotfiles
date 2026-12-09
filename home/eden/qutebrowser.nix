@@ -53,18 +53,18 @@ in
 
       fonts = {
         default_size = "12pt";
-        default_family = "JetBrainsMono Nerd Font";
-        downloads = "12pt JetBrainsMono Nerd Font";
-        completion.entry = "12pt JetBrainsMono Nerd Font";
-        messages.info = "12pt JetBrainsMono Nerd Font";
-        messages.error = "12pt JetBrainsMono Nerd Font";
-        messages.warning = "12pt JetBrainsMono Nerd Font";
-        prompts = "12pt JetBrainsMono Nerd Font";
-        statusbar = "12pt JetBrainsMono Nerd Font";
+        default_family = config.pixel.style.fonts.mono-nerd;
+        downloads = "12pt ${config.pixel.style.fonts.mono-nerd}";
+        completion.entry = "12pt ${config.pixel.style.fonts.mono-nerd}";
+        messages.info = "12pt ${config.pixel.style.fonts.mono-nerd}";
+        messages.error = "12pt ${config.pixel.style.fonts.mono-nerd}";
+        messages.warning = "12pt ${config.pixel.style.fonts.mono-nerd}";
+        prompts = "12pt ${config.pixel.style.fonts.mono-nerd}";
+        statusbar = "12pt ${config.pixel.style.fonts.mono-nerd}";
         web.family = {
-          sans_serif = "Josefin Sans";
-          serif = "Josefin Sans";
-          fixed = "JetBrainsMono Nerd Font";
+          sans_serif = config.pixel.style.fonts.name;
+          serif = config.pixel.style.fonts.name;
+          fixed = config.pixel.style.fonts.mono-nerd;
         };
       };
 
@@ -120,7 +120,7 @@ in
   xdg.configFile = mkIf config.programs.qutebrowser.enable {
     "qutebrowser/styles/fonts.css".text = ''
       * {
-        font-family: "Josefin Sans" !important;
+        font-family: "${config.pixel.style.fonts.name}" !important;
       }
 
       code,
@@ -128,7 +128,7 @@ in
       tt,
       kbd,
       samp {
-        font-family: "JetBrainsMono Nerd Font" !important;
+        font-family: "${config.pixel.style.fonts.mono-nerd}" !important;
       }
     '';
   };

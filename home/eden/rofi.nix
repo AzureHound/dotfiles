@@ -20,7 +20,7 @@ in
       theme = "~/.config/rofi/style.rasi";
 
       settings = {
-        font = "JetBrainsMono Nerd Font 10";
+        font = "${config.pixel.style.fonts.mono-nerd} 10";
         terminal = "rofi-sensible-terminal";
 
         modes = "drun,run,filebrowser";

@@ -273,9 +273,9 @@ in
           newElementCount = 4;
         };
         "browser.urlbar.suggest.clipboard" = false;
-        "font.name.monospace.x-western" = "JetBrainsMono Nerd Font";
-        "font.name.sans-serif.x-western" = "Josefin Sans";
-        "font.name.serif.x-western" = "Josefin Sans";
+        "font.name.monospace.x-western" = config.pixel.style.fonts.mono-nerd;
+        "font.name.sans-serif.x-western" = config.pixel.style.fonts.name;
+        "font.name.serif.x-western" = config.pixel.style.fonts.name;
         "full-screen-api.warning.timeout" = 0;
         "gfx.webrender.all" = true;
         "identity.fxaccounts.account.device.name" = "${osConfig.networking.hostName}";

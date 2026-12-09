@@ -16,10 +16,10 @@ in
       shellIntegration.mode = "no-cursor";
 
       settings = {
-        font_family = "family='${config.pixel.style.fonts.name}' style=Regular";
-        bold_font = "family='${config.pixel.style.fonts.name}' style=SemiBold";
-        italic_font = "family='${config.pixel.style.fonts.name}' style=Italic";
-        bold_italic_font = "family='${config.pixel.style.fonts.name}' style='SemiBold Italic'";
+        font_family = "family='${config.pixel.style.fonts.mono-nerd}' style=Regular";
+        bold_font = "family='${config.pixel.style.fonts.mono-nerd}' style=SemiBold";
+        italic_font = "family='${config.pixel.style.fonts.mono-nerd}' style=Italic";
+        bold_italic_font = "family='${config.pixel.style.fonts.mono-nerd}' style='SemiBold Italic'";
         font_size = "12.9";
         modify_font = "cell_height 116%";
 

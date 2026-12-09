@@ -33,7 +33,7 @@
       };
 
       font = {
-        family = "Josefin Sans";
+        family = config.pixel.style.fonts.name;
         style = "Regular";
       };
 

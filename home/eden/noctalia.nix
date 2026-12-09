@@ -234,7 +234,7 @@ in
             card_borders = false;
             corner_radius_scale = 2.0;
             external_ip_enabled = true;
-            font_family = "JetBrainsMono Nerd Font";
+            font_family = config.pixel.style.fonts.mono-nerd;
             polkit_agent = true;
             popup_shadows = false;
             screen_time_enabled = true;

@@ -41,7 +41,7 @@ in
         # OSD
         osd-bar = "yes";
         # osd-scale= "0.5";
-        osd-font = "Maple Mono";
+        osd-font = config.pixel.style.fonts.monospace;
         osd-font-size = 35;
         term-osd-bar = "yes";
 
@@ -90,7 +90,7 @@ in
         sid = "no";
         blend-subtitles = "yes";
         sub-scale = 1;
-        sub-font = "JetBrainsMono Nerd Font";
+        sub-font = config.pixel.style.fonts.mono-nerd;
         # sub-font-size= 45;
 
         # ANTI-RINGING

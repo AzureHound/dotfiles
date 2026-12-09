@@ -31,11 +31,6 @@ in
       default = "Josefin Sans";
     };
 
-    monospace = mkOption {
-      type = str;
-      default = "Maple Mono";
-    };
-
     italic = mkOption {
       type = str;
       default = "Josefin Sans Italic";
@@ -49,6 +44,16 @@ in
     bold-italic = mkOption {
       type = str;
       default = "Josefin Sans Bold Italic";
+    };
+
+    monospace = mkOption {
+      type = str;
+      default = "Maple Mono";
+    };
+
+    mono-nerd = mkOption {
+      type = str;
+      default = "JetBrainsMono Nerd Font";
     };
 
     package = mkOption {

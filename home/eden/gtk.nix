@@ -48,7 +48,7 @@ in
       };
 
       font = {
-        name = "Josefin Sans";
+        name = config.pixel.style.fonts.name;
         inherit (cfg.fonts) size;
       };
 

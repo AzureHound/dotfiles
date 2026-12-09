@@ -8,7 +8,7 @@
       image = "~/Developer/Wallpapers/flowers.png";
       # image= "~/.config/swaylock/wallpaper";
       scaling = "fill";
-      font = "JetBrainsMono Nerd Font";
+      font = config.pixel.style.fonts.mono-nerd;
       font-size = 60;
 
       indicator-caps-lock = true;
