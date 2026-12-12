@@ -118,7 +118,7 @@ PanelWindow {
                         }
                         verticalAlignment: TextInput.AlignVCenter
                         color: "#cad3f5"
-                        font.family: Theme.monoFontFamily
+                        font.family: Theme.fonts.mono
                         font.pixelSize: 14
                         clip: true
                         focus: true
