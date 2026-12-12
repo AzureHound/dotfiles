@@ -247,10 +247,10 @@ local window_rules = {
 
 local layer_rules = {
   {
-    match = { namespace = "osd|polkit|powermenu|recording-indicator|screenshot|screenshot-editor|selection|wallpicker" },
+    match = { namespace = "neru-overlay|osd|polkit|powermenu|recording-indicator|screenshot|screenshot-editor|selection|wallpicker" },
     animation = "fade",
   },
-  { match = { namespace = "hyprpicker|neru-overlay|selection|settings|steam" }, no_anim = true },
+  { match = { namespace = "hyprpicker|selection|settings|steam" }, no_anim = true },
   {
     match = { namespace = "game-launcher|launcher|windows" },
     animation = "default",
