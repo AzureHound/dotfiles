@@ -63,6 +63,7 @@
     # distrobox
     discord
     # easyeffects
+    field-monitor
     hyprpicker
     # hyprpolkitagent
     liquidctl
