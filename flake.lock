@@ -191,6 +191,26 @@
         "type": "github"
       }
     },
+    "drift": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797001842,
+        "narHash": "sha256-KCMAJaty2tHsjGcTP90UIggneHclOpQkrhlncyCJEdQ=",
+        "owner": "CutWire-Studios",
+        "repo": "Drift",
+        "rev": "ee43e9a6bc34e755e7822af4d44efaf89c5c1f38",
+        "type": "github"
+      },
+      "original": {
+        "owner": "CutWire-Studios",
+        "repo": "Drift",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -895,6 +915,7 @@
         "catppuccin": "catppuccin",
         "darwin": "darwin",
         "disko": "disko",
+        "drift": "drift",
         "home-manager": "home-manager",
         "homebrew": "homebrew",
         "hyprland": "hyprland",

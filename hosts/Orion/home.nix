@@ -16,6 +16,7 @@
         # editing.enable = true;
         listening.enable = true;
         # streaming.enable = true;
+        videoediting.enable = true;
         watching.enable = true;
       };
     };

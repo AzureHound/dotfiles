@@ -3,6 +3,7 @@
   pkgs,
   mkpkg,
   config,
+  inputs,
   ...
 }:
 
@@ -142,6 +143,15 @@ in
       gimp
       inkscape
       rapidraw
+    ]
+
+    ++ optionals (cfg.media.videoediting.enable && isLinux) [
+      (inputs.drift.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace src/qml/Theme.qml \
+            --replace-fail 'ThemeManager.fontFamily || _interRegular.name || "sans-serif"' '"Josefin Sans"'
+        '';
+      }))
     ]
 
     ++ optionals cfg.media.watching.enable [

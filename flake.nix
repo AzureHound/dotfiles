@@ -85,6 +85,11 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    drift = {
+      url = "github:CutWire-Studios/Drift";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     neru = {
       type = "github";
       owner = "y3owk1n";
