@@ -36,6 +36,7 @@ in
       # poetry
       # postgresql
       # scc
+      sshfs
       # sqlite
       tack
       # tldx
