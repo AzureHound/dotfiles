@@ -269,7 +269,7 @@ PanelWindow {
                 Layout.fillWidth: true
                 verticalAlignment: TextInput.AlignVCenter
                 color: "#cad3f5"
-                font.family: Theme.monoFontFamily
+                font.family: Theme.fonts.mono
                 font.pixelSize: 12
                 clip: true
                 onTextChanged: win.query = text
