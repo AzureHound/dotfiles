@@ -80,7 +80,7 @@
     wl-freeze
 
     ## games
-    amethyst-mod-manager
+    # amethyst-mod-manager
     # cemu
     # dolphin-emu
     # eden
