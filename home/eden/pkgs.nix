@@ -80,6 +80,8 @@ in
       ticker
       ueberzugpp
       # vhs
+
+      inputs.mddog.packages.${pkgs.stdenv.hostPlatform.system}.default
     ]
 
     ++ optionals (cfg.graphical.enable && isLinux) [

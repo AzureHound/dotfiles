@@ -1,0 +1,50 @@
+theme = "catppuccin-macchiato.css"
+copy_on_select = false
+line_numbers = false
+callouts = "github"
+open_links = "auto"
+# link_click = "Cmd-click"
+open_command = ["open"]
+max_width = 100
+window_title = "{file}"
+
+[file_list]
+extensions = ["md", "markdown", "qmd"]
+
+[file_list.preview]
+position = "right"
+size = "50%"
+narrow_columns = 120
+narrow_position = "bottom"
+show_by_default = true
+
+[keys]
+line_down = ["Down", "j", "Ctrl-e"]
+line_up = ["Up", "k", "Ctrl-y"]
+half_down = ["d", "Ctrl-d"]
+half_up = ["u", "Ctrl-u"]
+screen_down = ["Space", "PgDn"]
+screen_up = ["PgUp", "Ctrl-b"]
+top = ["gg", "Home"]
+bottom = ["G", "End"]
+scroll_left = ["Left", "h"]
+scroll_right = ["Right", "l"]
+back = ["Backspace", "Ctrl-o"]
+find = ["/", "Ctrl-f"]
+next_match = ["n"]
+prev_match = ["N"]
+toggle_toc = ["t", "Ctrl-t"]
+next_section = ["J", "]]"]
+prev_section = ["K", "[["]
+toc_down = ["D"]
+toc_up = ["U"]
+file_picker = ["Ctrl-p"]
+edit = ["e"]
+copy_source = ["c"]
+link_labels = ["f"]
+toggle_wrap = ["w"]
+toggle_gutter = ["L"]
+theme_picker = ["T"]
+reload = ["r"]
+help = ["?"]
+quit = ["q"]

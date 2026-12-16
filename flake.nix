@@ -97,6 +97,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    mddog = {
+      type = "github";
+      owner = "qu8n";
+      repo = "mddog";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     jelly = {
       type = "github";
       owner = "AzureHound";

@@ -9,6 +9,8 @@ show_symlink = true
 scrolloff = 5
 
 [preview]
+max_height = 4000
+max_width = 4000
 wrap = "yes"
 
 [input]
@@ -38,6 +40,7 @@ text = [
 ]
 
 document = [
+  { run = 'mdd %s1', block = true, desc = "mdd", for = "unix" },
   { run = 'xdg-open %s1', orphan = true, desc = "xdg-open", for = "linux" },
   { run = 'zathura %s1', orphan = true, desc = "zathura", for = "linux" },
   { run = 'libreoffice %s1', orphan = true, desc = "libreoffice", for = "linux" },
@@ -67,6 +70,8 @@ fallback = [
 rules = [
   { mime = "inode/directory", use = "folder" },
 
+  { url = "*.md", use = "document" },
+  { url = "*.markdown", use = "document" },
   { mime = "text/*", use = "text" },
   { mime = "image/*", use = "image" },
   { mime = "video/*", use = "video" },
@@ -109,7 +114,8 @@ prepend_preloaders = [
 prepend_previewers = [
   { url = "*/", run = "eza-preview" },
 
-  { url = "*.md", run = "glow" },
+  { url = "*.md", run = "mddog" },
+  { url = "*.markdown", run = "mddog" },
 
   { mime = "application/subrip", run = "mediainfo" },
   { mime = "{audio,video,image}/*", run = "mediainfo" },

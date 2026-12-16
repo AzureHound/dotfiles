@@ -11,8 +11,8 @@
     ./harpoon.nix
     ./img-clip.nix
     ./log-highlight-nvim.nix
-    ./markdown-preview.nix
     ./maximizer.nix
+    ./mddog.nix
     ./mini.nix
     ./obsidian.nix
     # ./package-info.nix

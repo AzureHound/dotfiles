@@ -218,12 +218,12 @@ mgr.prepend_keymap = [
     "*",
   ], run = "plugin eza-preview toggle-hidden", desc = "Toggle hidden files" },
 
-  # glow
+  # mdd
   { on = [
-    "<C-e>",
+    "]",
   ], run = "seek 5" },
   { on = [
-    "<C-y>",
+    "[",
   ], run = "seek -5" },
 
   { on = [

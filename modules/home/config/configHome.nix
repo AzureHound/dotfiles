@@ -28,6 +28,7 @@ in
       xdg.configFile = mkCfgLink (
         [
           "goread"
+          "mddog"
           "presenterm"
           "silicon"
           "ticker"

@@ -50,13 +50,6 @@ in
           hash = "sha256-fgv7iNqx/4EMIcRGmXYY7Y+9/O+nZKeZtsbi0NQPCbw=";
         };
 
-        glow = pkgs.fetchFromGitHub {
-          owner = "AzureHound";
-          repo = "glow.yazi";
-          rev = "main";
-          hash = "sha256-i4SfBdKtjVJS04H75tC5P2LaMyxaSFy7D98oRpq1n0w=";
-        };
-
         ouch = pkgs.fetchFromGitHub {
           owner = "ndtoan96";
           repo = "ouch.yazi";
@@ -79,6 +72,7 @@ in
           "flavors"
           "init.lua"
           "keymap.toml"
+          "plugins/mddog.yazi"
           "theme.toml"
           "yazi.toml"
         ]

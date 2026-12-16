@@ -171,7 +171,7 @@
       alias -s html=open
       alias -s json=jless
       alias -s log=bat
-      alias -s md=glow
+      alias -s md=mdd
       alias -s mov=open
       alias -s mp4=open
       alias -s png=open

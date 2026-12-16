@@ -29,7 +29,6 @@
     ./ghostty.nix
     ./git.nix
     ./glab.nix
-    ./glow.nix
     ./gtk.nix
     ./hypr
     # ./hx.nix
