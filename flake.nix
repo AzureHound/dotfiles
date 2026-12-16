@@ -86,7 +86,9 @@
     };
 
     drift = {
-      url = "github:CutWire-Studios/Drift";
+      type = "github";
+      owner = "CutWire-Studios";
+      repo = "Drift";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
