@@ -1,5 +1,6 @@
 {
   lib,
+  name,
   config,
   inputs,
   ...
@@ -161,7 +162,7 @@ in
               "wipe"
               "zoom"
             ];
-            wallpaper = "/home/eden/Developer/Wallpapers/flowers.png";
+            wallpaper = "/home/${name}/Developer/Wallpapers/flowers.png";
           };
 
           lockscreen_widgets = {
@@ -229,7 +230,7 @@ in
           };
 
           shell = {
-            avatar_path = "/home/eden/.face";
+            avatar_path = "/home/${name}/.face";
             button_borders = false;
             card_borders = false;
             corner_radius_scale = 2.0;
@@ -271,15 +272,15 @@ in
           };
 
           wallpaper = {
-            directory = "/home/eden/Developer/Wallpapers";
+            directory = "/home/${name}/Developer/Wallpapers";
             transition = [
               "disc"
               "fade"
               "pixel"
             ];
             transition_on_startup = true;
-            default.path = "/home/eden/Developer/Wallpapers/flower-garden.png";
-            # monitors."eDP-1".path = "/home/eden/Developer/Wallpapers/architecture.jpg";
+            default.path = "/home/${name}/Developer/Wallpapers/flower-garden.png";
+            # monitors."eDP-1".path = "/home/${name}/Developer/Wallpapers/architecture.jpg";
           };
 
           widget = {
