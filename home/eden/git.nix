@@ -2,6 +2,7 @@
   lib,
   self,
   pkgs,
+  name,
   config,
   mkCfgLink,
   ...
@@ -202,6 +203,13 @@ in
             mnemonicPrefix = true;
             renames = "copies";
             submodule = "log";
+          };
+
+          filter = {
+            wallpaper = {
+              clean = ''sed -E 's|^(wallpaper = ".*/Wallpapers/)[^"]*(".*)|\1glass-red-abstract.png\2|' '';
+              smudge = "cat";
+            };
           };
 
           blame = {

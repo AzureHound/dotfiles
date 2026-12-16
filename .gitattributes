@@ -3,3 +3,6 @@ flake.lock -diff
 
 # age
 *.age -text -diff
+
+# quickshell
+config/configHome/quickshell/settings.toml filter=wallpaper
