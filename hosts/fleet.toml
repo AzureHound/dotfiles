@@ -45,6 +45,9 @@ class = "darwin"
 graphical.enable = true
 workstation.enable = true
 
+# [Newton.system]
+# networking.nfs.enable = true
+
 [Notebook.profiles]
 graphical.enable = true
 workstation.enable = true
@@ -60,9 +63,12 @@ webcam = true
 [Notebook.system]
 boot = { loader = "systemd-boot", silent = true }
 bluetooth.enable = true
-networking.tailscale.enable = true
 printing.enable = true
 security.binaries.enable = true
+
+[Notebook.system.networking]
+nfs.enable = true
+tailscale.enable = true
 
 # [Notebook.services]
 # filebrowser.enable = true
@@ -93,8 +99,11 @@ boot = { loader = "systemd-boot", silent = true }
 bluetooth.enable = true
 containers.enable = true
 emulation.enable = true
-networking.useRouterDns = true
 virtualization = { enable = true, windows.enable = true }
+
+[Orion.system.networking]
+nfs.enable = true
+useRouterDns = true
 
 [Orion.system.security]
 auditd.enable = true

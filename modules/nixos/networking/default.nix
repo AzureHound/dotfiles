@@ -13,6 +13,7 @@ in
     ./firewall.nix
     ./fleet.nix
     ./networkmgr.nix
+    ./nfs.nix
     ./openssh.nix
     ./optimise.nix
     ./relay.nix
