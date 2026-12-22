@@ -14,9 +14,7 @@ in
     programs.zed-editor = {
       enable = true;
 
-      extraPackages = with pkgs; [
-        qt6.qtdeclarative
-      ];
+      extraPackages = with pkgs; [ qt6.qtdeclarative ];
 
       extensions = [
         "autocorrect"
