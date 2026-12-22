@@ -32,7 +32,6 @@ in
         settings = {
           idiomatic_version_file_enable_tools = [ "node" ];
 
-          always_keep_download = false;
           always_keep_install = false;
 
           minimum_release_age = "2d";
