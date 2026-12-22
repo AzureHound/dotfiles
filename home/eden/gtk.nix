@@ -102,7 +102,7 @@ in
     xdg = {
       configFile = mkCfgLink [
         "gtk-3.0/bookmarks"
-        "gtk-4.0/servers"
+        # "gtk-4.0/servers"
       ];
 
       systemDirs.data = [ "${schema}/share/gsettings-schemas/${schema.name}" ];
