@@ -71,6 +71,7 @@ in
       # otree
       # pokemon-colorscripts-mac
       presenterm
+      mkpkg.packet
       # scrcpy
       serpl
       silicon

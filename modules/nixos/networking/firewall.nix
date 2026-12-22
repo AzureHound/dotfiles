@@ -15,7 +15,7 @@ in
       firewall = {
         enable = true;
 
-        allowedTCPPorts = [ ];
+        allowedTCPPorts = [ 9300 ];
         allowedUDPPorts = [ ];
 
         allowedTCPPortRanges = [ ];

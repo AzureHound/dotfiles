@@ -98,6 +98,7 @@ monitors.DP-1 = { res = "2560x1440", hz = 120, position = "0x0", scale = "1.33",
 boot = { loader = "systemd-boot", silent = true }
 bluetooth.enable = true
 containers.enable = true
+discovery.enable = true
 emulation.enable = true
 virtualization = { enable = true, windows.enable = true }
 

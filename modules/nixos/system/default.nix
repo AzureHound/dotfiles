@@ -1,5 +1,6 @@
 {
   imports = [
+    ./discovery.nix
     ./displayManager.nix
     ./earlyoom.nix
     ./firmware.nix
