@@ -14,7 +14,7 @@ in
     containers.xeno = {
       autoStart = true;
       privateNetwork = true;
-      macvlans = [ "enp7s0" ];
+      macvlans = [ "enp10s0" ];
 
       config = {
         environment.systemPackages = with pkgs; [
@@ -30,7 +30,7 @@ in
         };
 
         networking = {
-          interfaces."mv-enp7s0".ipv4.addresses = [
+          interfaces."mv-enp10s0".ipv4.addresses = [
             {
               address = "10.10.0.20";
               prefixLength = 24;
