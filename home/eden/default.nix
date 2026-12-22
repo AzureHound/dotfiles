@@ -31,7 +31,7 @@
     ./glab.nix
     ./gtk.nix
     ./hypr
-    # ./hx.nix
+    ./hx.nix
     ./impala.nix
     ./jankyborders.nix
     ./jelly.nix
