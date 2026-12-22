@@ -47,7 +47,7 @@ in
       set runtimepath+=${config.xdg.configHome}/vim/after
 
       set packpath^=${config.xdg.dataHome}/vim,${config.xdg.configHome}/vim
-      set packpath+=${config.xdg.configHome}/vim/after,${config.xdg.dataHome}/vim/after
+      set packpath+=${config.xdg.dataHome}/vim/after,${config.xdg.configHome}/vim/after
 
       let &viminfofile = "${config.xdg.stateHome}/vim/viminfo"
 
