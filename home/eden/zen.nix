@@ -102,7 +102,6 @@ in
       spacesForce = true;
       spaces = {
         "1" = {
-          id = "b1d18fdb-7282-4fb7-8539-437ecca47616";
           name = "Personal";
           icon = "🧑‍💻";
           container = 1;
@@ -123,7 +122,6 @@ in
           };
         };
         "2" = {
-          id = "5f4690d4-7cc1-4623-8ea2-2934bcfde905";
           name = "Code";
           icon = "🐍";
           container = 2;
@@ -144,7 +142,6 @@ in
           };
         };
         "3" = {
-          id = "d0f16db3-fcfe-4d76-82f2-01e2ceda8b0d";
           name = "Social";
           icon = "⌛";
           container = 3;
@@ -165,7 +162,6 @@ in
           };
         };
         "4" = {
-          id = "b6558ed9-db04-4e7a-bdeb-1983f1e1b8a4";
           name = "Selfhost";
           icon = "🧩";
           container = 4;
