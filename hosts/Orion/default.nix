@@ -34,11 +34,21 @@
       ];
     };
 
-    tmpfiles.settings."games" = {
-      "/mnt/games".d = {
-        mode = "0755";
-        user = name;
-        group = "users";
+    tmpfiles.settings = {
+      "games" = {
+        "/mnt/games".d = {
+          mode = "0755";
+          user = name;
+          group = "users";
+        };
+      };
+
+      "legion" = {
+        "/mnt/Legion".d = {
+          mode = "0755";
+          user = name;
+          group = "users";
+        };
       };
     };
   };
