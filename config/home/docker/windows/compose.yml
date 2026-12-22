@@ -18,7 +18,7 @@ services:
       # MANUAL: "Y"
       DEBUG: "Y"
     volumes:
-      - ./os:/storage
+      - os:/storage
       - /home/eden/Sync/Win11_x64.iso:/boot.iso # 26300_9457
       - ./autounattend.xml:/custom.xml
       # - ./oem:/oem
@@ -39,6 +39,10 @@ services:
       - lan
     stop_grace_period: 2m
     restart: unless-stopped
+
+volumes:
+  os:
+    name: windows-storage
 
 networks:
   lan:
