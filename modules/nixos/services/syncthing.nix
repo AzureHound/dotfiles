@@ -54,7 +54,7 @@ in
 
           devices = {
             "Legion" = {
-              id = "J2DKG2E-EZRXZFZ-X75VFH7-GNPFODV-LA3UC34-4NZWDPY-Q4CD4UC-AYAKWAZ";
+              id = "QWA2BCO-EGLMTRT-DUCP4HU-5CU2ER5-ZFVOAMW-NIXRMJ3-DDESHWB-MGIREAS";
             };
             "Newton" = {
               id = "7TPLOEI-JKZYIZH-3VBV2QJ-F4I6FS2-R4HSJKT-TI35WTX-XWWUW7L-DBQXFAU";
@@ -73,7 +73,6 @@ in
               path = "${home}/Music";
               devices = [
                 "Legion"
-                # "Newton"
                 "Notebook"
                 "Orion"
               ];
@@ -87,7 +86,7 @@ in
               path = "${home}/Obsidian";
               devices = [
                 "Legion"
-                # "Newton"
+                "Newton"
                 "Notebook"
                 "Orion"
               ];
@@ -101,7 +100,7 @@ in
               path = "${home}/Sync";
               devices = [
                 "Legion"
-                # "Newton"
+                "Newton"
                 "Notebook"
                 "Orion"
               ];
