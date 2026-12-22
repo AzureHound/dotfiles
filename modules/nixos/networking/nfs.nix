@@ -6,6 +6,8 @@
 }:
 
 let
+  NAS = "10.10.0.5";
+
   nfsOpts = [
     "nfsvers=4.2"
     "rsize=65536"
@@ -18,12 +20,18 @@ let
     "x-systemd.idle-timeout=600"
   ];
 
+  mkMount = ip: export: {
+    device = "${ip}:${export}";
+    fsType = "nfs";
+    options = nfsOpts;
+  };
+
   cfg = config.pixel.system.networking.nfs;
 in
 
 {
   options.pixel.system.networking.nfs = {
-    enable = lib.mkEnableOption "NFS client mounts";
+    enable = lib.mkEnableOption "NFS mounts";
   };
 
   config = lib.mkIf cfg.enable {
@@ -31,22 +39,9 @@ in
       "d /mnt/nfs 0755 ${name} users -"
     ];
 
-    fileSystems."/mnt/nfs/Legion" = {
-      device = "10.10.0.4:/";
-      fsType = "nfs";
-      options = nfsOpts;
-    };
-
-    fileSystems."/mnt/nfs/Cloud" = {
-      device = "10.10.0.5:/mnt/Volume/Cloud";
-      fsType = "nfs";
-      options = nfsOpts;
-    };
-
-    fileSystems."/mnt/nfs/Media" = {
-      device = "10.10.0.5:/mnt/Volume/Media";
-      fsType = "nfs";
-      options = nfsOpts;
+    fileSystems = {
+      "/mnt/nfs/Cloud" = mkMount NAS "/mnt/Volume/Cloud";
+      "/mnt/nfs/Media" = mkMount NAS "/mnt/Volume/Media";
     };
   };
 }
