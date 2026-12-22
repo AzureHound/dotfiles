@@ -43,6 +43,7 @@ in
       # usage
       # uv
       # virtualenv
+      wakatime-cli
       whois
       # yarn
     ];

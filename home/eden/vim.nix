@@ -20,6 +20,7 @@ in
       vim-gitgutter
       vim-tmux-navigator
       vim-wayland-clipboard
+      vim-wakatime
     ];
 
     settings = {

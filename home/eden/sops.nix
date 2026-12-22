@@ -2,6 +2,7 @@
 
 let
   inherit (config.xdg) configHome;
+  inherit (config.home) homeDirectory;
 in
 
 {
@@ -15,5 +16,9 @@ in
     };
 
     # nix-auth-tokens = { };
+
+    wakapi = {
+      path = homeDirectory + "/.wakatime.cfg";
+    };
   };
 }

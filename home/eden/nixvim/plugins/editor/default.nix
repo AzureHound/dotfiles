@@ -23,5 +23,6 @@
     ./todo-comments.nix
     ./trouble.nix
     ./ts-comments.nix
+    ./wakapi.nix
   ];
 }
