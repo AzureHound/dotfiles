@@ -17,6 +17,9 @@
       accent = "blue";
 
       sources = if (osConfig ? catppuccin) then osConfig.catppuccin.sources else config.catppuccin.sources;
+
+      # FIXME: catppuccin/nix ignores programs.foliate.enable
+      foliate.enable = false;
     };
   };
 }
