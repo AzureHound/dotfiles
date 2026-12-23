@@ -8,7 +8,10 @@
 {
   imports = [
     inputs.disko.nixosModules.disko
+    inputs.mz0380.nixosModules.default
   ];
+
+  hardware.mz0380.enable = true;
 
   boot.loader.systemd-boot.consoleMode = "max";
 

@@ -89,7 +89,7 @@ in
     # low-latency C-states & is the correct driver on modern Intel.
 
     # enable IOMMU for devices used in passthrough & provide better host performance
-    "iommu=pt"
+    # "iommu=pt"
 
     # disable usb autosuspend
     "usbcore.autosuspend=-1"

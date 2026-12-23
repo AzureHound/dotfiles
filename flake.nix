@@ -63,6 +63,13 @@
       inputs.hyprland.follows = "hyprland";
     };
 
+    mz0380 = {
+      type = "github";
+      owner = "Wolffyx";
+      repo = "hd60pro-linux-driver";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     noctalia = {
       type = "github";
       owner = "noctalia-dev";

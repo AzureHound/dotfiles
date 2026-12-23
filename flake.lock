@@ -791,16 +791,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797111626,
-        "narHash": "sha256-EzpsBwMVnIg90M1jTHx7AuOHK2jIwvr3fHXBiv3onfY=",
-        "owner": "Aetherion28",
-        "repo": "Elgato-HD-60-Pro-Linux-Driver",
-        "rev": "0c10de26cef436474cd1a2c77d119c5eaa51186a",
+        "lastModified": 1795251157,
+        "narHash": "sha256-9eJBNHQmOaJ3GciyYeI2l4/i8hFapgM8TKsTiVNtK88=",
+        "owner": "Wolffyx",
+        "repo": "hd60pro-linux-driver",
+        "rev": "a7bd99c7070f00cfc602f911e268f4793d9211dc",
         "type": "github"
       },
       "original": {
-        "owner": "Aetherion28",
-        "repo": "Elgato-HD-60-Pro-Linux-Driver",
+        "owner": "Wolffyx",
+        "repo": "hd60pro-linux-driver",
         "type": "github"
       }
     },
