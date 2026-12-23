@@ -23,13 +23,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # nixos-raspberrypi = {
-    #   type = "github";
-    #   owner = "nvmd";
-    #   repo = "nixos-raspberrypi";
-    #   ref = "main";
-    # };
-
     disko = {
       type = "github";
       owner = "nix-community";
