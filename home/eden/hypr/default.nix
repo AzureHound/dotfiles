@@ -67,9 +67,9 @@ in
 
       configType = "lua";
       extraConfig = ''
-        -- local kb = "${keyboard}"
-        -- local editor = "${defaults.editor}"
-        -- local terminal = "${defaults.terminal}"
+        local kb = "${keyboard}"
+        local editor = "${defaults.editor}"
+        local terminal = "${defaults.terminal}"
 
         monitors = ${toLua { } monitorList}
 
