@@ -33,12 +33,6 @@ cd /run/current-system/sw/share/applications/
 cd /etc/profiles/per-user/$USER/share/applications/
 ```
 
-# ISO
-
-```sh
-nix build ".#nixosConfigurations.Nyx.config.system.build.isoImage"
-```
-
 # NixOS Anywhere
 
 ```sh
