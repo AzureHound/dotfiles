@@ -59,8 +59,6 @@ in
     ./homepage.nix
     ./immich.nix
     ./jellyfin
-    ./karakeep.nix
-    ./microbin.nix
     ./navidrome.nix
     # ./nixbot.nix
     ./nginx.nix
@@ -74,7 +72,6 @@ in
     ./radicale.nix
     ./redis.nix
     # ./rsync.nix # TODO:
-    ./samba.nix
     ./searx.nix
     ./slskd.nix
     ./sonarr.nix
