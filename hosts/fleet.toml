@@ -92,6 +92,7 @@ capabilities = { bluetooth = true, tpm = true }
 monitors.DP-1 = { res = "2560x1440", hz = 120, position = "0x0", scale = "1.33", bitdepth = 10, cm = "hdr", sdrbrightness = "1.2", sdrsaturation = "1.0" }
 
 [Orion.system]
+# boot.secureBoot = true
 boot = { loader = "systemd-boot", silent = true }
 bluetooth.enable = true
 containers.enable = true
