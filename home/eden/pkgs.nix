@@ -12,6 +12,9 @@ let
   inherit (pkgs.stdenv.hostPlatform) isLinux;
 
   cfg = config.pixel.profiles;
+  sys = pkgs.stdenv.hostPlatform.system;
+
+  flakePkg = name: inputs.${name}.packages.${sys}.default;
 in
 
 {
@@ -43,48 +46,52 @@ in
       zip
     ]
 
-    ++ optionals cfg.graphical.enable [
-      asciinema
-      # basalt
-      calcure
-      mkpkg.cbonsai
-      chafa
-      circumflex
-      croc
-      # dipc
-      duf
-      exiftool
-      ffmpeg
-      # figlet
-      ghostscript
-      goread
-      # kanata
-      # keepassxc
-      libsixel
-      links2
-      mailsy
-      # mame-tools
-      # mouseless
-      nodejs
-      # noxdir
-      # obsidian
-      # otree
-      # pokemon-colorscripts-mac
-      presenterm
-      mkpkg.packet
-      # scrcpy
-      serpl
-      silicon
-      socat
-      spotdl
-      # tgpt
-      ticker
-      ueberzugpp
-      # vhs
+    ++ optionals cfg.graphical.enable (
+      [
+        asciinema
+        # basalt
+        calcure
+        mkpkg.cbonsai
+        chafa
+        circumflex
+        croc
+        # dipc
+        duf
+        exiftool
+        ffmpeg
+        # figlet
+        ghostscript
+        goread
         mkpkg.hastty
+        # kanata
+        # keepassxc
+        libsixel
+        links2
+        mailsy
+        # mame-tools
+        # mouseless
+        nodejs
+        # noxdir
+        # obsidian
+        # otree
+        # pokemon-colorscripts-mac
+        presenterm
+        mkpkg.packet
+        # scrcpy
+        serpl
+        silicon
+        socat
+        # spotdl
+        # tgpt
+        ticker
+        ueberzugpp
+        # vhs
+      ]
 
-      inputs.mddog.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ]
+      ++ map flakePkg [
+        "mddog"
+      ]
+    )
 
     ++ optionals (cfg.graphical.enable && isLinux) [
       # android-file-transfer
@@ -150,7 +157,7 @@ in
     ]
 
     ++ optionals (cfg.media.videoediting.enable && isLinux) [
-      (inputs.drift.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+      ((flakePkg "drift").overrideAttrs (old: {
         postPatch = (old.postPatch or "") + ''
           substituteInPlace src/qml/Theme.qml \
             --replace-fail 'ThemeManager.fontFamily || _interRegular.name || "sans-serif"' '"Josefin Sans"'
