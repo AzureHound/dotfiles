@@ -1,6 +1,12 @@
-{ lib, ... }:
+{
+  lib,
+  pkgs,
+  config,
+  ...
+}:
 
 let
+  inherit (lib.modules) mkIf;
   inherit (lib.options) mkOption;
   inherit (lib) types;
 in
@@ -21,5 +27,9 @@ in
       ]
     );
     default = null;
+  };
+
+  config = mkIf (config.pixel.device.gpu != null) {
+    environment.systemPackages = with pkgs; [ nvtop ];
   };
 }
