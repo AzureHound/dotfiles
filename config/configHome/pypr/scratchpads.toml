@@ -82,7 +82,7 @@ lazy = true
 
 [scratchpads.ha]
 animation = ""
-command = "[term] Homeassistant hastty"
+command = "[term] Homeassistant ha"
 class = "Homeassistant"
 size = "73% 77%"
 unfocus = "hide"

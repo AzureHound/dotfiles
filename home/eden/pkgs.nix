@@ -81,6 +81,7 @@ in
       ticker
       ueberzugpp
       # vhs
+        mkpkg.hastty
 
       inputs.mddog.packages.${pkgs.stdenv.hostPlatform.system}.default
     ]
