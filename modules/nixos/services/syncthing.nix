@@ -68,18 +68,18 @@ in
           };
 
           folders = {
-            "Music" = {
-              id = "music";
-              path = "${home}/Music";
-              devices = [
-                "Legion"
-                "Notebook"
-                "Orion"
-              ];
-              ignorePerms = false;
-              ignorePatterns = [ "(?d).DS_Store" ];
-              maxConflicts = 0;
-            };
+            # "Music" = {
+            #   id = "music";
+            #   path = "${home}/Music";
+            #   devices = [
+            #     "Legion"
+            #     "Notebook"
+            #     "Orion"
+            #   ];
+            #   ignorePerms = false;
+            #   ignorePatterns = [ "(?d).DS_Store" ];
+            #   maxConflicts = 0;
+            # };
 
             "Obsidian" = {
               id = "obsidian";
