@@ -14,22 +14,24 @@ let
 in
 
 {
-  config = mkIf (pkgs.stdenv.hostPlatform.isLinux && config.pixel.profiles.media.listening.enable) {
-    programs.rmpc = {
-      enable = true;
+  config =
+    mkIf (pkgs.stdenv.hostPlatform.isLinux && config.programs.sway.enable && config.pixel.profiles.media.listening.enable)
+      {
+        programs.rmpc = {
+          enable = true;
 
-      config = builtins.readFile "${cfg}/config.ron";
-    };
+          config = builtins.readFile "${cfg}/config.ron";
+        };
 
-    xdg = {
-      configFile = mkCfgLink [ "rmpc/themes" ];
+        xdg = {
+          configFile = mkCfgLink [ "rmpc/themes" ];
 
-      desktopEntries = {
-        rmpc = {
-          name = "rmpc";
-          noDisplay = true;
+          desktopEntries = {
+            rmpc = {
+              name = "rmpc";
+              noDisplay = true;
+            };
+          };
         };
       };
-    };
-  };
 }
