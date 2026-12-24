@@ -66,7 +66,7 @@ in
       };
 
       "Zero" = {
-        User = "eyes";
+        User = "root";
         HostName = "192.168.29.10";
       };
     };
