@@ -14,6 +14,7 @@ in
     services = {
       mpd = {
         enable = true;
+        # musicDirectory = "/mnt/nfs/sounds";
 
         extraConfig = ''
           auto_update "yes"
@@ -43,7 +44,5 @@ in
     };
 
     home.packages = with pkgs; [ mpc ];
-
-    xdg.configFile."mpd/mpd.conf".text = config.services.mpd.generatedConfig;
   };
 }
