@@ -39,19 +39,6 @@ in
       };
 
       folders = lib.filterAttrs (_: v: builtins.elem hostname v.devices) {
-        # "Music" = {
-        #   id = "music";
-        #   path = "${home}/Music";
-        #   devices = [
-        #     "Legion"
-        #     "Notebook"
-        #     "Orion"
-        #   ];
-        #   ignorePerms = false;
-        #   ignorePatterns = [ "(?d).DS_Store" ];
-        #   maxConflicts = 0;
-        # };
-
         "Obsidian" = {
           id = "obsidian";
           path = "${home}/Obsidian";
