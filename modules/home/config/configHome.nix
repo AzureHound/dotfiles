@@ -27,6 +27,7 @@ in
     (mkIf config.pixel.profiles.graphical.enable {
       xdg.configFile = mkCfgLink (
         [
+          "calcure"
           "goread"
           "mddog"
           "presenterm"
