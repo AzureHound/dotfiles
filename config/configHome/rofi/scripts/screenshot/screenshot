@@ -20,7 +20,18 @@ output=""
 window=""
 folder=""
 
-selected="$(echo -e "$region\n$output\n$window\n$folder" | rofi -dmenu -theme "${theme}")"
+selected="$(echo -e "$region\n$output\n$window\n$folder" | rofi -dmenu -kb-accept-entry "Return,KP_Enter,space" -theme "${theme}")"
+exit_code=$?
+
+case $exit_code in
+10) selected="$region" ;;
+11) selected="$output" ;;
+12) selected="$window" ;;
+13) selected="$folder" ;;
+0) ;;
+*) exit 0 ;;
+esac
+
 case $selected in
 $region)
   $command -m region
