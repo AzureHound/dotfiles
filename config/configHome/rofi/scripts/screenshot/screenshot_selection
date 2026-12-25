@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
 
 screenshots_dir="$HOME/Pictures/screenshots"
-theme="$HOME/.config/rofi/scripts/wallpaper/style.rasi"
+theme="$HOME/.config/rofi/scripts/screenshot/style.rasi"
 
 build_theme() {
   rows=$1
   cols=$2
   icon_size=$3
 
-  echo "element{orientation:vertical;}element-text{horizontal-align:0.5;}element-icon{size:$icon_size.0000em;}listview{lines:$rows;columns:$cols;}"
+  echo "window{width:96%;height:92%;}element{orientation:vertical;}element-text{enabled:false;horizontal-align:0.5;}element-icon{background-color:transparent;size:$icon_size.0000em;}listview{lines:$rows;columns:$cols;fixed-height:false;}"
 }
 
-rofi_cmd="rofi -dmenu -i -show-icons -theme-str $(build_theme 5 4 10) -theme ${theme}"
+rofi_cmd=(rofi -dmenu -i -show-icons -theme-str "$(build_theme 3 6 9)" -theme "$theme")
 
 choice=$(
   find "$screenshots_dir" -maxdepth 1 -type f -printf '%T@ %f\n' |
     sort -rn | cut -d' ' -f2- |
     while IFS= read -r A; do printf '%s\0icon\x1f%s/%s\n' "$A" "$screenshots_dir" "$A"; done |
-    $rofi_cmd
+    "${rofi_cmd[@]}"
 )
 
 if [ -z "$choice" ]; then
@@ -26,9 +26,7 @@ fi
 
 screenshot="$screenshots_dir/$choice"
 
-if qs ipc call screenshot edit "$screenshot" 2>/dev/null; then
-  :
-elif command -v satty &>/dev/null; then
+if command -v satty &>/dev/null; then
   satty -f "$screenshot"
 else
   xdg-open "$screenshot"
