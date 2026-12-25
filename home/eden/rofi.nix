@@ -102,7 +102,7 @@ in
       };
     };
 
-    xdg.configFile = mkIf config.programs.sway.enable (
+    xdg.configFile = mkIf config.programs.rofi.enable (
       mkCfgLink (
         map (f: "rofi/${f}") [
           "style.rasi"

@@ -2,7 +2,7 @@
 
 {
   programs.satty = {
-    inherit (config.programs.sway) enable;
+    inherit (config.programs.rofi) enable;
 
     settings = {
       general = {
