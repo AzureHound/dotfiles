@@ -1,5 +1,4 @@
 # [Legion]
-# arch = "aarch64"
 # ipv4 = "10.10.0.4"
 
 # [Legion.profiles]
