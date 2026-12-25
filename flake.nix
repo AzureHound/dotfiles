@@ -1,19 +1,10 @@
 {
-  description = "dotfiles";
-
   outputs = inputs: import ./modules/flake inputs;
 
   inputs = {
     # https://nix.dev/manual/nix/stable/protocols/tarball-fetcher#lockable-http-tarball-protocol
     # http://web.archive.org/web/20250806225139/https://nix.dev/manual/nix/2.28/protocols/tarball-fetcher#lockable-http-tarball-protocol
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
-
-    home-manager = {
-      type = "github";
-      owner = "nix-community";
-      repo = "home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 
     darwin = {
       type = "github";
@@ -37,9 +28,23 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    home-manager = {
+      type = "github";
+      owner = "nix-community";
+      repo = "home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     autoaspm = {
       type = "git";
       url = "https://git.notthebe.ee/notthebee/AutoASPM";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    mz0380 = {
+      type = "github";
+      owner = "Wolffyx";
+      repo = "hd60pro-linux-driver";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -56,13 +61,6 @@
       inputs.hyprland.follows = "hyprland";
     };
 
-    mz0380 = {
-      type = "github";
-      owner = "Wolffyx";
-      repo = "hd60pro-linux-driver";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     noctalia = {
       type = "github";
       owner = "noctalia-dev";
@@ -70,10 +68,24 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    neru = {
+      type = "github";
+      owner = "y3owk1n";
+      repo = "neru";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nixvim = {
       type = "github";
       owner = "nix-community";
       repo = "nixvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    mddog = {
+      type = "github";
+      owner = "qu8n";
+      repo = "mddog";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -89,20 +101,6 @@
       type = "github";
       owner = "CutWire-Studios";
       repo = "Drift";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    neru = {
-      type = "github";
-      owner = "y3owk1n";
-      repo = "neru";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    mddog = {
-      type = "github";
-      owner = "qu8n";
-      repo = "mddog";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
