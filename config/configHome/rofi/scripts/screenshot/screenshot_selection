@@ -14,8 +14,9 @@ build_theme() {
 rofi_cmd="rofi -dmenu -i -show-icons -theme-str $(build_theme 5 4 10) -theme ${theme}"
 
 choice=$(
-  ls -t --escape "$screenshots_dir" -p | grep -v / |
-    while read A; do echo -en "$A\x00icon\x1f$screenshots_dir/$A\n"; done |
+  find "$screenshots_dir" -maxdepth 1 -type f -printf '%T@ %f\n' |
+    sort -rn | cut -d' ' -f2- |
+    while IFS= read -r A; do printf '%s\0icon\x1f%s/%s\n' "$A" "$screenshots_dir" "$A"; done |
     $rofi_cmd
 )
 

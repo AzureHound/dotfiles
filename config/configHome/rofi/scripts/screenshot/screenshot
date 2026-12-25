@@ -32,17 +32,17 @@ case $exit_code in
 *) exit 0 ;;
 esac
 
-case $selected in
-$region)
+case "$selected" in
+"$region")
   $command -m region
   ;;
-$output)
+"$output")
   $command -m output
   ;;
-$window)
+"$window")
   $command -m window
   ;;
-$folder)
-  $HOME/.config/rofi/scripts/screenshot/screenshot_selection
+"$folder")
+  "$HOME/.config/rofi/scripts/screenshot/screenshot_selection"
   ;;
 esac
