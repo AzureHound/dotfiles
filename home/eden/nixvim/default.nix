@@ -25,9 +25,12 @@ in
   };
 
   xdg.desktopEntries = mkIf pkgs.stdenv.hostPlatform.isLinux {
-    nvim = {
+    "org.neovim.nvim" = {
       name = "Neovim wrapper";
       noDisplay = true;
+      settings = {
+        Hidden = "true";
+      };
     };
   };
 }
