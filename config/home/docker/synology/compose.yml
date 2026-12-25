@@ -12,11 +12,15 @@ services:
     ports:
       - 5000:5000
     volumes:
-      - ./dsm:/storage
+      - dsm:/storage
     restart: unless-stopped
     stop_grace_period: 2m
     networks:
       - lan
+
+volumes:
+  dsm:
+    name: dsm-storage
 
 networks:
   lan:

@@ -5,10 +5,14 @@ services:
     tty: true
     stdin_open: true
     volumes:
-      - ./home:/root
+      - ubuntu:/root
     restart: always
     networks:
       - lan
+
+volumes:
+  ubuntu:
+    name: ubuntu-storage
 
 networks:
   lan:

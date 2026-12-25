@@ -6,12 +6,16 @@ services:
     ports:
       - 8000:80
     volumes:
-      - ./umbrel:/data
+      - umbrel:/data
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
     stop_grace_period: 1m
     networks:
       - lan
+
+volumes:
+  umbrel:
+    name: umbrel-storage
 
 networks:
   lan:
