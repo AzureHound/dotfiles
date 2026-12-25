@@ -62,13 +62,13 @@ case "$chosen" in
 "$suspend")
   mpc -q pause
   systemctl hibernate
-  if [[ "$XDG_CURRENT_DESKTOP" == "Hyprland" ]]; then hyprlock; else swaylock; fi
+  swaylock
   ;;
 "$logout")
-  if [[ "$XDG_CURRENT_DESKTOP" == "Hyprland" ]]; then hyprctl dispatch exit; else swaymsg exit; fi
+  swaymsg exit
   ;;
 "$lock")
   # pkill -f "kitty --class Screensaver"
-  if [[ "$XDG_CURRENT_DESKTOP" == "Hyprland" ]]; then hyprlock; else swaylock; fi
+  swaylock
   ;;
 esac
