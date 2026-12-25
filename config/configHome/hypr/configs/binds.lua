@@ -151,7 +151,7 @@ local binds = {
   { hyper .. " + N", hl.dsp.exec_cmd(vars.pypr .. " toggle neovim") },
   { hyper .. " + O", hl.dsp.exec_cmd(vars.pypr .. " toggle obsidian") },
   { hyper .. " + P", hl.dsp.exec_cmd(vars.pypr .. " toggle pomodoro") },
-  { hyper .. " + S", hl.dsp.exec_cmd(vars.pypr .. " toggle sounds") },
+  -- { hyper .. " + S", hl.dsp.exec_cmd(vars.pypr .. " toggle sounds") },
   { hyper .. " + T", hl.dsp.exec_cmd(vars.pypr .. " toggle todo") },
   { hyper .. " + W", hl.dsp.exec_cmd(vars.pypr .. " toggle weather") },
   { hyper .. " + V", hl.dsp.exec_cmd(vars.pypr .. " toggle vim") },
