@@ -1,6 +1,5 @@
 {
   pkgs,
-  mkpkg,
   mkCfgLink,
   mkScptLink,
   ...
@@ -84,8 +83,8 @@
     # cemu
     # dolphin-emu
     # eden
-    mkpkg.greenlight
-    mkpkg.longshot
+    greenlight-stream
+    longshot
     # pcsx2
     # rpcs3
     # shadps4

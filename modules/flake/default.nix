@@ -19,13 +19,20 @@ let
       overlays = [
         inputs.millennium.overlays.default
         inputs.neru.overlays.default
+
+        (
+          final: prev:
+          import ./pkgs {
+            pkgs = prev;
+            inherit inputs;
+          }
+        )
         (final: prev: {
           neru = prev.neru.overrideAttrs (old: {
             doInstallCheck = false;
           });
         })
       ];
-
     }
   );
 

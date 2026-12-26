@@ -1,9 +1,24 @@
 { pkgs, inputs, ... }:
 
-removeAttrs (pkgs.lib.customisation.makeScope pkgs.newScope (self: {
-  inherit inputs;
+removeAttrs (pkgs.lib.customisation.makeScope pkgs.newScope (
+  self:
 
-  mushroom-strategy = self.callPackage ./mushroom-strategy/pkg.nix { };
+  let
+    pkg = file: self.callPackage file { };
+  in
 
-  update-pins = self.callPackage ./update-pins/pkg.nix { };
-})) [ "inputs" ]
+  {
+    inherit inputs;
+
+    banana-cursor = pkg ./banana-cursor.nix;
+    cbonsai = pkg ./cbonsai.nix;
+    exiv2-thumbnailer = pkg ./exiv2-thumbnailer.nix;
+    hastty = pkg ./hastty.nix;
+    longshot = pkg ./longshot.nix;
+    mechsim = pkg ./mechsim.nix;
+    mushroom-strategy = pkg ./mushroom-strategy.nix;
+    packet = pkg ./packet.nix;
+
+    update-pins = pkg ./update-pins/pkg.nix;
+  }
+)) [ "inputs" ]

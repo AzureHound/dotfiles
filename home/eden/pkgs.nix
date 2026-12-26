@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  mkpkg,
   config,
   inputs,
   ...
@@ -51,7 +50,7 @@ in
         asciinema
         # basalt
         calcure
-        mkpkg.cbonsai
+        cbonsai
         chafa
         circumflex
         croc
@@ -62,7 +61,7 @@ in
         # figlet
         ghostscript
         goread
-        mkpkg.hastty
+        hastty
         # kanata
         # keepassxc
         libsixel
@@ -76,7 +75,6 @@ in
         # otree
         # pokemon-colorscripts-mac
         presenterm
-        mkpkg.packet
         # scrcpy
         serpl
         silicon
@@ -118,10 +116,10 @@ in
       lowfi
       # lsp-plugins
       # minivmac
-      mkpkg.mechsim
+      mechsim
       nautilus
       # nautilus-python
-      # packet
+      packet
       # pika-backup
       # pipeline
       # plocate

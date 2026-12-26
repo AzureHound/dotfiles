@@ -43,8 +43,6 @@ in
         self
         self'
         ;
-
-      mkpkg = import ./${name}/pkgs { inherit pkgs; };
     };
 
     sharedModules = [ (self + /modules/home) ];
