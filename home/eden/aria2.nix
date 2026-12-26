@@ -3,6 +3,7 @@
 {
   programs.aria2 = {
     inherit (config.pixel.profiles.workstation) enable;
+
     systemd.enable = true;
 
     settings = {

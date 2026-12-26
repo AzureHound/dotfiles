@@ -2,7 +2,6 @@
   lib,
   self,
   pkgs,
-  name,
   config,
   mkCfgLink,
   ...

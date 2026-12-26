@@ -24,6 +24,7 @@
   programs = {
     # chromium.enable = true;
     # fish.enable = true;
+    # gallery-dl.enable = true;
     hyprland.enable = true;
     kitty.enable = true;
     # libreoffice.enable = true;

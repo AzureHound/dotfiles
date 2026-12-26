@@ -11,108 +11,106 @@ let
 in
 
 {
-  config = mkIf (pkgs.stdenv.hostPlatform.isLinux && config.pixel.profiles.graphical.enable) {
-    programs.rofi = {
-      inherit (config.programs.sway) enable;
+  config =
+    mkIf (pkgs.stdenv.hostPlatform.isLinux && config.pixel.profiles.graphical.enable && config.programs.rofi.enable)
+      {
+        programs.rofi = {
+          package = pkgs.rofi;
 
-      package = pkgs.rofi;
+          theme = "~/.config/rofi/style.rasi";
 
-      theme = "~/.config/rofi/style.rasi";
+          settings = {
+            font = "${config.pixel.style.fonts.mono-nerd} 10";
+            terminal = "rofi-sensible-terminal";
 
-      settings = {
-        font = "${config.pixel.style.fonts.mono-nerd} 10";
-        terminal = "rofi-sensible-terminal";
+            modes = "drun,run,filebrowser";
+            case-sensitive = false;
+            cycle = false;
+            filter = "";
+            scroll-method = 0;
+            normalize-match = true;
+            show-icons = true;
+            icon-theme = "Adwaita";
+            steal-focus = false;
+            hover-select = true;
 
-        modes = "drun,run,filebrowser";
-        case-sensitive = false;
-        cycle = false;
-        filter = "";
-        scroll-method = 0;
-        normalize-match = true;
-        show-icons = true;
-        icon-theme = "Adwaita";
-        steal-focus = false;
-        hover-select = true;
+            kb-row-up = "Control+k,Up";
+            kb-row-down = "Control+j,Down";
+            kb-accept-entry = "Return,KP_Enter";
+            kb-remove-to-eol = "";
 
-        kb-row-up = "Control+k,Up";
-        kb-row-down = "Control+j,Down";
-        kb-accept-entry = "Return,KP_Enter";
-        kb-remove-to-eol = "";
+            matching = "normal";
+            tokenize = true;
 
-        matching = "normal";
-        tokenize = true;
+            ssh-client = "ssh";
+            ssh-command = "{terminal} -e {ssh-client} {host} [-p {port}]";
+            parse-hosts = true;
+            parse-known-hosts = true;
 
-        ssh-client = "ssh";
-        ssh-command = "{terminal} -e {ssh-client} {host} [-p {port}]";
-        parse-hosts = true;
-        parse-known-hosts = true;
+            drun-categories = "";
+            drun-match-fields = "name,generic,exec,categories,keywords";
+            drun-display-format = "{name} [<span weight='light' size='small'><i>({generic})</i></span>]";
+            drun-show-actions = false;
+            drun-url-launcher = "xdg-open";
+            drun-use-desktop-cache = false;
+            drun-reload-desktop-cache = false;
 
-        drun-categories = "";
-        drun-match-fields = "name,generic,exec,categories,keywords";
-        drun-display-format = "{name} [<span weight='light' size='small'><i>({generic})</i></span>]";
-        drun-show-actions = false;
-        drun-url-launcher = "xdg-open";
-        drun-use-desktop-cache = false;
-        drun-reload-desktop-cache = false;
+            "drun" = {
+              parse-user = true;
+              parse-system = true;
+            };
 
-        "drun" = {
-          parse-user = true;
-          parse-system = true;
+            run-command = "{cmd}";
+            run-list-command = "";
+            run-shell-command = "{terminal} -e {cmd}";
+
+            "run,drun" = {
+              fallback-icon = "application-x-addon";
+            };
+
+            window-match-fields = "title,class,role,name,desktop";
+            window-command = "wmctrl -i -R {window}";
+            window-format = "{w} - {c} - {t:0}";
+            window-thumbnail = false;
+
+            disable-history = true;
+            sorting-method = "fzf";
+            max-history-size = 25;
+
+            display-window = "Windows";
+            display-windowcd = "Window CD";
+            display-run = "Run";
+            display-ssh = "SSH";
+            display-drun = "Apps";
+            display-combi = "Combi";
+            display-keys = "Keys";
+            display-filebrowser = "Files";
+
+            sort = false;
+            threads = 0;
+            click-to-exit = true;
+
+            "filebrowser" = {
+              directories-first = true;
+              sorting-method = "name";
+            };
+
+            "timeout" = {
+              action = "kb-cancel";
+              delay = 0;
+            };
+          };
         };
 
-        run-command = "{cmd}";
-        run-list-command = "";
-        run-shell-command = "{terminal} -e {cmd}";
+        xdg.configFile = mkCfgLink (
+          map (f: "rofi/${f}") [
+            "style.rasi"
+            "theme"
+            "scripts"
+          ]
+        );
 
-        "run,drun" = {
-          fallback-icon = "application-x-addon";
-        };
-
-        window-match-fields = "title,class,role,name,desktop";
-        window-command = "wmctrl -i -R {window}";
-        window-format = "{w} - {c} - {t:0}";
-        window-thumbnail = false;
-
-        disable-history = true;
-        sorting-method = "fzf";
-        max-history-size = 25;
-
-        display-window = "Windows";
-        display-windowcd = "Window CD";
-        display-run = "Run";
-        display-ssh = "SSH";
-        display-drun = "Apps";
-        display-combi = "Combi";
-        display-keys = "Keys";
-        display-filebrowser = "Files";
-
-        sort = false;
-        threads = 0;
-        click-to-exit = true;
-
-        "filebrowser" = {
-          directories-first = true;
-          sorting-method = "name";
-        };
-
-        "timeout" = {
-          action = "kb-cancel";
-          delay = 0;
-        };
+        # Theme
+        catppuccin.rofi.enable = false;
       };
-    };
-
-    xdg.configFile = mkIf config.programs.rofi.enable (
-      mkCfgLink (
-        map (f: "rofi/${f}") [
-          "style.rasi"
-          "theme"
-          "scripts"
-        ]
-      )
-    );
-
-    # Theme
-    catppuccin.rofi.enable = false;
-  };
 }

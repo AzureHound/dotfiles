@@ -1,9 +1,8 @@
-{ pkgs, config, ... }:
+{ config, ... }:
 
 {
   services.wlsunset = {
-    enable =
-      pkgs.stdenv.hostPlatform.isLinux && config.pixel.profiles.graphical.enable && !config.services.hyprsunset.enable;
+    inherit (config.programs.sway) enable;
 
     latitude = 23.83;
     longitude = 91.28;

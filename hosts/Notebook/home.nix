@@ -33,6 +33,7 @@ in
     # libreoffice.enable = true;
     # noctalia.enable = true;
     qutebrowser.enable = true;
+    rofi.enable = true;
     rmpc.enable = true;
     sway.enable = true;
     thunderbird.enable = true;

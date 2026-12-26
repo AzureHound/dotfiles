@@ -1,6 +1,5 @@
 {
   pkgs,
-  mkpkg,
   config,
   ...
 }:
@@ -9,7 +8,7 @@
   home.pointerCursor = {
     enable = pkgs.stdenv.hostPlatform.isLinux && config.pixel.profiles.graphical.enable;
 
-    package = mkpkg.banana-cursor;
+    package = pkgs.banana-cursor;
     name = "Banana-Catppuccin-Macchiato";
     # package = pkgs.bibata-cursors;
     # name = "Bibata-Modern-Ice";

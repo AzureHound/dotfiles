@@ -10,7 +10,7 @@ let
 in
 
 {
-  config = mkIf config.pixel.profiles.development.enable {
+  config = mkIf (config.pixel.profiles.development.enable && config.programs.git.enable) {
     sops = {
       secrets.gl = { };
 

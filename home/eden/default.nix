@@ -15,7 +15,6 @@
     ./direnv.nix
     ./editorconfig.nix
     ./espanso.nix
-    ./eviv2-thumbnailer.nix
     ./eza.nix
     ./fastfetch.nix
     ./fd.nix
@@ -51,7 +50,6 @@
     ./mise.nix
     ./mpd.nix
     ./mpv.nix
-    ./mpvpaper.nix
     ./neomutt.nix
     ./neru.nix
     ./nix-your-shell.nix
@@ -69,6 +67,7 @@
     # ./qt.nix
     ./quickshell
     ./qutebrowser.nix
+    ./raw-thumbnailer.nix
     ./rg.nix
     ./rmpc.nix
     ./rnnoise.nix

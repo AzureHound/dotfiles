@@ -13,7 +13,7 @@ in
 {
   imports = [ inputs.pi-catppuccin.homeManagerModules.default ];
 
-  config = mkIf config.pixel.profiles.graphical.enable {
+  config = mkIf config.pixel.profiles.development.enable {
     programs = {
       pi-coding-agent = {
         enable = true;
