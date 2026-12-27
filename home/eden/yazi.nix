@@ -40,14 +40,14 @@ in
           owner = "ahkohd";
           repo = "eza-preview.yazi";
           rev = "main";
-          hash = "sha256-8isGaJSVu7R76hKfGRszMdBOItYjVOKqvDpv9ccpBAs=";
+          hash = "sha256-C9ihKUqxhyZ/YGhJj4MS7edlYVSc1GJZqA3NDbMEcsM=";
         };
 
         fg = pkgs.fetchFromGitHub {
           owner = "DreamMaoMao";
           repo = "fg.yazi";
           rev = "master";
-          hash = "sha256-fgv7iNqx/4EMIcRGmXYY7Y+9/O+nZKeZtsbi0NQPCbw=";
+          hash = "sha256-ZoIYzXATPjLYSF7kH5UXgj6Ax1+HwL007iSG59x17qA=";
         };
 
         ouch = pkgs.fetchFromGitHub {
