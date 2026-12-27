@@ -25,8 +25,8 @@ in
       })
 
       (pkgs.fetchurl {
-        url = "https://update.greasyfork.org/scripts/453320/Simple%20Sponsor%20Skipper.user.js";
-        hash = "sha256-/Q4Fc7OIFVrtbySei57831Z1VYTRcmMR9b+ORYw40h8=";
+        url = "https://codeberg.org/mthsk/userscripts/raw/branch/master/simple-sponsor-skipper/simple-sponsor-skipper.user.js";
+        hash = "sha256-c2MZucKlbfdvxaxxAqICc32p/KxgI4iM/d9zKCJOynQ=";
       })
     ];
 
