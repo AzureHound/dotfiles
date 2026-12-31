@@ -16,9 +16,7 @@ in
   config = mkMerge [
     {
       home.scripts = mkScptLink (
-        [
-          # "sysgrade"
-        ]
+        [ ]
 
         ++ optionals isLinux [ ]
       );

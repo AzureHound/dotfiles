@@ -4,8 +4,7 @@
 local center_float = "^(.*xdg-desktop-portal-gtk.*)$"
 local center_float_title =
   "^(Open.*|Save.*|All Files|[Cc]hoose.*|.*wants to (open|save).*)$|^(.*(Add|Exclude|Include) (File|Folder|Directory).*)$|^(.*Select (Image|Move Destination|Extract Destination).*)$|^(.*(Library|Backup Location|File Upload|Install from VSIX|QEMU/KVM - Connection Details|Steam Settings|Profile Name|Open database|Open folder as vault|Open videos or images to compare).*)$"
-local center_float_large =
-  "^(.*com\\.gabm\\.satty.*|.*Impression.*|.*iwgtk.*|.*mpv.*|.*org\\.gnome\\.Decibels.*|.*Overskride.*|.*pwvucontrol.*|.*qimgv.*|.*swayimg.*)$"
+local center_float_large = "^(.*Impression.*|.*mpv.*|.*org\\.gnome\\.Decibels.*|.*pwvucontrol.*|.*swayimg.*)$"
 
 local cal = "^(org\\.gnome\\.Calculator)$"
 local keepassxc = "^(.*keepassxc.*)$"
@@ -199,7 +198,7 @@ local window_rules = {
   { match = { class = "^(kitty|footclient|ghostty|codium)$" }, opacity = "0.84 override 0.84 override" },
   {
     match = {
-      class = "^(.*brave.*|.*mpv.*|.*eden.*|.*org\\.kde\\.kdenlive.*|.*wob.*|.*zen.*)$",
+      class = "^(.*eden.*|.*mpv.*|.*zen.*)$",
     },
     opacity = "1 override",
   },
