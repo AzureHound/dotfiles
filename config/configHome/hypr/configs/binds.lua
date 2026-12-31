@@ -124,7 +124,6 @@ local binds = {
         { "G", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://gemini.google.com/app'")) },
         { "P", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://perplexity.ai'")) },
         { "Q", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://chat.qwen.ai'")) },
-        { "S", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://web.localsend.org'")) },
         { "X", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://grok.com/'")) },
         { "Y", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://youtube.com'")) },
         { "SHIFT + G", hl.dsp.exec_cmd(launch(vars.webapp .. " 'https://github.com/azurehound'")) },

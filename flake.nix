@@ -89,6 +89,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    luciole = {
+      type = "github";
+      owner = "noctalia-dev";
+      repo = "luciole";
+      ref = "cachix";
+    };
+
     zen-browser = {
       type = "github";
       owner = "0xc000022070";

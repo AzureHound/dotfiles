@@ -74,7 +74,7 @@ function send_notification() {
     satty -f "$1"
     ;;
   "folder")
-    nautilus "$1"
+    luciole "$1"
     ;;
   esac
 }

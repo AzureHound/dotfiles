@@ -10,6 +10,9 @@
   rustPlatform,
   rustc,
   wrapGAppsHook4,
+  blueprint-compiler,
+  desktop-file-utils,
+  appstream,
   cairo,
   dbus,
   gdk-pixbuf,
@@ -17,11 +20,45 @@
   gtk4,
   libadwaita,
   pango,
-  blueprint-compiler,
-  desktop-file-utils,
-  appstream,
-  python3Packages,
+  writeShellApplication,
+  coreutils,
+  gnugrep,
+  jq,
 }:
+
+let
+  quickshare = writeShellApplication {
+    name = "Quick Share";
+
+    runtimeInputs = [
+      coreutils
+      glib
+      gnugrep
+      jq
+    ];
+
+    text = ''
+      [ "$#" -gt 0 ] || exit 0
+
+      dest=io.github.nozwock.Packet
+      path=/io/github/nozwock/Packet/Share
+
+      if ! gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus \
+        --method org.freedesktop.DBus.NameHasOwner "$dest" | grep -q true; then
+        gdbus call --session --dest "$dest" --object-path /io/github/nozwock/Packet \
+          --method org.freedesktop.Application.Activate "{}" >/dev/null 2>&1 || true
+        for _ in 1 2 3 4 5 6 7 8 9 10; do
+          gdbus introspect --session --dest "$dest" --object-path "$path" >/dev/null 2>&1 && break
+          sleep 0.25
+        done
+      fi
+
+      paths=$(realpath "$@" | jq -R . | jq -s .)
+      gdbus call --session --dest "$dest" --object-path "$path" \
+        --method org.gtk.Actions.Activate "send-files" "[<$paths>]" "{}" >/dev/null
+    '';
+  };
+in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "packet";
@@ -50,9 +87,9 @@ stdenv.mkDerivation (finalAttrs: {
     wrapGAppsHook4
     blueprint-compiler
     desktop-file-utils
+    appstream
     glib
     gtk4
-    appstream
   ];
 
   buildInputs = [
@@ -61,15 +98,11 @@ stdenv.mkDerivation (finalAttrs: {
     gdk-pixbuf
     libadwaita
     pango
-    python3Packages.wrapPython
   ];
 
-  postFixup = ''
-    buildPythonPath ${python3Packages.dbus-python}
-    patchPythonScript $out/share/packet/plugins/packet_nautilus.py
-    mkdir -p $out/share/nautilus-python
-    ln -s $out/share/packet/plugins $out/share/nautilus-python/extensions
-  '';
+  passthru = {
+    inherit quickshare;
+  };
 
   meta = {
     description = "Quick Share client for Linux";

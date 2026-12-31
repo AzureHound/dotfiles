@@ -43,6 +43,7 @@
     ./lazygit.nix
     ./lazysql.nix
     ./libreoffice.nix
+    ./luciole.nix
     ./mako.nix
     ./man.nix
     ./mangohud.nix

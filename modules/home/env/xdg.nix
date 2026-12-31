@@ -105,7 +105,7 @@ let
     };
 
     fileManager = {
-      app = "org.gnome.Nautilus";
+      app = "dev.noctalia.luciole";
       mimeTypes = [ "inode/directory" ];
     };
 

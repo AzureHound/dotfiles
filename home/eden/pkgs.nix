@@ -117,8 +117,6 @@ in
       # lsp-plugins
       # minivmac
       mechsim
-      nautilus
-      # nautilus-python
       packet
       # pika-backup
       # pipeline

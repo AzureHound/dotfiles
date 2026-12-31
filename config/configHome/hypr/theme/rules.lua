@@ -9,9 +9,7 @@ local center_float_large =
 
 local cal = "^(org\\.gnome\\.Calculator)$"
 local keepassxc = "^(.*keepassxc.*)$"
-local localsend = "^(.*localsend.*|.*Share.*)$"
 local pip = "^(.*Picture.?in.?[Pp]icture.*)$"
-local preview = "^(.*org\\.gnome\\.NautilusPreviewer.*)$"
 local scrcpy = "^(.*scrcpy.*)$"
 local screensaver = "^(.*screensaver.*)$"
 local steam = "^(.*steam_app.*)$"
@@ -84,17 +82,6 @@ local window_rules = {
     float = true,
     center = true,
     -- size = "(monitor_w*0.35) (monitor_h*0.9)",
-  },
-  {
-    match = { class = localsend },
-    float = true,
-    center = true,
-  },
-  {
-    match = { class = preview },
-    float = true,
-    center = true,
-    size = "(monitor_w*0.44) (monitor_h*0.96)",
   },
   {
     match = { class = scrcpy },
@@ -212,7 +199,7 @@ local window_rules = {
   { match = { class = "^(kitty|footclient|ghostty|codium)$" }, opacity = "0.84 override 0.84 override" },
   {
     match = {
-      class = "^(.*brave.*|.*mpv.*|.*eden.*|.*org\\.gnome\\.Nautilus.*|.*org\\.gnome\\.NautilusPreviewer.*|.*org\\.kde\\.kdenlive.*|.*wob.*|.*zen.*)$",
+      class = "^(.*brave.*|.*mpv.*|.*eden.*|.*org\\.kde\\.kdenlive.*|.*wob.*|.*zen.*)$",
     },
     opacity = "1 override",
   },

@@ -17,7 +17,6 @@ in
         packages = with pkgs; [ gcr_4 ];
       };
 
-      gnome.sushi.enable = true;
       gvfs.enable = true;
 
       samba = {
