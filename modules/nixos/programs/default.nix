@@ -1,6 +1,5 @@
 {
   imports = [
-    ./docker.nix
     ./gaming.nix
     ./graphical.nix
     ./hyprland.nix

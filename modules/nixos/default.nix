@@ -5,6 +5,7 @@
     ../core
     ./boot
     ./containers
+    ./docker
     ./emulation.nix
     ./env
     ./hardware
