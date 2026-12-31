@@ -264,6 +264,9 @@ in
         "browser.ctrlTab.sortByRecentlyUsed" = true;
         "browser.display.use_document_fonts" = 0;
         "browser.download.alwaysOpenPanel" = false;
+        "browser.download.autohideButton" = true;
+        "browser.download.manager.addToRecentDocs" = false;
+        "browser.download.open_pdf_attachments_inline" = true;
         # "browser.engagement.sidebar-button.has-used" = true;
         "browser.framerate.idle" = true;
         "browser.newtabpage.activity-stream.feeds.section.topstories" = false;
@@ -275,6 +278,8 @@ in
         "browser.newtabpage.activity-stream.showSponsoredTopSites" = false;
         # "browser.startup.homepage" = "file:///home/${name}/Developer/Startpage/index.html";
         # "browser.startup.page" = 3;
+        "browser.tabs.fadeOutUnloadedTabs" = true;
+        "browser.tabs.hoverPreview.enabled" = true;
         "browser.tabs.inTitlebar" = 0;
         "browser.tabs.unloadOnLowMemory" = true;
         "browser.tabs.warnOnClose" = true;
@@ -352,6 +357,16 @@ in
           currentVersion = 24;
           newElementCount = 2;
         };
+        "browser.urlbar.groupLabels.enabled" = false;
+        "browser.urlbar.quicksuggest.enabled" = false;
+        "browser.urlbar.speculativeConnect.enabled" = false;
+        "browser.urlbar.suggest.clipboard" = false;
+        "browser.urlbar.suggest.searches" = false;
+        "browser.urlbar.trimHttps" = true;
+        "browser.urlbar.trimURLs" = true;
+        "browser.urlbar.untrimOnUserInteraction.featureGate" = true;
+        "devtools.editor.keymap" = "jim";
+        "devtools.theme" = "dark";
         "font.name.monospace.x-western" = config.pixel.style.fonts.mono-nerd;
         "font.name.sans-serif.x-western" = config.pixel.style.fonts.name;
         "font.name.serif.x-western" = config.pixel.style.fonts.name;
@@ -368,9 +383,12 @@ in
         "media.videocontrols.picture-in-picture.enable-when-switching-tabs.enabled" = true;
         "network.trr.mode" = if config.pixel.profiles.laptop.enable then 0 else 5;
         "nimbus.rollouts.enabled" = false;
+        "pdfjs.enableScripting" = false;
+        "privacy.clearHistory.formdata" = true;
         "privacy.globalprivacycontrol.enabled" = true;
         "privacy.trackingprotection.allow_list.hasUserInteractedWithETPSettings" = true;
         "privacy.userContext.newTabContainerOnLeftClick.enabled" = true;
+        "security.tls.enable_0rtt_data" = false;
         "sidebar.backupState" = builtins.toJSON {
           command = "";
           launcherExpanded = false;
@@ -385,6 +403,7 @@ in
         "sidebar.verticalTabs" = true;
         "sidebar.verticalTabs.dragToPinPromo.dismissed" = true;
         "sidebar.visibility" = "hide-sidebar";
+        "toolkit.tabbox.switchByScrolling" = false;
         "widget.dmabuf.force-enabled" = true;
       };
     };
