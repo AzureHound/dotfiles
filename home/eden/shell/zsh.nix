@@ -127,19 +127,21 @@
         eza -a --icons
       }
 
-      zstyle ':completion:*' list-colors ''${(s.:.)LS_COLORS}
-      zstyle ':completion:*' menu no
+      zstyle ':completion:*' use-cache on
+      zstyle ':completion:*' cache-path "${config.xdg.cacheHome}/zsh/zcompcache"
       zstyle ':completion:*' completer _complete _match _approximate
       zstyle ':completion:*' matcher-list "" 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
-      # zstyle ':completion:*' verbose true
-
-      # zstyle ':completion:*:paths' accept-exact '*(N)'
+      zstyle ':completion:*' menu no
+      zstyle ':completion:*' list-colors ''${(s.:.)LS_COLORS}
+      zstyle ':completion:*:descriptions' format '[%d]'
       zstyle ':completion:*:functions' ignored-patterns '_*'
+      # zstyle ':completion:*:paths' accept-exact '*(N)'
+      # zstyle ':completion:*' verbose true
+      zstyle ':completion:*:git-checkout:*' sort false
       zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
 
-      zstyle ':completion:*' cache-path "${config.xdg.cacheHome}/zsh/zcompcache"
-      zstyle ':completion:*' use-cache on
-
+      zstyle ':fzf-tab:*' use-fzf-default-opts no
+      zstyle ':fzf-tab:*' switch-group '<' '>'
       zstyle ':fzf-tab:*' fzf-flags \
         '--tmux=center,100%' '--height=100%' '--padding=1' '--preview-window=right:70%' \
         '--prompt=󰥨 Search: ' '--marker=✓ ' '--pointer=❯' '--separator=─' '--scrollbar=│' \
@@ -151,8 +153,6 @@
 
       zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -a -1 --show-symlinks --git-ignore --color=always $realpath'
       zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'eza -a -1 --show-symlinks --git-ignore --color=always $realpath'
-      zstyle ':fzf-tab:*' use-fzf-default-opts no
-      zstyle ':fzf-tab:*' switch-group '<' '>'
 
       bindkey '^p'  history-search-backward
       bindkey '^n'  history-search-forward
