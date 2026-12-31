@@ -67,12 +67,12 @@ local window_rules = {
   { match = { class = "^(steam_app_.*)$" }, workspace = "10" },
 
   -- Media
-  { match = { class = "^(.*kdenlive.*)$" }, workspace = "6" },
+  { match = { class = "^(org\\.cutwire\\.Drift)$" }, workspace = "6" },
   { match = { class = "^(.*[Ss]potify.*)$" }, workspace = "7 silent" },
   { match = { class = "^(.*thunderbird.*)$" }, workspace = "8 silent" },
 
   -- Productivity/Dev
-  { match = { class = "^(.*VSCodium.*|.*neovide.*)$" }, workspace = "4" },
+  { match = { class = "^(.*VSCodium.*|.*neovide.*|dev\\.zed\\.Zed)$" }, workspace = "4" },
   { match = { class = "^(.*obsidian.*)$" }, workspace = "8 silent" },
 
   -- Apps
