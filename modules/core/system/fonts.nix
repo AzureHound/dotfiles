@@ -11,7 +11,7 @@ let
   inherit (lib.lists) optionals;
   inherit (lib.modules) mkIf;
 
-  fontPath = "${self}/config/home/.local/share/fonts";
+  fontPath = "${self}/config/xdg/data/fonts";
   install = font: ''
     mkdir -p $out/share/fonts/truetype
     cp $src $out/share/fonts/truetype/${font}

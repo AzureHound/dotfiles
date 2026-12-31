@@ -1,17 +1,18 @@
 {
   lib,
   pkgs,
-  name,
   config,
   ...
 }:
 
 let
+  inherit (lib.modules) mkIf;
+
   cfg = config.pixel.docker.windows;
   dockerCfg = config.pixel.services.docker;
 
   userHome = config.users.users.eden.home;
-  winConfigDir = "${userHome}/Developer/dotfiles/config/configHome/windows";
+  winConfigDir = "${userHome}/Developer/dotfiles/config/windows";
   winShareDir = "${userHome}/.local/share/windows";
 
   README = pkgs.writeText "README.md" ''
@@ -26,7 +27,23 @@ in
     enable = lib.mkEnableOption "Windows container";
   };
 
-  config = lib.mkIf (dockerCfg.enable && cfg.enable) {
+  config = mkIf (dockerCfg.enable && cfg.enable) {
+    environment.systemPackages = [ pkgs.iptables ];
+
+    networking.firewall = {
+      allowedTCPPorts = [
+        8006
+        3389
+      ];
+      allowedUDPPorts = [ 3389 ];
+      trustedInterfaces = [ "lan" ];
+
+      extraForwardRules = ''
+        iifname "enp7s0" oifname "lan" accept
+        iifname "lan" oifname "enp7s0" accept
+      '';
+    };
+
     virtualisation.oci-containers.containers.windows = {
       image = "dockurr/windows";
       autoStart = true;

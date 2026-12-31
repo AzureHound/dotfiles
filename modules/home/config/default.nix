@@ -9,15 +9,18 @@ let
   inherit (lib.attrsets) genAttrs;
   inherit (lib.modules) mkIf mkMerge;
 
-  appsDir = "${self}/config/home/.local/share/applications";
+  dataDir = "${self}/config/xdg/data";
+  appsDir = "${dataDir}/applications";
+  binDir = "${self}/config/xdg/bin";
+
   cfg = "${config.home.homeDirectory}/Developer/dotfiles";
 in
 
 {
   imports = [
-    ./Home.nix
-    ./configHome.nix
-    ./scripts.nix
+    ./home.nix
+    ./config.nix
+    ./bin.nix
   ];
 
   options = {
@@ -45,28 +48,30 @@ in
         mkHomeLink =
           files:
           genAttrs files (f: {
-            source = config.lib.file.mkOutOfStoreSymlink "${cfg}/config/home/${f}";
+            source = config.lib.file.mkOutOfStoreSymlink "${cfg}/config/${f}";
           });
 
         mkCfgLink =
           files:
           genAttrs files (f: {
-            source = config.lib.file.mkOutOfStoreSymlink "${cfg}/config/configHome/${f}";
+            source = config.lib.file.mkOutOfStoreSymlink "${cfg}/config/${f}";
+          });
+
+        mkDataLink =
+          files:
+          genAttrs files (f: {
+            source = config.lib.file.mkOutOfStoreSymlink "${cfg}/config/xdg/data/${f}";
           });
 
         mkBinLink =
           ignored:
           builtins.listToAttrs (
-            map
-              (name: {
-                name = ".local/bin/${name}";
-                value = {
-                  source = config.lib.file.mkOutOfStoreSymlink "${cfg}/config/home/.local/bin/${name}";
-                };
-              })
-              (
-                builtins.filter (n: !(builtins.elem n ignored)) (builtins.attrNames (builtins.readDir "${self}/config/home/.local/bin"))
-              )
+            map (name: {
+              name = ".local/bin/${name}";
+              value = {
+                source = config.lib.file.mkOutOfStoreSymlink "${cfg}/config/xdg/bin/${name}";
+              };
+            }) (builtins.filter (n: !(builtins.elem n ignored)) (builtins.attrNames (builtins.readDir binDir)))
           );
 
         mkScptLink =
@@ -75,7 +80,7 @@ in
             map (f: {
               name = ".local/bin/${f}";
               value = {
-                source = config.lib.file.mkOutOfStoreSymlink "${cfg}/config/home/.local/scripts/${f}";
+                source = config.lib.file.mkOutOfStoreSymlink "${cfg}/config/xdg/scripts/${f}";
               };
             }) files
           );

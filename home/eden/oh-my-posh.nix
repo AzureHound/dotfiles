@@ -9,7 +9,7 @@ let
   inherit (lib.meta) getExe;
   inherit (lib.modules) mkIf;
 
-  cfg = "${self}/config/configHome/oh-my-posh";
+  cfg = "${self}/config/oh-my-posh";
 in
 
 {
@@ -22,7 +22,7 @@ in
       enableFishIntegration = false;
       enableZshIntegration = false;
 
-      settings = builtins.fromTOML (
+      settings = fromTOML (
         builtins.readFile (
           cfg
           +

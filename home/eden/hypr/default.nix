@@ -73,7 +73,7 @@ in
 
         monitors = ${toLua { } monitorList}
 
-        ${builtins.readFile (self + "/config/configHome/hypr/hyprland.lua")}
+        ${builtins.readFile (self + "/config/hypr/hyprland.lua")}
       '';
     };
 

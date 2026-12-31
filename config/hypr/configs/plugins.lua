@@ -1,7 +1,7 @@
 -- █▀█ █   █ █ █▀▀ █ █▄ █ █▀
 -- █▀▀ █▄▄ █▄█ █▄█ █ █ ▀█ ▄█
 
-local conf = os.getenv("HOME") .. "/Developer/dotfiles/config/configHome/hypr"
+local conf = os.getenv("HOME") .. "/Developer/dotfiles/config/hypr"
 
 -- CSGO
 -- dofile(conf .. "/plugins/csgo.lua")

@@ -26,8 +26,8 @@ in
       (pkgs.sddm-astronaut.override {
         embeddedTheme = "hyprland_kath";
         themeConfig = {
-          Background = "${self}/config/configHome/sddm/Mario.mp4";
-          BackgroundPlaceholder = "${self}/config/configHome/sddm/Mario.jpg";
+          Background = "${self}/config/sddm/Mario.mp4";
+          BackgroundPlaceholder = "${self}/config/sddm/Mario.jpg";
 
           HeaderTextColor = "#b7bdf8";
           DateTextColor = "#b7bdf8";

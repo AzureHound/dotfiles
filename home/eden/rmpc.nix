@@ -10,7 +10,7 @@
 let
   inherit (lib.modules) mkIf;
 
-  cfg = "${self}/config/configHome/rmpc";
+  cfg = "${self}/config/rmpc";
 in
 
 {

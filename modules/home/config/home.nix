@@ -4,6 +4,8 @@
   config,
   osConfig,
   mkHomeLink,
+  mkCfgLink,
+  mkDataLink,
   mkBinLink,
   mkIgLink,
   ...
@@ -16,15 +18,17 @@ in
 {
   config = mkMerge [
     (mkIf (pkgs.stdenv.hostPlatform.isLinux && osConfig.pixel.services.docker.enable) {
-      home.file = mkHomeLink [ "docker" ];
+      home.file = mkHomeLink [ ];
     })
 
     (mkIf config.pixel.profiles.graphical.enable {
       home = {
-        file = mkHomeLink [
-          ".czrc"
-          ".face"
-          ".local/share/fonts"
+        file = mkMerge [
+          (mkHomeLink [ ".face" ])
+          {
+            ".czrc" = (mkCfgLink [ "czg" ])."czg";
+            ".local/share/fonts" = (mkDataLink [ "fonts" ])."fonts";
+          }
         ];
 
         bin = mkBinLink [ ];

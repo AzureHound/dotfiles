@@ -9,7 +9,7 @@ hl.on("hyprland.start", function()
 
   -- exec_once("xwayland-satellite")
   -- exec_once("swww-daemon --format xrgb")
-  -- exec_once(os.getenv("HOME") .. "/Developer/dotfiles/config/configHome/hypr/scripts/mpvpaper -i 30")
+  -- exec_once(os.getenv("HOME") .. "/Developer/dotfiles/config/hypr/scripts/mpvpaper -i 30")
   -- exec_once("devify")
   exec_once("openrgb --server -p 'Profile 1'")
   exec_once("pypr --debug /tmp/pypr.log")

@@ -18,5 +18,7 @@ in
     };
   };
 
-  home.file = mkIf config.programs.password-store.enable (mkHomeLink [ ".password-store" ]);
+  home.file = mkIf config.programs.password-store.enable {
+    ".password-store" = (mkHomeLink [ "git/.password-store" ])."git/.password-store";
+  };
 }

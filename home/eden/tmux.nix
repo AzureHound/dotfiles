@@ -2,7 +2,6 @@
   lib,
   pkgs,
   config,
-  mkHomeLink,
   mkCfgLink,
   ...
 }:
@@ -72,7 +71,9 @@ in
         ]
         ++ lib.optionals isLinux [ vlock ];
 
-      file = mkHomeLink [ ".gitmux.conf" ];
+      file = {
+        ".gitmux.conf" = (mkCfgLink [ "gitmux/.gitmux.conf" ])."gitmux/.gitmux.conf";
+      };
 
       shellAliases = {
         mail = "tmuxp load -y mail";

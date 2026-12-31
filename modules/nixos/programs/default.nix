@@ -7,6 +7,5 @@
     ./noctalia.nix
     ./sway.nix
     ./virt.nix
-    ./windows.nix
   ];
 }

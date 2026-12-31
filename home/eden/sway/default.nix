@@ -32,7 +32,7 @@ in
       extraConfig = ''
         seat * xcursor_theme ${cursor.name} ${toString cursor.size}
 
-        ${builtins.readFile (self + "/config/configHome/sway/config")}
+        ${builtins.readFile (self + "/config/sway/config")}
       '';
     };
 

@@ -97,7 +97,7 @@ bluetooth.enable = true
 containers.enable = true
 discovery.enable = true
 emulation.enable = true
-virtualization = { enable = true, windows.enable = true }
+virtualization = { enable = true }
 
 [Orion.system.networking]
 nfs.enable = true

@@ -18,7 +18,7 @@ in
         "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
         logo = {
           type = "kitty-icat";
-          source = "${self}/config/configHome/fastfetch/img/nixos.png";
+          source = "${self}/config/fastfetch/img/nixos.png";
           height = 15;
           width = 40;
           padding = {
