@@ -14,7 +14,7 @@ in
 {
   options.pixel.environment.flakePath = mkOption {
     type = str;
-    default = "${if (_class == "nixos") then "/home" else "/Users"}/${name}/Developer/dotfiles";
+    default = "${if (_class == "nixos") then "/home" else "/Users"}/${name}/dotfiles";
   };
 
   config.environment.variables = {

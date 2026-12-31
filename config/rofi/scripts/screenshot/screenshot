@@ -5,7 +5,7 @@ if [ "$1" = "--freeze" ]; then
 fi
 
 if [ "$XDG_CURRENT_DESKTOP" = "Hyprland" ]; then
-  screenshot="$HOME/Developer/dotfiles/config/hypr/scripts/hyprshot"
+  screenshot="$HOME/dotfiles/config/hypr/scripts/hyprshot"
 else
   screenshot="$HOME/.config/sway/scripts/swayshot"
 fi

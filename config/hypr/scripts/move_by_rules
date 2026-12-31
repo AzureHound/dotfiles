@@ -2,7 +2,7 @@
 
 active_class=$(hyprctl -j activewindow | jq -r '.class')
 
-grep 'workspace =' "$HOME/Developer/dotfiles/config/hypr/theme/rules.lua" | while IFS= read -r line; do
+grep 'workspace =' "$HOME/dotfiles/config/hypr/theme/rules.lua" | while IFS= read -r line; do
   workspace_value=$(echo "$line" | sed -n 's/.*workspace = "\([^"]*\)".*/\1/p')
   class_value=$(echo "$line" | sed -n 's/.*class = "\([^"]*\)".*/\1/p')
   regex=$(echo "$class_value" | sed 's/\\\\/\\/g')

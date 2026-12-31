@@ -3,11 +3,18 @@
 NixOS, nix-darwin, & Home Manager config.
 
 ```
-
 dotfiles
 ┣━━ config
-┃   ┣━━ configHome
-┃   ┗━━ home/docker
+┃   ┣━━ .face
+┃   ┣━━ git
+┃   │   ┗━━ .password-store
+┃   ┣━━ windows
+┃   ┗━━ xdg
+┃       ┣━━ bin
+┃       ┣━━ data
+┃       ┃   ┣━━ applications
+┃       ┃   ┗━━ fonts
+┃       ┗━━ scripts
 ┣━━ docs
 ┣━━ home
 ┃   ┗━━ eden

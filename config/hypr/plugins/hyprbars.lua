@@ -1,7 +1,7 @@
 local home = os.getenv("HOME")
 local colors = require("theme.colors")
 
-dofile(home .. "/Developer/dotfiles/config/hypr/theme/colors.lua")
+dofile(home .. "/dotfiles/config/hypr/theme/colors.lua")
 
 -- Conf
 hl.config({

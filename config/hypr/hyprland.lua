@@ -1,7 +1,7 @@
 -- █ █ █▄█ █▀█ █▀█ █   ▄▀█ █▄ █ █▀▄
 -- █▀█  █  █▀▀ █▀▄ █▄▄ █▀█ █ ▀█ █▄▀
 
-local conf = os.getenv("HOME") .. "/Developer/dotfiles/config/hypr"
+local conf = os.getenv("HOME") .. "/dotfiles/config/hypr"
 package.path = package.path .. ";" .. conf .. "/?.lua"
 
 -- Configs

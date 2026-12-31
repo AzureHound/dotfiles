@@ -65,7 +65,7 @@
               icon = " ";
               key = "c";
               desc = "Config";
-              action = ":lua Snacks.dashboard.pick('files', {cwd = '~/Developer/dotfiles/home/' .. vim.env.USER .. '/nixvim'})";
+              action = ":lua Snacks.dashboard.pick('files', {cwd = '~/dotfiles/home/' .. vim.env.USER .. '/nixvim'})";
             }
             {
               icon = "󰛢 ";
@@ -267,7 +267,7 @@
     {
       mode = "n";
       key = "<leader>fc";
-      action.__raw = "function() Snacks.picker.files({ cwd = '~/Developer/dotfiles/home/' .. vim.env.USER .. '/nixvim' }) end";
+      action.__raw = "function() Snacks.picker.files({ cwd = '~/dotfiles/home/' .. vim.env.USER .. '/nixvim' }) end";
       options.desc = "Find Config File";
     }
     {

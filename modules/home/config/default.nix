@@ -13,7 +13,7 @@ let
   appsDir = "${dataDir}/applications";
   binDir = "${self}/config/xdg/bin";
 
-  cfg = "${config.home.homeDirectory}/Developer/dotfiles";
+  cfg = "${config.home.homeDirectory}/dotfiles";
 in
 
 {

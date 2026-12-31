@@ -1,6 +1,7 @@
 {
   lib,
   pkgs,
+  name,
   config,
   ...
 }:
@@ -11,9 +12,9 @@ let
   cfg = config.pixel.docker.windows;
   dockerCfg = config.pixel.services.docker;
 
-  userHome = config.users.users.eden.home;
-  winConfigDir = "${userHome}/Developer/dotfiles/config/windows";
-  winShareDir = "${userHome}/.local/share/windows";
+  userHome = config.users.users.${name}.home;
+  winConfigDir = "${userHome}/dotfiles/config/windows";
+  winShareDir = "${config.home-manager.users.${name}.xdg.dataHome}/windows";
 
   README = pkgs.writeText "README.md" ''
     ```ps1
@@ -79,7 +80,7 @@ in
     };
 
     systemd.tmpfiles.rules = [
-      "d ${winShareDir} 0777 eden users -"
+      "d ${winShareDir} 0777 ${name} users -"
       "L+ ${winShareDir}/apps.ps1 - - - - ${winConfigDir}/apps.ps1"
       "L+ ${winShareDir}/README.md - - - - ${README}"
     ];
