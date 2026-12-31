@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  config,
+  ...
+}:
 
 let
   inherit (lib.strings) optionalString;
@@ -97,9 +102,6 @@ in
 
         bind -M insert \e\z zi
       '';
-
-      starship_transient_prompt_func = "starship module character";
-      starship_transient_rprompt_func = "starship module time";
     };
 
     loginShellInit = optionalString pkgs.stdenv.hostPlatform.isDarwin ''
@@ -116,6 +118,8 @@ in
       set fish_cursor_insert      line      blink
       set fish_cursor_replace_one line      blink
       set fish_cursor_visual      line      blink
+
+      set -gx STARSHIP_CONFIG "${config.xdg.configHome}/starship/starship.toml"
 
       set --global sponge_delay 2
       set --global sponge_purge_only_on_exit false

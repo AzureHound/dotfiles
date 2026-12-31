@@ -9,6 +9,7 @@
     enableZshIntegration = false;
 
     configPath = "${config.xdg.configHome}/starship/starship.toml";
+    enableTransience = true;
 
     settings = {
       add_newline = true;
@@ -75,7 +76,6 @@
         };
 
         giturl = {
-          disabled = false;
           format = "$output  ";
           command = ''
             GIT_REMOTE=$(command git ls-remote --get-url 2> /dev/null)
