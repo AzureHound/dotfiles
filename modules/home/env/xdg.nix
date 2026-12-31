@@ -333,10 +333,15 @@ in
           default_dir=${config.home.homeDirectory}
           ; create_help_file=0
           env=TERMCMD='${pkgs.kitty}/bin/kitty -T "terminal filechooser"'
+          env=PATH=${pkgs.yazi}/bin:$PATH
 
           ; Mode must be one of 'suggested', 'default', or 'last'.
           open_mode=suggested
           save_mode=suggested
+
+          [filechooser.save]
+          default_dir=${config.home.homeDirectory}/Downloads
+          save_mode=last
         '';
       };
     };

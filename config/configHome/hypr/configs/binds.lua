@@ -86,7 +86,8 @@ local binds = {
   { meta .. " + SHIFT + RETURN", hl.dsp.exec_cmd(vars.term_ALT) },
   { meta .. " + B", hl.dsp.exec_cmd(vars.browser) },
   { hyper .. " + CTRL + P", hl.dsp.exec_cmd(vars.browser_ALT) },
-  { meta .. " + E", hl.dsp.exec_cmd(vars.file_mgr) },
+  -- { meta .. " + E", hl.dsp.exec_cmd(vars.file_mgr) },
+  { meta .. " + E", hl.dsp.exec_cmd(vars.pypr .. " toggle yazi") },
   { meta .. " + SHIFT + E", hl.dsp.exec_cmd(vars.file_mgr_gui) },
 
   {
