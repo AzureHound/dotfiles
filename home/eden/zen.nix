@@ -279,8 +279,8 @@ in
         "layers.acceleration.force-enabled" = true;
         "media.ffmpeg.vaapi.enabled" = pkgs.stdenv.hostPlatform.isLinux;
         "media.ffvpx.enabled" = false;
-        "media.rdd-vpx.enabled" = false;
         "media.hardware-video-decoding.force-enabled" = true;
+        "media.rdd-vpx.enabled" = false;
         "media.videocontrols.picture-in-picture.enable-when-switching-tabs.enabled" = true;
         "network.trr.mode" = if config.pixel.profiles.laptop.enable then 2 else 5;
         "privacy.userContext.newTabContainerOnLeftClick.enabled" = true;
