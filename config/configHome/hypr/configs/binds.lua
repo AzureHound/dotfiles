@@ -43,6 +43,29 @@ local binds = {
   { meta .. " + " .. hyper .. " + R", hl.dsp.exec_cmd("hyprctl reload") },
   { hyper .. " + CTRL + DELETE", hl.dsp.exit() }, -- Kill Hyprland
 
+  -- Layouts Toggle
+  {
+    meta .. " + CTRL + BACKSPACE",
+    function()
+      local layouts = { "scrolling", "dwindle", "master" }
+      local next_layout
+
+      local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
+      if not workspace then
+        return
+      end
+
+      for i = 1, #layouts do
+        if layouts[i] == workspace.tiled_layout then
+          next_layout = layouts[i % #layouts + 1]
+          break
+        end
+      end
+
+      hl.workspace_rule({ workspace = workspace.addressable_name, layout = next_layout or layouts[1] })
+    end,
+  },
+
   -- Quickshell
   { meta .. " + ALT + SPACE", hl.dsp.exec_cmd(vars.qs .. "windows toggle") },
 
