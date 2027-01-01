@@ -10,14 +10,14 @@ let
   inherit (lib.options) mkEnableOption;
 
   cfg = config.pixel.system.virtualization;
-  win = config.pixel.system.virtualization.windows;
+  winEnable = config.pixel.docker.windows.enable or false;
 in
 
 {
   options.pixel.system.virtualization.enable = mkEnableOption "virtualization";
 
   config = mkMerge [
-    (mkIf (cfg.enable || win.enable) {
+    (mkIf (cfg.enable || winEnable) {
       boot = {
         kernelModules = [ "vhost_net" ];
 
@@ -31,6 +31,7 @@ in
 
       virtualisation.libvirtd = {
         enable = true;
+
         qemu = {
           package = pkgs.qemu_kvm;
           swtpm.enable = true;
