@@ -28,7 +28,7 @@ in
   system = {
     etc.overlay = {
       enable = true;
-      # mutable = false;
+      mutable = true;
     };
 
     extraDependencies = mkForce [ ];
